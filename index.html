@@ -828,7 +828,7 @@ function renderResumo() {
   const goals = [
     {
       num: '01', tab: 'trabalho', area: 'Trabalho', color: '#2C4A6E',
-      meta: 'Sistema único até 31/03 + revisão toda sexta',
+      meta: 'Despejo único + revisão toda sexta',
       atual: `${state.trabalho.sistemaDefinido ? 'Sistema ativo' : 'Definir sistema'} · ${state.trabalho.revisoesSexta} revisões`,
       pct: Math.min(100, Math.round(((state.trabalho.sistemaDefinido ? 15 : 0) + (state.trabalho.revisoesSexta / 48) * 85))),
       extra: `${state.trabalho.projetos.length} projetos registrados`
@@ -842,7 +842,7 @@ function renderResumo() {
     },
     {
       num: '03', tab: 'casamento', area: 'Casamento', color: '#B8535B',
-      meta: '20 encontros intencionais a dois com o Marcos',
+      meta: '20 encontros intencionais com o Marcos',
       atual: `${casFeitos} / 20 encontros`,
       pct: Math.min(100, Math.round((casFeitos / 20) * 100)),
       extra: `${state.casamento.ideias.length} ideias salvas`
@@ -966,7 +966,7 @@ function openEditMetasModal() {
   const defaults = [
     { key: 'trabalho', label: 'Meta 01 · Trabalho', def: 'Despejo único · Revisão semanal' },
     { key: 'mestrado', label: 'Meta 02 · Mestrado', def: 'Dedicação semanal · Defender ·' },
-    { key: 'casamento', label: 'Meta 03 · Casamento', def: '20 encontros intencionais a dois com o Marcos' },
+    { key: 'casamento', label: 'Meta 03 · Casamento', def: '20 encontros intencionais com o Marcos' },
     { key: 'familia', label: 'Meta 04 · Família', def: '10 encontros especiais com mamãe' },
     { key: 'saude', label: 'Meta 05 · Saúde', def: '200 dias de exercício em 2027' },
     { key: 'hobbies', label: 'Meta 06 · Hobbies', def: 'Fazer 4 hobbies no ano (oficina, casa ou amigas)' },
@@ -1436,7 +1436,10 @@ function renderMomentosTab(key) {
   const eyebrow = isCas ? 'PILAR 03 · CASAMENTO' : 'PILAR 04 · FAMÍLIA';
   const title = isCas ? 'Eu & Marcos · 20 Encontros' : 'Mãe & Irmã · 10 Encontros';
   const subtitle = isCas
-    ? 'Guarde ideias de "amorzinho" e registre os momentos intencionais a dois com fotos e memórias.'
+    ? 'Guarde ideias de "amorzinho" e registre os momentos intencionais a dois com fotos
+    
+    
+  e memórias.'
     : 'Anote ideias de passeios e registre os 10 momentos especiais juntas em 2027.';
 
   const data = state[key];
@@ -1558,6 +1561,8 @@ function renderMomentosTab(key) {
 }
 
 function onPhotoSelectLabel(input, labelId) {
+
+  
   const el = document.getElementById(labelId);
   if (el && input.files && input.files[0]) {
     el.textContent = `Foto selecionada: ${input.files[0].name.slice(0, 22)}`;
