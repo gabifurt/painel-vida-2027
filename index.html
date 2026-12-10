@@ -835,7 +835,7 @@ function renderResumo() {
     },
     {
       num: '02', tab: 'mestrado', area: 'Mestrado', color: '#5E3B6E',
-      meta: 'Defender em out/2027 · banca início de set · 2x 2h/sem',
+      meta: 'Defender · 2x 2h/sem',
       atual: `${mestPct}% da dissertação · ${blocosFeitos * 2}h registradas`,
       pct: mestPct,
       extra: `Entrega banca: ${formatDateBR(state.mestrado.entregaBanca)}`
@@ -849,14 +849,14 @@ function renderResumo() {
     },
     {
       num: '04', tab: 'familia', area: 'Família', color: '#C26D3A',
-      meta: '10 encontros especiais com mãe e irmã',
+      meta: '10 encontros especiais com mamãe',
       atual: `${famFeitos} / 10 encontros`,
       pct: Math.min(100, Math.round((famFeitos / 10) * 100)),
       extra: `${state.familia.ideias.length} ideias salvas`
     },
     {
       num: '05', tab: 'saude', area: 'Saúde', color: '#0F7B6C',
-      meta: 'Treinar em 200 dias em 2027',
+      meta: '200 dias de exercício em 2027',
       atual: `${saudeStats.feitos} / 200 dias (${saudeStats.pct.toFixed(1)}%)`,
       pct: Math.round(saudeStats.pct),
       extra: `Faltam ${saudeStats.faltam} · pode perder ${Math.max(0, saudeStats.possoPerder)}`
@@ -870,7 +870,7 @@ function renderResumo() {
     },
     {
       num: '07', tab: 'leitura', area: 'Leitura', color: '#A67B17',
-      meta: 'Ler em 150 dias em 2027',
+      meta: '150 dias de leitura em 2027',
       atual: `${leituraStats.feitos} / 150 dias (${leituraStats.pct.toFixed(1)}%)`,
       pct: Math.round(leituraStats.pct),
       extra: `${state.leitura.livros.length} livro(s) na estante`
@@ -964,13 +964,13 @@ function renderResumo() {
 
 function openEditMetasModal() {
   const defaults = [
-    { key: 'trabalho', label: 'Meta 01 · Trabalho', def: 'Sistema único até 31/03 + revisão toda sexta' },
-    { key: 'mestrado', label: 'Meta 02 · Mestrado', def: 'Defender em out/2027 · banca início de set · 2x 2h/sem' },
+    { key: 'trabalho', label: 'Meta 01 · Trabalho', def: 'Despejo único · Revisão semanal' },
+    { key: 'mestrado', label: 'Meta 02 · Mestrado', def: 'Dedicação semanal · Defender ·' },
     { key: 'casamento', label: 'Meta 03 · Casamento', def: '20 encontros intencionais a dois com o Marcos' },
-    { key: 'familia', label: 'Meta 04 · Família', def: '10 encontros especiais com mãe e irmã' },
-    { key: 'saude', label: 'Meta 05 · Saúde', def: 'Treinar em 200 dias em 2027' },
+    { key: 'familia', label: 'Meta 04 · Família', def: '10 encontros especiais com mamãe' },
+    { key: 'saude', label: 'Meta 05 · Saúde', def: '200 dias de exercício em 2027' },
     { key: 'hobbies', label: 'Meta 06 · Hobbies', def: 'Fazer 4 hobbies no ano (oficina, casa ou amigas)' },
-    { key: 'leitura', label: 'Meta 07 · Leitura', def: 'Ler em 150 dias em 2027' },
+    { key: 'leitura', label: 'Meta 07 · Leitura', def: '150 dias de leitura em 2027' },
     { key: 'viagens', label: 'Meta 08 · Viagens', def: 'Conhecer 2 capitais brasileiras em 2027' },
   ];
   document.getElementById('modal-root').innerHTML = `
@@ -1196,7 +1196,7 @@ function renderMestrado() {
     <div class="mb-6">
       <div class="eyebrow text-[#5E3B6E] mb-1">PILAR 02 · MESTRADO</div>
       <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Gestão da Dissertação</h2>
-      <p class="text-sm text-[#6F685F] mt-1">Meta: defender em outubro/2027, versão completa à banca no início de setembro e 2 blocos de 2h por semana protegidos na agenda.</p>
+      <p class="text-sm text-[#6F685F] mt-1">Meta: defender, com 2h por semana protegidos na agenda.</p>
     </div>
 
     <!-- KPI Row -->
