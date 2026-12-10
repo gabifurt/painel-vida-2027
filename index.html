@@ -828,35 +828,35 @@ function renderResumo() {
   const goals = [
     {
       num: '01', tab: 'trabalho', area: 'Trabalho', color: '#2C4A6E',
-      meta: 'Despejo único + revisão toda sexta',
+      meta: 'Sistema único até 31/03 + revisão toda sexta',
       atual: `${state.trabalho.sistemaDefinido ? 'Sistema ativo' : 'Definir sistema'} · ${state.trabalho.revisoesSexta} revisões`,
       pct: Math.min(100, Math.round(((state.trabalho.sistemaDefinido ? 15 : 0) + (state.trabalho.revisoesSexta / 48) * 85))),
       extra: `${state.trabalho.projetos.length} projetos registrados`
     },
     {
       num: '02', tab: 'mestrado', area: 'Mestrado', color: '#5E3B6E',
-      meta: 'Defender · 2x 2h/sem',
+      meta: 'Defender em out/2027 · banca início de set · 2x 2h/sem',
       atual: `${mestPct}% da dissertação · ${blocosFeitos * 2}h registradas`,
       pct: mestPct,
       extra: `Entrega banca: ${formatDateBR(state.mestrado.entregaBanca)}`
     },
     {
       num: '03', tab: 'casamento', area: 'Casamento', color: '#B8535B',
-      meta: '20 encontros intencionais com o Marcos',
+      meta: '20 encontros intencionais a dois com o Marcos',
       atual: `${casFeitos} / 20 encontros`,
       pct: Math.min(100, Math.round((casFeitos / 20) * 100)),
       extra: `${state.casamento.ideias.length} ideias salvas`
     },
     {
       num: '04', tab: 'familia', area: 'Família', color: '#C26D3A',
-      meta: '10 encontros especiais com mamãe',
+      meta: '10 encontros especiais com mãe e irmã',
       atual: `${famFeitos} / 10 encontros`,
       pct: Math.min(100, Math.round((famFeitos / 10) * 100)),
       extra: `${state.familia.ideias.length} ideias salvas`
     },
     {
       num: '05', tab: 'saude', area: 'Saúde', color: '#0F7B6C',
-      meta: '200 dias de exercício em 2027',
+      meta: 'Treinar em 200 dias em 2027',
       atual: `${saudeStats.feitos} / 200 dias (${saudeStats.pct.toFixed(1)}%)`,
       pct: Math.round(saudeStats.pct),
       extra: `Faltam ${saudeStats.faltam} · pode perder ${Math.max(0, saudeStats.possoPerder)}`
@@ -870,7 +870,7 @@ function renderResumo() {
     },
     {
       num: '07', tab: 'leitura', area: 'Leitura', color: '#A67B17',
-      meta: '150 dias de leitura em 2027',
+      meta: 'Ler em 150 dias em 2027',
       atual: `${leituraStats.feitos} / 150 dias (${leituraStats.pct.toFixed(1)}%)`,
       pct: Math.round(leituraStats.pct),
       extra: `${state.leitura.livros.length} livro(s) na estante`
@@ -903,7 +903,7 @@ function renderResumo() {
     <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
       <div>
         <div class="eyebrow text-[#7C7367] mb-1">VISÃO GERAL · 2027</div>
-        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#1F1C18]">Suas 8 metas do ano</h2>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#1F1C18]">Metas 2027</h2>
         <p class="text-sm text-[#6F685F] mt-1">Tudo se atualiza automaticamente conforme você registra seus dias e momentos nas abas.</p>
       </div>
       <button onclick="openEditMetasModal()" class="btn btn-ghost text-xs py-1.5 px-3">Editar textos das metas</button>
@@ -964,13 +964,13 @@ function renderResumo() {
 
 function openEditMetasModal() {
   const defaults = [
-    { key: 'trabalho', label: 'Meta 01 · Trabalho', def: 'Despejo único · Revisão semanal' },
-    { key: 'mestrado', label: 'Meta 02 · Mestrado', def: 'Dedicação semanal · Defender ·' },
-    { key: 'casamento', label: 'Meta 03 · Casamento', def: '20 encontros intencionais com o Marcos' },
-    { key: 'familia', label: 'Meta 04 · Família', def: '10 encontros especiais com mamãe' },
-    { key: 'saude', label: 'Meta 05 · Saúde', def: '200 dias de exercício em 2027' },
+    { key: 'trabalho', label: 'Meta 01 · Trabalho', def: 'Sistema único até 31/03 + revisão toda sexta' },
+    { key: 'mestrado', label: 'Meta 02 · Mestrado', def: 'Defender em out/2027 · banca início de set · 2x 2h/sem' },
+    { key: 'casamento', label: 'Meta 03 · Casamento', def: '20 encontros intencionais a dois com o Marcos' },
+    { key: 'familia', label: 'Meta 04 · Família', def: '10 encontros especiais com mãe e irmã' },
+    { key: 'saude', label: 'Meta 05 · Saúde', def: 'Treinar em 200 dias em 2027' },
     { key: 'hobbies', label: 'Meta 06 · Hobbies', def: 'Fazer 4 hobbies no ano (oficina, casa ou amigas)' },
-    { key: 'leitura', label: 'Meta 07 · Leitura', def: '150 dias de leitura em 2027' },
+    { key: 'leitura', label: 'Meta 07 · Leitura', def: 'Ler em 150 dias em 2027' },
     { key: 'viagens', label: 'Meta 08 · Viagens', def: 'Conhecer 2 capitais brasileiras em 2027' },
   ];
   document.getElementById('modal-root').innerHTML = `
@@ -1196,7 +1196,7 @@ function renderMestrado() {
     <div class="mb-6">
       <div class="eyebrow text-[#5E3B6E] mb-1">PILAR 02 · MESTRADO</div>
       <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Gestão da Dissertação</h2>
-      <p class="text-sm text-[#6F685F] mt-1">Meta: defender, com 2h por semana protegidos na agenda.</p>
+      <p class="text-sm text-[#6F685F] mt-1">Meta: defender em outubro/2027, versão completa à banca no início de setembro e 2 blocos de 2h por semana protegidos na agenda.</p>
     </div>
 
     <!-- KPI Row -->
@@ -1436,10 +1436,7 @@ function renderMomentosTab(key) {
   const eyebrow = isCas ? 'PILAR 03 · CASAMENTO' : 'PILAR 04 · FAMÍLIA';
   const title = isCas ? 'Eu & Marcos · 20 Encontros' : 'Mãe & Irmã · 10 Encontros';
   const subtitle = isCas
-    ? 'Guarde ideias de "amorzinho" e registre os momentos intencionais a dois com fotos
-    
-    
-  e memórias.'
+    ? 'Guarde ideias de "amorzinho" e registre os momentos intencionais a dois com fotos e memórias.'
     : 'Anote ideias de passeios e registre os 10 momentos especiais juntas em 2027.';
 
   const data = state[key];
@@ -1561,8 +1558,6 @@ function renderMomentosTab(key) {
 }
 
 function onPhotoSelectLabel(input, labelId) {
-
-  
   const el = document.getElementById(labelId);
   if (el && input.files && input.files[0]) {
     el.textContent = `Foto selecionada: ${input.files[0].name.slice(0, 22)}`;
