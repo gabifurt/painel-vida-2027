@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html class="light" lang="pt-BR"><head><meta http-equiv="Content-Security-Policy" content="script-src 'unsafe-inline' https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js https://www.gstatic.com/antigravity/libs/tailwindcss/3.4.17/tailwindcss.min.js; frame-src 'none'; object-src 'none'"><script>(function(){var MAX_BLOBS=16,blobOrder=[],blobMap=typeof Map==="function"?new Map():null;var EXT_MIMES=[[".csv","text/csv"],[".tsv","text/tab-separated-values"],[".json","application/json"],[".txt","text/plain"],[".md","text/markdown"],[".svg","image/svg+xml"]];var winUrl=window.URL;var sched=typeof window.setTimeout==="function"?window.setTimeout.bind(window):setTimeout;if(blobMap&&winUrl&&typeof winUrl.createObjectURL==="function"){var origCreate=winUrl.createObjectURL;winUrl.createObjectURL=function(obj){var u=origCreate.apply(this,arguments);try{if(typeof u==="string"&&obj instanceof Blob){if(!blobMap.has(u)){blobOrder.push(u);while(blobOrder.length>MAX_BLOBS){var old=blobOrder.shift();if(old)blobMap.delete(old);}}blobMap.set(u,obj);}}catch(e){}return u;};if(typeof winUrl.revokeObjectURL==="function"){var origRevoke=winUrl.revokeObjectURL;winUrl.revokeObjectURL=function(u){if(typeof u==="string"){sched(function(){try{blobMap.delete(u);var idx=blobOrder.indexOf(u);if(idx!==-1)blobOrder.splice(idx,1);}catch(e){}},0);}return origRevoke.apply(this,arguments);};}}function hasUserActivation(){var ua=window.navigator&&window.navigator.userActivation;return Boolean(ua&&ua.isActive);}function inferMime(fileName){var low=String(fileName||"").trim().toLowerCase();for(var i=0;i<EXT_MIMES.length;i++){var e=EXT_MIMES[i][0];if(low.length>e.length&&low.slice(-e.length)===e)return EXT_MIMES[i][1];}return "";}function postDataUrl(dataUrl,fileName){if(typeof dataUrl!=="string"||dataUrl.slice(0,5).toLowerCase()!=="data:")return;window.parent.postMessage({type:"DOWNLOAD",dataUrl:dataUrl,fileName:fileName||""},"*");}function sendBlob(blob,fileName){if(!(blob instanceof Blob)||typeof FileReader!=="function")return;var bt=String(blob.type||"").trim().toLowerCase();if(!bt||bt==="application/octet-stream"){var inf=inferMime(fileName);if(inf){try{blob=new Blob([blob],{type:inf});}catch(e){}}}var reader=new FileReader();reader.onload=function(){if(typeof reader.result==="string")postDataUrl(reader.result,fileName);};try{reader.readAsDataURL(blob);}catch(e){}}function isDownloadAnchor(el){if(!el||el.nodeType!==1||typeof el.hasAttribute!=="function")return false;var tag=String(el.localName||el.tagName||"").toLowerCase();return (tag==="a"||tag==="area")&&el.hasAttribute("download");}function forwardAnchor(el){if(!isDownloadAnchor(el)||!hasUserActivation())return false;var rawHref=(el.getAttribute("href")||"").trim();if(!rawHref)return false;var scheme=rawHref.slice(0,5).toLowerCase();var fileName=el.getAttribute("download")||"";if(scheme==="data:"){postDataUrl(rawHref,fileName);return true;}if(scheme==="blob:"){var tracked=blobMap?blobMap.get(rawHref):null;if(tracked){sendBlob(tracked,fileName);return true;}if(typeof fetch==="function"){fetch(rawHref).then(function(r){return r.blob();}).then(function(b){sendBlob(b,fileName);}).catch(function(){});return true;}}return false;}function wrapClick(proto){if(!proto||typeof proto.click!=="function")return;var origClick=proto.click;proto.click=function(){if(forwardAnchor(this))return;return origClick.apply(this,arguments);};}var htmlProto=window.HTMLElement&&window.HTMLElement.prototype;var anchorProto=window.HTMLAnchorElement&&window.HTMLAnchorElement.prototype;wrapClick(htmlProto);if(anchorProto&&Object.prototype.hasOwnProperty.call(anchorProto,"click")){wrapClick(anchorProto);}document.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var path=typeof e.composedPath==="function"?e.composedPath():null;var link=null;if(path&&path.length){for(var i=0;i<path.length;i++){if(isDownloadAnchor(path[i])){link=path[i];break;}}}else{var n=e.target;while(n){if(isDownloadAnchor(n)){link=n;break;}n=n.parentElement||n.parentNode||null;}}if(link&&forwardAnchor(link)){e.preventDefault();}},true);})();</script><style data-host-theme="">:root { --background: #FFFFFF; --foreground: #0A0A0C; --primary: #2F75C3; --primary-foreground: #FFFFFF; --secondary: rgb(10 10 12 / 0.06); --secondary-foreground: #3F3F46; --muted: rgb(10 10 12 / 0.038); --muted-foreground: #71717A; --placeholder: #8E8E95; --sidebar: #FAFAFA; --sidebar-secondary: rgb(10 10 12 / 0.075); --sidebar-muted: rgb(10 10 12 / 0.042); --content: #FFFFFF; --card: #FFFFFF; --card-border: rgb(10 10 12 / 0.07); --border: rgb(10 10 12 / 0.06); --code-foreground: color-mix(in oklab, #3F3F46 65%, #2F75C3); --link: #1d588e; --success: #58983f; --warning: #ac830b; --error: #f05151; --chart-1: #1d4ed8; --chart-2: #b45309; --chart-3: #15803d; --chart-4: #7e22ce; --chart-5: #be123c; --chart-6: #0369a1; --accent: #2F75C3; --font-family: "Google Sans Flex", "Google Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; --editor-font-family: 'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace; --font-size: 14px; --theme-type: light; } html, body { margin: 0; padding: 0; overflow: hidden; color-scheme: light; background-color: transparent; color: var(--foreground, inherit); font-family: var(--font-family, sans-serif); } html { font-size: 16px; } body { font-size: var(--font-size, 14px); } body.font-sans, body .font-sans { font-family: var(--font-family, sans-serif); } body :is(code, pre, kbd, samp), body .font-mono { font-family: var(--editor-font-family, ui-monospace, monospace); } body, body :where(.font-sans) { --font-weight-light: 250; --font-weight-normal: 350; --font-weight-medium: 450; --font-weight-semibold: 550; --font-weight-bold: 650; --font-weight-black: 850; --agy-gsf-rond: 0; --agy-gsf-slnt: 0; --agy-gsf-wdth: 92; --agy-gsf-bold-wght: 490; --agy-gsf-wght: initial; --agy-gsf-fvs: initial; --agy-gsf-italic: normal; font-weight: 350; font-variation-settings: "ROND" var(--agy-gsf-rond), "slnt" var(--agy-gsf-slnt), "wdth" var(--agy-gsf-wdth); } body { font-variant-ligatures: no-contextual; } body :is(h1, h2) { --agy-gsf-rond: 20; --agy-gsf-wdth: 100; --agy-gsf-bold-wght: 650; font-variation-settings: var(--agy-gsf-fvs, "ROND" var(--agy-gsf-rond), "slnt" var(--agy-gsf-slnt), "wdth" var(--agy-gsf-wdth)); } body :is(h3, h4, h5, h6) { --agy-gsf-rond: 20; --agy-gsf-wdth: 94; --agy-gsf-bold-wght: 650; font-variation-settings: var(--agy-gsf-fvs, "ROND" var(--agy-gsf-rond), "slnt" var(--agy-gsf-slnt), "wdth" var(--agy-gsf-wdth)); } body :is(b, strong), body :is(b, strong) :is(code, pre, kbd, samp, .font-mono, .code-block, .katex):not(.font-sans) { font-weight: max(600, var(--agy-gsf-bold-wght)); } body :is(b, strong) { --agy-gsf-wght: , "wght" var(--agy-gsf-bold-wght); font-variation-settings: var(--agy-gsf-fvs, "ROND" var(--agy-gsf-rond), "slnt" var(--agy-gsf-slnt), "wdth" var(--agy-gsf-wdth) var(--agy-gsf-wght,)); } body :is(i, em, .italic):not(.codicon, .google-symbols), body :is(i, em, .italic):not(.codicon, .google-symbols) :is(code, pre, kbd, samp, .font-mono, .code-block, .katex):not(.font-sans, .codicon, .google-symbols) { --agy-gsf-slnt: -10; font-style: var(--agy-gsf-italic, normal); font-variation-settings: var(--agy-gsf-fvs, "ROND" var(--agy-gsf-rond), "slnt" var(--agy-gsf-slnt), "wdth" var(--agy-gsf-wdth) var(--agy-gsf-wght,)); } body :where(code, pre, kbd, samp, .font-mono, .code-block, .katex, .google-symbols):where(:not(.font-sans)) { font-weight: 400; } body :is(code, pre, kbd, samp, .font-mono, .code-block, .katex, .google-symbols):not(.font-sans) { --font-weight-light: 300; --font-weight-normal: 400; --font-weight-medium: 500; --font-weight-semibold: 600; --font-weight-bold: 700; --font-weight-black: 900; --agy-gsf-bold-wght: 600; --agy-gsf-fvs: normal; --agy-gsf-italic: italic; font-variation-settings: normal; }</style><script>(function(){var h=document.head;if(!h||h.querySelector('link[data-host-fonts]'))return;var l=document.createElement('link');l.rel='stylesheet';l.setAttribute('data-host-fonts','');l.href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400..700;1,400..700&family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Google+Sans+Flex:ROND,opsz,slnt,wdth,wght@0..100,6..144,-10..0,92..100,100..1000&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap";h.appendChild(l);})();</script><link rel="stylesheet" data-host-fonts="" href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400..700;1,400..700&amp;family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&amp;family=Google+Sans+Flex:ROND,opsz,slnt,wdth,wght@0..100,6..144,-10..0,92..100,100..1000&amp;family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&amp;display=swap"><style>html, body { overflow: auto; }</style><script>(function(){var t=window.tailwind=window.tailwind||{};if(!t.config){t.config={darkMode:'class'};}else if(t.config.darkMode!=='class'){t.config.darkMode='class';}})();document.addEventListener('DOMContentLoaded',function(){(function(){var t=window.tailwind=window.tailwind||{};if(!t.config){t.config={darkMode:'class'};}else if(t.config.darkMode!=='class'){t.config.darkMode='class';}})();});window.addEventListener('load',function(){(function(){var t=window.tailwind=window.tailwind||{};if(!t.config){t.config={darkMode:'class'};}else if(t.config.darkMode!=='class'){t.config.darkMode='class';}})();});</script><style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sticky{position:sticky}.top-0{top:0px}.z-40{z-index:40}.-mx-1{margin-left:-0.25rem;margin-right:-0.25rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mt-1{margin-top:0.25rem}.mb-0\.5{margin-bottom:0.125rem}.mb-4{margin-bottom:1rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-2{height:0.5rem}.h-9{height:2.25rem}.h-full{height:100%}.max-h-\[90vh\]{max-height:90vh}.min-h-screen{min-height:100vh}.w-2{width:0.5rem}.w-9{width:2.25rem}.w-full{width:100%}.max-w-6xl{max-width:72rem}.max-w-lg{max-width:32rem}.shrink-0{flex-shrink:0}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-\[\#E5DDD0\]{--tw-border-opacity:1;border-color:rgb(229 221 208 / var(--tw-border-opacity, 1))}.border-\[\#E9E3DA\]{--tw-border-opacity:1;border-color:rgb(233 227 218 / var(--tw-border-opacity, 1))}.border-\[\#EFEAE2\]{--tw-border-opacity:1;border-color:rgb(239 234 226 / var(--tw-border-opacity, 1))}.bg-\[\#1F1C18\]{--tw-bg-opacity:1;background-color:rgb(31 28 24 / var(--tw-bg-opacity, 1))}.bg-\[\#F1ECE4\]{--tw-bg-opacity:1;background-color:rgb(241 236 228 / var(--tw-bg-opacity, 1))}.bg-\[\#F4EFE6\]{--tw-bg-opacity:1;background-color:rgb(244 239 230 / var(--tw-bg-opacity, 1))}.bg-\[\#FAF8F5\]\/95{background-color:rgb(250 248 245 / 0.95)}.bg-white\/80{background-color:rgb(255 255 255 / 0.8)}.bg-\[\#FAF8F5\]{--tw-bg-opacity:1;background-color:rgb(250 248 245 / var(--tw-bg-opacity, 1))}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.pb-1\.5{padding-bottom:0.375rem}.pb-16{padding-bottom:4rem}.pb-2{padding-bottom:0.5rem}.pt-3{padding-top:0.75rem}.pt-1{padding-top:0.25rem}.text-left{text-align:left}.font-serif{font-family:ui-serif, Georgia, Cambria, "Times New Roman", Times, serif}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-semibold{font-weight:600}.italic{font-style:italic}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.text-\[\#1F1C18\]{--tw-text-opacity:1;color:rgb(31 28 24 / var(--tw-text-opacity, 1))}.text-\[\#595249\]{--tw-text-opacity:1;color:rgb(89 82 73 / var(--tw-text-opacity, 1))}.text-\[\#6F685F\]{--tw-text-opacity:1;color:rgb(111 104 95 / var(--tw-text-opacity, 1))}.text-\[\#7B746B\]{--tw-text-opacity:1;color:rgb(123 116 107 / var(--tw-text-opacity, 1))}.text-\[\#7C7367\]{--tw-text-opacity:1;color:rgb(124 115 103 / var(--tw-text-opacity, 1))}.text-\[\#8A4A3A\]{--tw-text-opacity:1;color:rgb(138 74 58 / var(--tw-text-opacity, 1))}.text-\[\#9A254B\]{--tw-text-opacity:1;color:rgb(154 37 75 / var(--tw-text-opacity, 1))}.text-\[\#9A9287\]{--tw-text-opacity:1;color:rgb(154 146 135 / var(--tw-text-opacity, 1))}.text-\[\#B95D76\]{--tw-text-opacity:1;color:rgb(185 93 118 / var(--tw-text-opacity, 1))}.text-\[\#FAF8F5\]{--tw-text-opacity:1;color:rgb(250 248 245 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-\[\#0F7B6C\]{--tw-text-opacity:1;color:rgb(15 123 108 / var(--tw-text-opacity, 1))}.text-\[\#635D55\]{--tw-text-opacity:1;color:rgb(99 93 85 / var(--tw-text-opacity, 1))}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:border-\[\#CFC7BA\]:hover{--tw-border-opacity:1;border-color:rgb(207 199 186 / var(--tw-border-opacity, 1))}.hover\:opacity-90:hover{opacity:0.9}.group:hover .group-hover\:translate-x-0\.5{--tw-translate-x:0.125rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}}</style></head><body class="min-h-screen">
+<html class="light" lang="pt-BR"><head><meta http-equiv="Content-Security-Policy" content="script-src 'unsafe-inline' https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js https://www.gstatic.com/antigravity/libs/tailwindcss/3.4.17/tailwindcss.min.js; frame-src 'none'; object-src 'none'"><script>(function(){var MAX_BLOBS=16,blobOrder=[],blobMap=typeof Map==="function"?new Map():null;var EXT_MIMES=[[".csv","text/csv"],[".tsv","text/tab-separated-values"],[".json","application/json"],[".txt","text/plain"],[".md","text/markdown"],[".svg","image/svg+xml"]];var winUrl=window.URL;var sched=typeof window.setTimeout==="function"?window.setTimeout.bind(window):setTimeout;if(blobMap&&winUrl&&typeof winUrl.createObjectURL==="function"){var origCreate=winUrl.createObjectURL;winUrl.createObjectURL=function(obj){var u=origCreate.apply(this,arguments);try{if(typeof u==="string"&&obj instanceof Blob){if(!blobMap.has(u)){blobOrder.push(u);while(blobOrder.length>MAX_BLOBS){var old=blobOrder.shift();if(old)blobMap.delete(old);}}blobMap.set(u,obj);}}catch(e){}return u;};if(typeof winUrl.revokeObjectURL==="function"){var origRevoke=winUrl.revokeObjectURL;winUrl.revokeObjectURL=function(u){if(typeof u==="string"){sched(function(){try{blobMap.delete(u);var idx=blobOrder.indexOf(u);if(idx!==-1)blobOrder.splice(idx,1);}catch(e){}},0);}return origRevoke.apply(this,arguments);};}}function hasUserActivation(){var ua=window.navigator&&window.navigator.userActivation;return Boolean(ua&&ua.isActive);}function inferMime(fileName){var low=String(fileName||"").trim().toLowerCase();for(var i=0;i<EXT_MIMES.length;i++){var e=EXT_MIMES[i][0];if(low.length>e.length&&low.slice(-e.length)===e)return EXT_MIMES[i][1];}return "";}function postDataUrl(dataUrl,fileName){if(typeof dataUrl!=="string"||dataUrl.slice(0,5).toLowerCase()!=="data:")return;window.parent.postMessage({type:"DOWNLOAD",dataUrl:dataUrl,fileName:fileName||""},"*");}function sendBlob(blob,fileName){if(!(blob instanceof Blob)||typeof FileReader!=="function")return;var bt=String(blob.type||"").trim().toLowerCase();if(!bt||bt==="application/octet-stream"){var inf=inferMime(fileName);if(inf){try{blob=new Blob([blob],{type:inf});}catch(e){}}}var reader=new FileReader();reader.onload=function(){if(typeof reader.result==="string")postDataUrl(reader.result,fileName);};try{reader.readAsDataURL(blob);}catch(e){}}function isDownloadAnchor(el){if(!el||el.nodeType!==1||typeof el.hasAttribute!=="function")return false;var tag=String(el.localName||el.tagName||"").toLowerCase();return (tag==="a"||tag==="area")&&el.hasAttribute("download");}function forwardAnchor(el){if(!isDownloadAnchor(el)||!hasUserActivation())return false;var rawHref=(el.getAttribute("href")||"").trim();if(!rawHref)return false;var scheme=rawHref.slice(0,5).toLowerCase();var fileName=el.getAttribute("download")||"";if(scheme==="data:"){postDataUrl(rawHref,fileName);return true;}if(scheme==="blob:"){var tracked=blobMap?blobMap.get(rawHref):null;if(tracked){sendBlob(tracked,fileName);return true;}if(typeof fetch==="function"){fetch(rawHref).then(function(r){return r.blob();}).then(function(b){sendBlob(b,fileName);}).catch(function(){});return true;}}return false;}function wrapClick(proto){if(!proto||typeof proto.click!=="function")return;var origClick=proto.click;proto.click=function(){if(forwardAnchor(this))return;return origClick.apply(this,arguments);};}var htmlProto=window.HTMLElement&&window.HTMLElement.prototype;var anchorProto=window.HTMLAnchorElement&&window.HTMLAnchorElement.prototype;wrapClick(htmlProto);if(anchorProto&&Object.prototype.hasOwnProperty.call(anchorProto,"click")){wrapClick(anchorProto);}document.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var path=typeof e.composedPath==="function"?e.composedPath():null;var link=null;if(path&&path.length){for(var i=0;i<path.length;i++){if(isDownloadAnchor(path[i])){link=path[i];break;}}}else{var n=e.target;while(n){if(isDownloadAnchor(n)){link=n;break;}n=n.parentElement||n.parentNode||null;}}if(link&&forwardAnchor(link)){e.preventDefault();}},true);})();</script><style data-host-theme="">:root { --background: #FFFFFF; --foreground: #0A0A0C; --primary: #2F75C3; --primary-foreground: #FFFFFF; --secondary: rgb(10 10 12 / 0.06); --secondary-foreground: #3F3F46; --muted: rgb(10 10 12 / 0.038); --muted-foreground: #71717A; --placeholder: #8E8E95; --sidebar: #FAFAFA; --sidebar-secondary: rgb(10 10 12 / 0.075); --sidebar-muted: rgb(10 10 12 / 0.042); --content: #FFFFFF; --card: #FFFFFF; --card-border: rgb(10 10 12 / 0.07); --border: rgb(10 10 12 / 0.06); --code-foreground: color-mix(in oklab, #3F3F46 65%, #2F75C3); --link: #1d588e; --success: #58983f; --warning: #ac830b; --error: #f05151; --chart-1: #1d4ed8; --chart-2: #b45309; --chart-3: #15803d; --chart-4: #7e22ce; --chart-5: #be123c; --chart-6: #0369a1; --accent: #2F75C3; --font-family: "Google Sans Flex", "Google Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; --editor-font-family: 'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace; --font-size: 14px; --theme-type: light; } html, body { margin: 0; padding: 0; overflow: hidden; color-scheme: light; background-color: transparent; color: var(--foreground, inherit); font-family: var(--font-family, sans-serif); } html { font-size: 16px; } body { font-size: var(--font-size, 14px); } body.font-sans, body .font-sans { font-family: var(--font-family, sans-serif); } body :is(code, pre, kbd, samp), body .font-mono { font-family: var(--editor-font-family, ui-monospace, monospace); } body, body :where(.font-sans) { --font-weight-light: 250; --font-weight-normal: 350; --font-weight-medium: 450; --font-weight-semibold: 550; --font-weight-bold: 650; --font-weight-black: 850; --agy-gsf-rond: 0; --agy-gsf-slnt: 0; --agy-gsf-wdth: 92; --agy-gsf-bold-wght: 490; --agy-gsf-wght: initial; --agy-gsf-fvs: initial; --agy-gsf-italic: normal; font-weight: 350; font-variation-settings: "ROND" var(--agy-gsf-rond), "slnt" var(--agy-gsf-slnt), "wdth" var(--agy-gsf-wdth); } body { font-variant-ligatures: no-contextual; } body :is(h1, h2) { --agy-gsf-rond: 20; --agy-gsf-wdth: 100; --agy-gsf-bold-wght: 650; font-variation-settings: var(--agy-gsf-fvs, "ROND" var(--agy-gsf-rond), "slnt" var(--agy-gsf-slnt), "wdth" var(--agy-gsf-wdth)); } body :is(h3, h4, h5, h6) { --agy-gsf-rond: 20; --agy-gsf-wdth: 94; --agy-gsf-bold-wght: 650; font-variation-settings: var(--agy-gsf-fvs, "ROND" var(--agy-gsf-rond), "slnt" var(--agy-gsf-slnt), "wdth" var(--agy-gsf-wdth)); } body :is(b, strong), body :is(b, strong) :is(code, pre, kbd, samp, .font-mono, .code-block, .katex):not(.font-sans) { font-weight: max(600, var(--agy-gsf-bold-wght)); } body :is(b, strong) { --agy-gsf-wght: , "wght" var(--agy-gsf-bold-wght); font-variation-settings: var(--agy-gsf-fvs, "ROND" var(--agy-gsf-rond), "slnt" var(--agy-gsf-slnt), "wdth" var(--agy-gsf-wdth) var(--agy-gsf-wght,)); } body :is(i, em, .italic):not(.codicon, .google-symbols), body :is(i, em, .italic):not(.codicon, .google-symbols) :is(code, pre, kbd, samp, .font-mono, .code-block, .katex):not(.font-sans, .codicon, .google-symbols) { --agy-gsf-slnt: -10; font-style: var(--agy-gsf-italic, normal); font-variation-settings: var(--agy-gsf-fvs, "ROND" var(--agy-gsf-rond), "slnt" var(--agy-gsf-slnt), "wdth" var(--agy-gsf-wdth) var(--agy-gsf-wght,)); } body :where(code, pre, kbd, samp, .font-mono, .code-block, .katex, .google-symbols):where(:not(.font-sans)) { font-weight: 400; } body :is(code, pre, kbd, samp, .font-mono, .code-block, .katex, .google-symbols):not(.font-sans) { --font-weight-light: 300; --font-weight-normal: 400; --font-weight-medium: 500; --font-weight-semibold: 600; --font-weight-bold: 700; --font-weight-black: 900; --agy-gsf-bold-wght: 600; --agy-gsf-fvs: normal; --agy-gsf-italic: italic; font-variation-settings: normal; }</style><script>(function(){var h=document.head;if(!h||h.querySelector('link[data-host-fonts]'))return;var l=document.createElement('link');l.rel='stylesheet';l.setAttribute('data-host-fonts','');l.href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400..700;1,400..700&family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Google+Sans+Flex:ROND,opsz,slnt,wdth,wght@0..100,6..144,-10..0,92..100,100..1000&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap";h.appendChild(l);})();</script><link rel="stylesheet" data-host-fonts="" href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400..700;1,400..700&amp;family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&amp;family=Google+Sans+Flex:ROND,opsz,slnt,wdth,wght@0..100,6..144,-10..0,92..100,100..1000&amp;family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&amp;display=swap"><style>html, body { overflow: auto; }</style><script>(function(){var t=window.tailwind=window.tailwind||{};if(!t.config){t.config={darkMode:'class'};}else if(t.config.darkMode!=='class'){t.config.darkMode='class';}})();document.addEventListener('DOMContentLoaded',function(){(function(){var t=window.tailwind=window.tailwind||{};if(!t.config){t.config={darkMode:'class'};}else if(t.config.darkMode!=='class'){t.config.darkMode='class';}})();});window.addEventListener('load',function(){(function(){var t=window.tailwind=window.tailwind||{};if(!t.config){t.config={darkMode:'class'};}else if(t.config.darkMode!=='class'){t.config.darkMode='class';}})();});</script><style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sticky{position:sticky}.top-0{top:0px}.z-40{z-index:40}.col-span-3{grid-column:span 3 / span 3}.col-span-4{grid-column:span 4 / span 4}.col-span-5{grid-column:span 5 / span 5}.-mx-1{margin-left:-0.25rem;margin-right:-0.25rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mt-1{margin-top:0.25rem}.mb-0\.5{margin-bottom:0.125rem}.mb-4{margin-bottom:1rem}.mt-1\.5{margin-top:0.375rem}.mt-0\.5{margin-top:0.125rem}.ml-1{margin-left:0.25rem}.mr-1{margin-right:0.25rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-2{height:0.5rem}.h-9{height:2.25rem}.h-full{height:100%}.h-2\.5{height:0.625rem}.h-36{height:9rem}.h-10{height:2.5rem}.max-h-48{max-height:12rem}.max-h-\[90vh\]{max-height:90vh}.min-h-screen{min-height:100vh}.w-2{width:0.5rem}.w-9{width:2.25rem}.w-full{width:100%}.w-1\/2{width:50%}.w-8{width:2rem}.w-auto{width:auto}.w-3\.5{width:0.875rem}.min-w-0{min-width:0px}.max-w-6xl{max-width:72rem}.max-w-lg{max-width:32rem}.shrink-0{flex-shrink:0}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-0\.5{gap:0.125rem}.gap-1{gap:0.25rem}.gap-3\.5{gap:0.875rem}.gap-2\.5{gap:0.625rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.rounded-lg{border-radius:0.5rem}.rounded-t-sm{border-top-left-radius:0.125rem;border-top-right-radius:0.125rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-\[\#E5DDD0\]{--tw-border-opacity:1;border-color:rgb(229 221 208 / var(--tw-border-opacity, 1))}.border-\[\#E9E3DA\]{--tw-border-opacity:1;border-color:rgb(233 227 218 / var(--tw-border-opacity, 1))}.border-\[\#9A254B\]{--tw-border-opacity:1;border-color:rgb(154 37 75 / var(--tw-border-opacity, 1))}.border-\[\#E7C6D1\]{--tw-border-opacity:1;border-color:rgb(231 198 209 / var(--tw-border-opacity, 1))}.border-\[\#E8E2DA\]{--tw-border-opacity:1;border-color:rgb(232 226 218 / var(--tw-border-opacity, 1))}.border-\[\#EBD2DA\]{--tw-border-opacity:1;border-color:rgb(235 210 218 / var(--tw-border-opacity, 1))}.border-\[\#EFEAE2\]{--tw-border-opacity:1;border-color:rgb(239 234 226 / var(--tw-border-opacity, 1))}.border-\[\#F2EDE6\]{--tw-border-opacity:1;border-color:rgb(242 237 230 / var(--tw-border-opacity, 1))}.border-\[\#CBE7DF\]{--tw-border-opacity:1;border-color:rgb(203 231 223 / var(--tw-border-opacity, 1))}.border-\[\#E6DFD5\]{--tw-border-opacity:1;border-color:rgb(230 223 213 / var(--tw-border-opacity, 1))}.border-\[\#EAE4DC\]{--tw-border-opacity:1;border-color:rgb(234 228 220 / var(--tw-border-opacity, 1))}.border-\[\#F4EFE8\]{--tw-border-opacity:1;border-color:rgb(244 239 232 / var(--tw-border-opacity, 1))}.bg-\[\#1F1C18\]{--tw-bg-opacity:1;background-color:rgb(31 28 24 / var(--tw-bg-opacity, 1))}.bg-\[\#F1ECE4\]{--tw-bg-opacity:1;background-color:rgb(241 236 228 / var(--tw-bg-opacity, 1))}.bg-\[\#F4EFE6\]{--tw-bg-opacity:1;background-color:rgb(244 239 230 / var(--tw-bg-opacity, 1))}.bg-\[\#FAF8F5\]\/95{background-color:rgb(250 248 245 / 0.95)}.bg-white\/80{background-color:rgb(255 255 255 / 0.8)}.bg-\[\#9A254B\]{--tw-bg-opacity:1;background-color:rgb(154 37 75 / var(--tw-bg-opacity, 1))}.bg-\[\#E9F6F2\]{--tw-bg-opacity:1;background-color:rgb(233 246 242 / var(--tw-bg-opacity, 1))}.bg-\[\#ECE6DE\]{--tw-bg-opacity:1;background-color:rgb(236 230 222 / var(--tw-bg-opacity, 1))}.bg-\[\#F5F1EB\]{--tw-bg-opacity:1;background-color:rgb(245 241 235 / var(--tw-bg-opacity, 1))}.bg-\[\#FAF8F5\]{--tw-bg-opacity:1;background-color:rgb(250 248 245 / var(--tw-bg-opacity, 1))}.bg-\[\#FBF0F3\]{--tw-bg-opacity:1;background-color:rgb(251 240 243 / var(--tw-bg-opacity, 1))}.bg-\[\#FBF0F3\]\/70{background-color:rgb(251 240 243 / 0.7)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-\[\#EBF1F7\]{--tw-bg-opacity:1;background-color:rgb(235 241 247 / var(--tw-bg-opacity, 1))}.bg-\[\#F3EDF7\]{--tw-bg-opacity:1;background-color:rgb(243 237 247 / var(--tw-bg-opacity, 1))}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-4{padding-top:1rem;padding-bottom:1rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.pb-1\.5{padding-bottom:0.375rem}.pb-16{padding-bottom:4rem}.pb-2{padding-bottom:0.5rem}.pt-3{padding-top:0.75rem}.pt-1\.5{padding-top:0.375rem}.pt-2{padding-top:0.5rem}.pr-2{padding-right:0.5rem}.pr-1{padding-right:0.25rem}.pt-1{padding-top:0.25rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-serif{font-family:ui-serif, Georgia, Cambria, "Times New Roman", Times, serif}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-\[11px\]{font-size:11px}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-\[10px\]{font-size:10px}.font-bold{font-weight:700}.font-semibold{font-weight:600}.font-medium{font-weight:500}.font-normal{font-weight:400}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-\[\#1F1C18\]{--tw-text-opacity:1;color:rgb(31 28 24 / var(--tw-text-opacity, 1))}.text-\[\#595249\]{--tw-text-opacity:1;color:rgb(89 82 73 / var(--tw-text-opacity, 1))}.text-\[\#6F685F\]{--tw-text-opacity:1;color:rgb(111 104 95 / var(--tw-text-opacity, 1))}.text-\[\#7B746B\]{--tw-text-opacity:1;color:rgb(123 116 107 / var(--tw-text-opacity, 1))}.text-\[\#7C7367\]{--tw-text-opacity:1;color:rgb(124 115 103 / var(--tw-text-opacity, 1))}.text-\[\#8A4A3A\]{--tw-text-opacity:1;color:rgb(138 74 58 / var(--tw-text-opacity, 1))}.text-\[\#9A254B\]{--tw-text-opacity:1;color:rgb(154 37 75 / var(--tw-text-opacity, 1))}.text-\[\#9A9287\]{--tw-text-opacity:1;color:rgb(154 146 135 / var(--tw-text-opacity, 1))}.text-\[\#B95D76\]{--tw-text-opacity:1;color:rgb(185 93 118 / var(--tw-text-opacity, 1))}.text-\[\#FAF8F5\]{--tw-text-opacity:1;color:rgb(250 248 245 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-\[\#0F7B6C\]{--tw-text-opacity:1;color:rgb(15 123 108 / var(--tw-text-opacity, 1))}.text-\[\#2C4A6E\]{--tw-text-opacity:1;color:rgb(44 74 110 / var(--tw-text-opacity, 1))}.text-\[\#2F2B26\]{--tw-text-opacity:1;color:rgb(47 43 38 / var(--tw-text-opacity, 1))}.text-\[\#57514A\]{--tw-text-opacity:1;color:rgb(87 81 74 / var(--tw-text-opacity, 1))}.text-\[\#7A1D3B\]{--tw-text-opacity:1;color:rgb(122 29 59 / var(--tw-text-opacity, 1))}.text-\[\#7A4B5A\]{--tw-text-opacity:1;color:rgb(122 75 90 / var(--tw-text-opacity, 1))}.text-\[\#8C857B\]{--tw-text-opacity:1;color:rgb(140 133 123 / var(--tw-text-opacity, 1))}.text-\[\#B44343\]{--tw-text-opacity:1;color:rgb(180 67 67 / var(--tw-text-opacity, 1))}.text-\[\#5E3B6E\]{--tw-text-opacity:1;color:rgb(94 59 110 / var(--tw-text-opacity, 1))}.text-\[\#635D55\]{--tw-text-opacity:1;color:rgb(99 93 85 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.accent-\[\#0F7B6C\]{accent-color:#0F7B6C}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.last\:border-0:last-child{border-width:0px}.hover\:border-\[\#CFC7BA\]:hover{--tw-border-opacity:1;border-color:rgb(207 199 186 / var(--tw-border-opacity, 1))}.hover\:bg-\[\#EAE4DC\]:hover{--tw-bg-opacity:1;background-color:rgb(234 228 220 / var(--tw-bg-opacity, 1))}.hover\:opacity-90:hover{opacity:0.9}.group:hover .group-hover\:translate-x-0\.5{--tw-translate-x:0.125rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:col-span-2{grid-column:span 2 / span 2}.sm\:col-span-3{grid-column:span 3 / span 3}.sm\:col-span-4{grid-column:span 4 / span 4}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-6{grid-column:span 6 / span 6}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}}</style></head><body class="min-h-screen">
 
 
   <meta charset="UTF-8">
@@ -8,8 +8,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Vida 2027">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231F1C18'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='30' fill='%23FAF8F5'%3E27%3C/text%3E%3C/svg%3E">
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231F1C18'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='30' fill='%23FAF8F5'%3E27%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
+  <link rel="shortcut icon" type="image/png" href="data:image/png;base64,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">
+  <link rel="apple-touch-icon" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAANiElEQVR42t2ba3Bc5XnHf897ztmLVitZkm2ErGCGGHPzUC4hweAgzMXG5pqG27RQSDJQ28WhzbcymaEJF2cm6ZBm2inEhpLECVjYE5wwJSlkCp0hKW4n1HcgxrYsYcuybGm1K612zznv0w97sWQkayULkHhn9oNWOue8z///PP/novc4jG8ZwAGEqbec4gdAK71IxmG4AOHQL+fOnTtjKlje1taWPmFvUtxzOBkAOKUbzZkzp9mV4HoRuVnRZrVy9jiBnOylRsCihwTpEPQ1deSVtrbO3UOI05N5hFQAjjY3n7bAFfmWKl81xtSAogqq+qnHggIigkhhy1Y1QPU/jcj397Ufem0IEHY8AJQvmDvntH9A5O+NMRFrLSe4lZki8a8qoqiqWOsaY1DHgNUX86E8dPDgwaNDPXksAAxgm5ub6x0JfmHELLXWohDIVBVAESSfR42DVsUUq9b0D4jxXBM65k+h1b/s6Oj8n5FAkJEAaWpqqvec8FVHnMsCa30Bd4oqf9F4H7+5kcGLLyCsrwNVvI5DRP+4PfD6Mq56bk9gdWkRhGHhICMJ3tzmxtccY64rGu8xVVeR+dy58+i/5gpQRYICwRrxMP1Zql95PfSOpRzrOl3GDS/ct6+rq2i3PTGGHSA8s7nxUTMdjAcILbY6Qfbyi5EgRHI+RXVGBgaxiTjZhZc6Vm1gRGZb36wvGi9DjS7H/ZlNTeeo6AuqKjJ1C57ijgXJ5cldMJ/85+ci+TwYM/z3QUBYW0Pkw8NGevsCE/HmzahO7O1NZ/6vaLuaoaGgJnzEGONpwT2EabA0Fjl5QjMGjUQQVaOqakUfaW5ujg8NAQHCuXPnNoJ8Va1VOe4ZU9jyggaY3nTB7UeqdQQk72My/eAYo9ZaI+YcY/1rixe4pqWlaGw4uMwYk7DThX1VNOIR+aAN52gPGouCtWUNILTYqioie9twuo+inouCioiK4XaAlpaCoS4QnDGn8WXHkVut1ZDp4AGlLOAHBLMbyCy5CltTXQABwHFw2w9R/dp/IXmfYqmoAqLKoVDcz3d0dAwKYFpaWsz+D95724hcYlXtFKrwKgTBx8Zj5BacQ9A4C6wlsredyPt7C97gOMUwQaXg+1nXmnM/OHiw3QXsvn37alHO1kIcCdNpqaKeh+TyxN9+p5AJ9HiIFH4u64MoWCNS5Ut4NtDuFkAU1VGahekCAo5BnehHv1cdrdOzFOP/s7F0XHOQ8nLHH3Iy7KOq6AkoS0FwUFWstRXf1xgzCc5Q+TPHDYDjOPi+Ty6Xw/d9rLU4joMxZpjRYRigCpFIhHg8juM4hGF4UuN932dwcPDUC0RjqKqqmnwAVJVUKkVdXT3nnXc+8+fP58wz59LYeDr1DfVEozFUlVxukK6uI+zZs4d33vkj27duJd3XR01tbfk+JxofBAGzZ8/mnHPPQ204QR1WxDhkMmm2bd1aJuSUARARwjAkFovx5JNrWPTlq2hqasKLxse8uQ3ybNu2jeeeXUdr6wY8z8PzvGEuaoyhv7+fG2+8kafX/luxQp1IKBSue2/3Dq6/7trJAwDAWksikeDOu+7EiybIZTOgAf/x29/yq19tpquri2QyyaJFi7jrrrtxPY/Q93Fcl4suuZQfXfIFlixdysMPryafy+O67jBPKHmBtZZcNjMhLbDWEo0nGBgY+HhEUFXp7e1lxgwhGqviB9//Hk88/jgiguM4qCqtGzbwm1dfZd1zzxOLxVAbksv2Y63lplu+gus6fO3++3Fdd1QRNMaMS8SA8v2GalHFmjHedOtG4rz5xu9Y8+ST1NXVUV9fTzKZpLa2ltNPP51Xfv1r/vlH/4QXiWGtxRiD67pk+/u4Yfkt3H77HaRSKRzHGVXE4omacX1KHqOqI4I7OR4AeK6LiLB+/fryZoMgGOYlM+rq2Lz5ZVZ/85vE43HCMByWMm+/4w5aWzd8RAxLK5PJsP7pfyWXyxUM05N7pTGG++6/n2QyiYhhy5Yt9Pf3M2PGjJNmnvEDYC3pTAY/CNi2dSuxWOwjD7DW4nkenZ2d7N+/nwUXXkQQ9JfdWzTg7HnzaGhoIJ1OD2PLWksYhvT1pfjemjWkUik8z0WtjkiG67r0pvq55eblPPTw3yEakk4dY+2PnyESiYwK8LgBKLlVOp3mphuXo6qk02k8zxvxISVV7+3tAWTY31hrqUokiMXjpFKpYc/wPA/HcaitrWXmzJlEIpGPiOWJmpFIJHj00UfxXAckwks/eZ53332XhoaGYZ45aSJ47NixsuiNFTB2BObESKGIyucxQwon13U5cuQIf/j9WxzpOkQulyt710gAOI5DT08Pt956Gxddehl+LstgLse6deuIx+MfXyXoed6omxoKVCQSpSZZUyhOhhiKuBxoa+Po0aNEo9FyGZ1IJNiyZQu33rwcESEej2OMGfU51lqi0SgrV63EhiFetIqf/eyn7N69e1zsTyAL6EmNL5W0M2fO5HNnfA4b+mUArA0RMbz6m1fJZgcwQ7yo5AXV1dUkEokxy/G+vj6WLr2By750BWGQJ93Xy7MTYH/cAFRSh2ezWS699As0zDoNP58vV5LxqiT7977Pz9evJ5mswZ4goKUmZiwDRmJ/40sb2LVrF1VVVZ8uACUQ/uq++8rpKwxDItEYAwMDrF69mp6eHlzXq1ilR2J/yZKlfPHyKwmDPJm+3gnF/qQD4HkeR44c4Z577+Wqq68lN1ioAGNV1aTTGe6/7x5+/9ZbJJNJrA0n9IwS+6tWrUJtkf2NrezauXNC7E8aAJ7n0d3dzeJrruGxJ9aQHxzAWks8UcN77+7iz2+7md+9/jp1dXUVFScnY//6JUv44sIrCPw8mXSKdWvXEovFJmT8KQMgIriuS1dXF4sXL+YnP11P1PNwXId4ooYNL6znlpuWs337durq6salziOxH4lEiuxbvGgVmza2snPnThKJxCcPgDGFBqi7u5t77r2X9T9/kepEAi8ap6vrCCse+DqrVq5gYCBLMpkkCIJyszPx2F/ClxZeSeDn6J8E9ic8E3Rdl0wmg+u6PPHkGlateggxAiJsemkD3/3Oo7S3t1NXV1cuca215VY1Ho+Pq2srsb+yzH6CF36xjh07dlDfUE8YhBMX7fEqvDGG7u5u5s8/h9aNm/ib1X+LOC4dHR2seOAbPPjANzh69Cj19fXlRiiXy3HWWWfx8ubNbGh9icbGRnzfrwiEcuxffz2XL1xUYD+TYu26Hxdbbj0l/XLHY/zg4CBBELBixUoe+fa3qamtB5RNL7Xy+GPfob29nfr6+nJOH+rytbW1XLHoaiAsK3apQ6yYfVW8aIIXX3iWndt3UFffQBgGHz8AJeObmpp4/Ik13LD8Jmzos3vXDp54/Lts2riReDxOLBYb1uQMbY4ymQxBPks2m604Zh3HIZXqZdnyG1l4xZfx81nyfsjatWuJxmIU/onFxwuAiDA4OMi8efPY9MvNzJrdSLa/D8+LEAY+d999N6tWrcJaRa0dYZ4p2DCkOpksZ41Kh56F9jrCqpXH2d/w4nNs376tHGKfCAD5fJ6mOXOYNbuRgUyq2AqHLLjwz1hw4cUVj1SC/OC4lD+VSrFs2TIWXllg3w9C1q4txr4qk7EqCoESCL6fQ1XL+dz300XWZcxZWmmIEQRBRZsvacQDDz6I7/t40SpaNzzPtm2Tx37FABRa3AieF8Xzoqf0wFiR3ZOBUGL/zjvv4qqrryuP2J955plJZb/iiVA0GuXAgQP88KkfEFaYvj4aAIXZgA0tPT3HRp0oDR2tWRvyw6f+EVTZt3cPe/b8acJNz6jeDYVDzxrk9huhVouHT0bq89PpdMH4iTBQvExEqKmpGdMLRIRMJkM+nwMEz/NIJpOTwb41IsZau7jtw8NvuCfMGkf1As/zmDVr1qSgHobhmIaoKslkEmOO/0ttsuK+CLCWQ0BVZaxwGCp+n9SqZEByCvf2SqWwiEgWoaPo+Mpne4lVzYnndJQAMG1tbYOoHiiK22cZABUQlIHBwVntAKalheJJe94o/O4zDYAVI6qi/3348LYs4Jg33yyemFRnk7U2kOlyRG4i9Jfkz9IK2JaW4yWcATijufF1R+Tq4lE55zPo/qroMS+Q8/d0dnYPnQcIYEX1MZ1ux+QqZz8UYwzKv+zp7DxStF2HvmbmpNL9e2uT1RcYxyywqoFMpwOTFRQ/anWfE018raenxy9FxFADLWBCcVdYa/c5Ii4VvHY2HYwvcSzoX+zduzc1VBLMiRrR0dFxzAp3qmqPiDgKwTQ2PgSkWPr+9f4PD79d1DY72kzQAk57e+f/BrAU1UOOEZcCCNPpJKkqBCLiiBCGlgcPfNi1tljtDvNqZ5Rs4fT1ZTqStdEXwCxwjJnP8TdH7YnN1JTJcGALR+IxjjFGVd/XUL5y4OChl4vGByN2g6O15SW05jaf9nVBviVGLigdeig2M1PFK4xI6YSqYK09jOrTzkD+qb09PSlGeWewEgbLb4+ef/75kYF09zLU3KZwLaozjTHxT5t2EbBWLegxkD+A/tLk9d/3dXUdHhLmdiwDxxzRDUWwubk5HlNt8AnmTZEk1+klcgf37DnWd8Ke7WT2NsLwV9Sn4jIt43zJ8/8BiWzeIuiUUYYAAAAASUVORK5CYII=">
   <title>Painel da Vida 2027</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <script>
@@ -337,6 +338,14 @@ function createEmptyState() {
     },
     financas: {
       mesSelecionado: 0,
+      subTab: 'visao',
+      configMensal: {}, // { "0": { salarioGabi: 0, salarioMarcos: 0, pctCasa: 40 } }
+      cartoes: [
+        { id: 'card-casa', nome: 'Cartão da Casa', titular: 'Gabi', fechamento: 25, vencimento: 5, cor: '#9A254B' },
+        { id: 'card-gabi', nome: 'Cartão Gabi', titular: 'Gabi', fechamento: 20, vencimento: 1, cor: '#5E3B6E' },
+        { id: 'card-marcos', nome: 'Cartão Marcos', titular: 'Marcos', fechamento: 22, vencimento: 5, cor: '#2C4A6E' },
+        { id: 'card-ml', nome: 'Mercado Livre', titular: 'Gabi', fechamento: 18, vencimento: 28, cor: '#A67B17' },
+      ],
       transacoes: [],
       investimentos: []
     }
@@ -488,32 +497,49 @@ function createSampleState() {
     { id: uid(), data: '2027-03-10', hora: '09:00', especialidade: 'Endocrinologista', medico: 'Dr. Exemplo', local: 'Consultório', notas: 'Revisão semestral de vitaminas e tireoide.', realizada: false },
   ];
 
-  // Finanças (Jan & Fev exemplos para mostrar comparativo!)
-  s.financas.mesSelecionado = 1; // Fev
+  // Finanças (Exemplos do casal Gabi & Marcos para ilustrar divisão proporcional, cartões e investimentos!)
+  s.financas.mesSelecionado = 1; // Fevereiro
+  s.financas.configMensal = {
+    '0': { salarioGabi: 10000, salarioMarcos: 4000, pctCasa: 40 },
+    '1': { salarioGabi: 10000, salarioMarcos: 4000, pctCasa: 40 },
+  };
   s.financas.transacoes = [
-    // Janeiro
-    { id: uid(), data: '2027-01-05', tipo: 'receita', categoria: 'Salário / Renda', descricao: 'Salário líquido', valor: 11800 },
-    { id: uid(), data: '2027-01-07', tipo: 'despesa', categoria: 'Moradia', descricao: 'Aluguel e condomínio', valor: 2900 },
-    { id: uid(), data: '2027-01-12', tipo: 'despesa', categoria: 'Mercado', descricao: 'Supermercado do mês', valor: 1350 },
-    { id: uid(), data: '2027-01-15', tipo: 'despesa', categoria: 'Alimentação', descricao: 'Restaurantes e cafés', valor: 820 },
-    { id: uid(), data: '2027-01-18', tipo: 'despesa', categoria: 'Transporte', descricao: 'Combustível e Uber', valor: 640 },
-    { id: uid(), data: '2027-01-20', tipo: 'despesa', categoria: 'Saúde', descricao: 'Academia e farmácia', valor: 510 },
-    { id: uid(), data: '2027-01-24', tipo: 'despesa', categoria: 'Lazer', descricao: 'Cinema, livros e oficina', valor: 490 },
-    { id: uid(), data: '2027-01-26', tipo: 'despesa', categoria: 'Assinaturas e cursos', descricao: 'Streamings e apps', valor: 260 },
-    // Fevereiro
-    { id: uid(), data: '2027-02-05', tipo: 'receita', categoria: 'Salário / Renda', descricao: 'Salário líquido', valor: 12100 },
-    { id: uid(), data: '2027-02-07', tipo: 'despesa', categoria: 'Moradia', descricao: 'Aluguel e condomínio', valor: 2900 },
-    { id: uid(), data: '2027-02-11', tipo: 'despesa', categoria: 'Mercado', descricao: 'Supermercado', valor: 1420 },
-    { id: uid(), data: '2027-02-14', tipo: 'despesa', categoria: 'Alimentação', descricao: 'Jantares e iFood', valor: 960 },
-    { id: uid(), data: '2027-02-17', tipo: 'despesa', categoria: 'Transporte', descricao: 'Uber e estacionamento', valor: 580 },
-    { id: uid(), data: '2027-02-19', tipo: 'despesa', categoria: 'Saúde', descricao: 'Academia e vitaminas', valor: 540 },
-    { id: uid(), data: '2027-02-22', tipo: 'despesa', categoria: 'Lazer', descricao: 'Passeio e presentes', valor: 520 },
-    { id: uid(), data: '2027-02-25', tipo: 'despesa', categoria: 'Assinaturas e cursos', descricao: 'Streamings e livros', valor: 280 },
+    // Janeiro (mês 0)
+    { id: uid(), data: '2027-01-05', dataCompra: '2027-01-05', dataPagamento: '2027-01-05', tipo: 'despesa', tipoGasto: 'Fixo (valor fixo)', escopo: 'Casa', quemPagou: 'Gabi', categoria: 'Moradia', formaPagamento: 'Pix', cartaoId: '', descricao: 'Aluguel + Condomínio', valor: 2600, pago: true, parcelaInfo: '' },
+    { id: uid(), data: '2027-01-10', dataCompra: '2027-01-10', dataPagamento: '2027-01-10', tipo: 'despesa', tipoGasto: 'Fixo (valor variável)', escopo: 'Casa', quemPagou: 'Gabi', categoria: 'Saúde', formaPagamento: 'Boleto', cartaoId: '', descricao: 'Plano de saúde (com coparticipação)', valor: 680, pago: true, parcelaInfo: '' },
+    { id: uid(), data: '2027-01-12', dataCompra: '2027-01-12', dataPagamento: '2027-01-12', tipo: 'despesa', tipoGasto: 'Fixo (valor variável)', escopo: 'Casa', quemPagou: 'Marcos', categoria: 'Moradia', formaPagamento: 'Pix', cartaoId: '', descricao: 'Energia + Água', valor: 390, pago: true, parcelaInfo: '' },
+    { id: uid(), data: '2027-01-18', dataCompra: '2027-01-18', dataPagamento: '2027-01-18', tipo: 'despesa', tipoGasto: 'Variável', escopo: 'Casa', quemPagou: 'Marcos', categoria: 'Mercado', formaPagamento: 'Débito', cartaoId: '', descricao: 'Supermercado', valor: 1120, pago: true, parcelaInfo: '' },
+    // Fevereiro (mês 1) — incluindo compras feitas em Janeiro no cartão que vencem em Fevereiro!
+    { id: uid(), data: '2027-02-05', dataCompra: '2027-02-05', dataPagamento: '2027-02-05', tipo: 'despesa', tipoGasto: 'Fixo (valor fixo)', escopo: 'Casa', quemPagou: 'Gabi', categoria: 'Moradia', formaPagamento: 'Pix', cartaoId: '', descricao: 'Aluguel + Condomínio', valor: 2600, pago: true, parcelaInfo: '' },
+    { id: uid(), data: '2027-02-05', dataCompra: '2027-02-05', dataPagamento: '2027-02-05', tipo: 'despesa', tipoGasto: 'Fixo (valor fixo)', escopo: 'Casa', quemPagou: 'Marcos', categoria: 'Moradia', formaPagamento: 'Pix', cartaoId: '', descricao: 'Internet fibra', valor: 140, pago: true, parcelaInfo: '' },
+    { id: uid(), data: '2027-02-10', dataCompra: '2027-02-10', dataPagamento: '2027-02-10', tipo: 'despesa', tipoGasto: 'Fixo (valor variável)', escopo: 'Casa', quemPagou: 'Gabi', categoria: 'Saúde', formaPagamento: 'Boleto', cartaoId: '', descricao: 'Plano de saúde (com coparticipação)', valor: 740, pago: false, parcelaInfo: '' },
+    { id: uid(), data: '2027-02-12', dataCompra: '2027-02-12', dataPagamento: '2027-02-12', tipo: 'despesa', tipoGasto: 'Fixo (valor variável)', escopo: 'Casa', quemPagou: 'Marcos', categoria: 'Moradia', formaPagamento: 'Pix', cartaoId: '', descricao: 'Energia elétrica', valor: 310, pago: true, parcelaInfo: '' },
+    { id: uid(), data: '2027-02-05', dataCompra: '2027-01-19', dataPagamento: '2027-02-05', tipo: 'despesa', tipoGasto: 'Variável', escopo: 'Casa', quemPagou: 'Gabi', categoria: 'Mercado', formaPagamento: 'Cartão de Crédito', cartaoId: 'card-casa', descricao: 'Supermercado do mês', valor: 980, pago: false, parcelaInfo: '' },
+    { id: uid(), data: '2027-02-05', dataCompra: '2027-01-22', dataPagamento: '2027-02-05', tipo: 'despesa', tipoGasto: 'Variável', escopo: 'Casa', quemPagou: 'Marcos', categoria: 'Alimentação', formaPagamento: 'Cartão de Crédito', cartaoId: 'card-marcos', descricao: 'Jantar e iFood', valor: 420, pago: false, parcelaInfo: '' },
+    { id: uid(), data: '2027-02-01', dataCompra: '2027-01-14', dataPagamento: '2027-02-01', tipo: 'despesa', tipoGasto: 'Variável', escopo: 'Gabi', quemPagou: 'Gabi', categoria: 'Lazer', formaPagamento: 'Cartão de Crédito', cartaoId: 'card-gabi', descricao: 'Livros e oficina de cerâmica', valor: 320, pago: true, parcelaInfo: '' },
+    { id: uid(), data: '2027-02-05', dataCompra: '2027-01-16', dataPagamento: '2027-02-05', tipo: 'despesa', tipoGasto: 'Variável', escopo: 'Marcos', quemPagou: 'Marcos', categoria: 'Lazer', formaPagamento: 'Cartão de Crédito', cartaoId: 'card-marcos', descricao: 'Futebol e tênis', valor: 260, pago: true, parcelaInfo: '' },
   ];
   s.financas.investimentos = [
-    { id: uid(), nome: 'Reserva de emergência', tipo: 'Tesouro Selic / CDB', atual: 32000, meta: 50000 },
-    { id: uid(), nome: 'Entrada do apartamento', tipo: 'Renda Fixa', atual: 48000, meta: 120000 },
-    { id: uid(), nome: 'Fundo Viagens 2027', tipo: 'Caixinha Liquidez', atual: 3500, meta: 8000 },
+    {
+      id: uid(), nome: 'Reserva de emergência', onde: 'Nubank / Tesouro Selic', rendimento: '100% CDI', liquidez: 'Diária', atual: 32000, meta: 50000,
+      aportes: [
+        { id: uid(), data: '2027-01-06', quem: 'Gabi', valor: 1500 },
+        { id: uid(), data: '2027-01-06', quem: 'Marcos', valor: 500 },
+      ]
+    },
+    {
+      id: uid(), nome: 'Entrada do apartamento', onde: 'BTG / CDB Pós', rendimento: '105% CDI', liquidez: 'D+1', atual: 48000, meta: 120000,
+      aportes: [
+        { id: uid(), data: '2027-02-05', quem: 'Gabi', valor: 2500 },
+        { id: uid(), data: '2027-02-05', quem: 'Marcos', valor: 800 },
+      ]
+    },
+    {
+      id: uid(), nome: 'Fundo Viagens 2027', onde: 'Caixinha Nubank', rendimento: '100% CDI', liquidez: 'Imediata', atual: 3500, meta: 8000,
+      aportes: [
+        { id: uid(), data: '2027-01-15', quem: 'Casal', valor: 600 },
+      ]
+    },
   ];
 
   return s;
@@ -644,6 +670,9 @@ function deepMergeDefaults(base, loaded) {
   out.viagens = { ...base.viagens, ...(loaded.viagens || {}) };
   out.gravidez = { ...base.gravidez, ...(loaded.gravidez || {}) };
   out.financas = { ...base.financas, ...(loaded.financas || {}) };
+  if (!out.financas.configMensal || typeof out.financas.configMensal !== 'object') out.financas.configMensal = {};
+  if (!Array.isArray(out.financas.cartoes) || out.financas.cartoes.length === 0) out.financas.cartoes = base.financas.cartoes;
+  if (!out.financas.subTab) out.financas.subTab = 'visao';
   return out;
 }
 
@@ -3031,6 +3060,31 @@ function parseStatementText(content, filename, fallbackMonthIdx) {
   return results;
 }
 
+function enrichImportedTx(items, opts) {
+  const mIdx = opts && opts.payMonthIdx !== undefined ? opts.payMonthIdx : state.financas.mesSelecionado;
+  const cardId = (opts && opts.cartaoId) || '';
+  const escopo = (opts && opts.escopo) || 'Casa';
+  const quemPagou = (opts && opts.quemPagou) || 'Gabi';
+  const card = cardId ? (state.financas.cartoes || []).find(c => c.id === cardId) : null;
+  return items.filter(t => t.tipo === 'despesa').map(t => {
+    const dtCompra = t.data;
+    const dtPag = card ? addMonthsToYMD(YEAR, mIdx + 1, Number(card.vencimento) || 5, 0) : dtCompra;
+    return {
+      ...t,
+      data: dtPag,
+      dataCompra: dtCompra,
+      dataPagamento: dtPag,
+      tipoGasto: 'Variável',
+      escopo,
+      quemPagou,
+      formaPagamento: card ? 'Cartão de Crédito' : 'Pix',
+      cartaoId: card ? card.id : '',
+      pago: false,
+      parcelaInfo: ''
+    };
+  });
+}
+
 function handleStatementFile(event) {
   const file = event.target.files && event.target.files[0];
   if (!file) return;
@@ -3043,15 +3097,13 @@ function handleStatementFile(event) {
   const reader = new FileReader();
   reader.onload = (e) => {
     const parsed = parseStatementText(e.target.result, file.name, state.financas.mesSelecionado);
-    if (parsed.length === 0) {
-      showToast('Não consegui ler lançamentos nesse arquivo. Tente exportar CSV/OFX ou usar "Colar texto da fatura".');
+    const enriched = enrichImportedTx(parsed, { payMonthIdx: state.financas.mesSelecionado });
+    if (enriched.length === 0) {
+      showToast('Não consegui ler lançamentos nesse arquivo. Tente exportar CSV/OFX ou usar "Colar fatura".');
     } else {
-      state.financas.transacoes.push(...parsed);
-      // Jump to the month of first imported item
-      const mNum = parseInt(parsed[0].data.split('-')[1], 10) - 1;
-      if (mNum >= 0 && mNum < 12) state.financas.mesSelecionado = mNum;
+      state.financas.transacoes.push(...enriched);
       saveState(); render();
-      showToast(`${parsed.length} lançamentos importados e categorizados!`);
+      showToast(`${enriched.length} lançamentos importados em ${MONTHS[state.financas.mesSelecionado].name}!`);
     }
   };
   reader.readAsText(file);
@@ -3059,14 +3111,34 @@ function handleStatementFile(event) {
 }
 
 function openPasteStatementModal(pdfName) {
+  const cartoes = state.financas.cartoes || [];
+  const curM = Number(state.financas.mesSelecionado) || 0;
   document.getElementById('modal-root').innerHTML = `
     <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
       <div class="card max-w-lg w-full p-6">
         <h3 class="text-base font-bold mb-1">Colar linhas da fatura ou extrato</h3>
         <p class="text-xs text-[#6F685F] mb-3">
-          ${pdfName ? `Você selecionou "${esc(pdfName)}". Como PDFs e prints não podem ser lidos automaticamente offline, ` : ''}
-          selecione e copie as linhas da sua fatura (ou exporte em CSV/OFX no app do banco) e cole abaixo — o painel separa data, descrição, categoria e valor sozinho!
+          ${pdfName ? `Você selecionou "${esc(pdfName)}". ` : ''}
+          Cole abaixo as linhas copiadas da fatura — escolha de qual cartão e para qual mês de vencimento ela entra!
         </p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3">
+          <select id="paste-card" class="input-field text-xs">
+            <option value="">Sem cartão (Pix/Déb)</option>
+            ${cartoes.map(c => `<option value="${c.id}">${esc(c.nome)}</option>`).join('')}
+          </select>
+          <select id="paste-month" class="input-field text-xs">
+            ${MONTHS.map(m => `<option value="${m.idx}" ${m.idx === curM ? 'selected' : ''}>Venc. ${m.short}</option>`).join('')}
+          </select>
+          <select id="paste-escopo" class="input-field text-xs">
+            <option value="Casa">Casa</option>
+            <option value="Gabi">Pessoal · Gabi</option>
+            <option value="Marcos">Pessoal · Marcos</option>
+          </select>
+          <select id="paste-quem" class="input-field text-xs">
+            <option value="Gabi">Pagou: Gabi</option>
+            <option value="Marcos">Pagou: Marcos</option>
+          </select>
+        </div>
         <textarea id="paste-stmt-text" rows="6" class="input-field font-mono text-xs mb-3" placeholder="Exemplo:&#10;12/03 Supermercado Pão de Açúcar 342,50&#10;14/03 Uber Viagem 28,90&#10;15/03 Restaurante Italiano 185,00"></textarea>
         <div class="flex justify-end gap-2">
           <button onclick="closeModal()" class="btn btn-ghost text-xs">Cancelar</button>
@@ -3079,278 +3151,685 @@ function openPasteStatementModal(pdfName) {
 
 function importPastedStatement() {
   const txt = document.getElementById('paste-stmt-text').value;
-  const parsed = parseStatementText(txt, 'fatura.txt', state.financas.mesSelecionado);
-  if (parsed.length === 0) {
+  const cartaoId = document.getElementById('paste-card').value;
+  const payMonthIdx = Number(document.getElementById('paste-month').value) || 0;
+  const escopo = document.getElementById('paste-escopo').value;
+  const quemPagou = document.getElementById('paste-quem').value;
+  const parsed = parseStatementText(txt, 'fatura.txt', payMonthIdx);
+  const enriched = enrichImportedTx(parsed, { cartaoId, payMonthIdx, escopo, quemPagou });
+  if (enriched.length === 0) {
     showToast('Nenhuma linha reconhecida. Use formato: DD/MM Descrição 123,45');
     return;
   }
-  state.financas.transacoes.push(...parsed);
+  state.financas.transacoes.push(...enriched);
+  state.financas.mesSelecionado = payMonthIdx;
   saveState(); closeModal(); render();
-  showToast(`${parsed.length} lançamentos importados!`);
+  showToast(`${enriched.length} lançamentos importados em ${MONTHS[payMonthIdx].name}!`);
 }
 
 let finCatFilter = 'Todas';
+let finEscopoFilter = 'Todos';
+let finTipoFilter = 'Todos';
+let finCardFilter = 'Todos';
+
+function getMesConfig(mIdx) {
+  if (!state.financas.configMensal) state.financas.configMensal = {};
+  const key = String(mIdx);
+  const existing = state.financas.configMensal[key];
+  if (existing) {
+    return {
+      salarioGabi: Number(existing.salarioGabi) || 0,
+      salarioMarcos: Number(existing.salarioMarcos) || 0,
+      pctCasa: existing.pctCasa !== undefined && existing.pctCasa !== '' ? Number(existing.pctCasa) : 40
+    };
+  }
+  return { salarioGabi: 0, salarioMarcos: 0, pctCasa: 40 };
+}
+
+function updateMesConfig(mIdx, field, rawVal) {
+  if (!state.financas.configMensal) state.financas.configMensal = {};
+  const key = String(mIdx);
+  const cur = getMesConfig(mIdx);
+  let val = Number(rawVal);
+  if (isNaN(val) || val < 0) val = 0;
+  if (field === 'pctCasa') val = Math.min(100, val);
+  cur[field] = val;
+  state.financas.configMensal[key] = cur;
+  saveState();
+  render();
+}
+
+function getTxPayDate(tx) {
+  return tx.dataPagamento || tx.data || `${YEAR}-01-01`;
+}
+
+function computeCardPaymentDate(dataCompraISO, cartao) {
+  if (!dataCompraISO || !/^\d{4}-\d{2}-\d{2}$/.test(dataCompraISO)) return dataCompraISO;
+  const [y, m, d] = dataCompraISO.split('-').map(Number);
+  const fech = Number(cartao && cartao.fechamento) || 25;
+  const venc = Number(cartao && cartao.vencimento) || 5;
+  let addMonths = 0;
+  if (venc > fech) {
+    addMonths = d > fech ? 1 : 0;
+  } else {
+    addMonths = d > fech ? 2 : 1;
+  }
+  return addMonthsToYMD(y, m, venc, addMonths);
+}
+
+function addMonthsToYMD(year, month1Based, day, addM) {
+  const totalM = (month1Based - 1) + addM;
+  const targetY = year + Math.floor(totalM / 12);
+  const targetM0 = ((totalM % 12) + 12) % 12;
+  const maxDay = new Date(targetY, targetM0 + 1, 0).getDate();
+  const clampedDay = Math.min(day, maxDay);
+  return `${targetY}-${pad2(targetM0 + 1)}-${pad2(clampedDay)}`;
+}
+
+function onFinFormChange() {
+  const formaEl = document.getElementById('tx-forma');
+  const cardWrap = document.getElementById('tx-card-wrap');
+  const parcWrap = document.getElementById('tx-parc-wrap');
+  const cardEl = document.getElementById('tx-cartao');
+  const compraEl = document.getElementById('tx-data-compra');
+  const pagEl = document.getElementById('tx-data-pag');
+  const hintEl = document.getElementById('tx-pay-hint');
+  const quemEl = document.getElementById('tx-quem');
+  if (!formaEl) return;
+
+  const isCard = formaEl.value === 'Cartão de Crédito';
+  if (cardWrap) cardWrap.classList.toggle('hidden', !isCard);
+  if (parcWrap) parcWrap.classList.toggle('hidden', !isCard);
+
+  if (isCard && cardEl && compraEl && pagEl) {
+    const card = (state.financas.cartoes || []).find(c => c.id === cardEl.value);
+    if (card) {
+      const calcDate = computeCardPaymentDate(compraEl.value, card);
+      pagEl.value = calcDate;
+      if (quemEl && !quemEl.dataset.touched) quemEl.value = card.titular || 'Gabi';
+      if (hintEl) {
+        const [, mm] = calcDate.split('-').map(Number);
+        const mName = MONTHS[(mm - 1 + 12) % 12] ? MONTHS[(mm - 1 + 12) % 12].name : '';
+        hintEl.textContent = `Cartão fecha dia ${card.fechamento} e vence dia ${card.vencimento} → entra na fatura de ${mName} (${formatDateBR(calcDate)})`;
+      }
+    }
+  } else if (compraEl && pagEl) {
+    pagEl.value = compraEl.value;
+    if (hintEl) hintEl.textContent = 'Entra no orçamento do próprio mês da data de pagamento.';
+  }
+}
+
+function copyFixedFromPrevMonth(mIdx) {
+  if (mIdx <= 0) { showToast('Janeiro é o primeiro mês de 2027!'); return; }
+  const prevIdx = mIdx - 1;
+  const prevCfg = getMesConfig(prevIdx);
+  if (prevCfg.salarioGabi > 0 || prevCfg.salarioMarcos > 0) {
+    state.financas.configMensal[String(mIdx)] = { ...prevCfg };
+  }
+
+  const prevPrefix = `${YEAR}-${pad2(prevIdx + 1)}-`;
+  const curPrefix = `${YEAR}-${pad2(mIdx + 1)}-`;
+  const existingKeys = new Set(
+    state.financas.transacoes
+      .filter(t => getTxPayDate(t).startsWith(curPrefix))
+      .map(t => `${t.descricao}|${t.escopo || 'Casa'}`)
+  );
+
+  const prevFixed = state.financas.transacoes.filter(t =>
+    t.tipo === 'despesa' &&
+    getTxPayDate(t).startsWith(prevPrefix) &&
+    (t.tipoGasto === 'Fixo (valor fixo)' || t.tipoGasto === 'Fixo (valor variável)')
+  );
+
+  let copied = 0;
+  prevFixed.forEach(t => {
+    const sig = `${t.descricao}|${t.escopo || 'Casa'}`;
+    if (existingKeys.has(sig)) return;
+    const oldDay = parseInt(getTxPayDate(t).split('-')[2], 10) || 10;
+    const newDate = addMonthsToYMD(YEAR, mIdx + 1, oldDay, 0);
+    state.financas.transacoes.push({
+      ...t,
+      id: uid(),
+      data: newDate,
+      dataCompra: newDate,
+      dataPagamento: newDate,
+      pago: false,
+      parcelaInfo: ''
+    });
+    copied++;
+  });
+
+  saveState();
+  render();
+  showToast(`Salários e ${copied} gasto(s) fixo(s) copiados de ${MONTHS[prevIdx].name}!`);
+}
 
 function renderFinancas() {
   const f = state.financas;
   const mIdx = Number(f.mesSelecionado) || 0;
   const mObj = MONTHS[mIdx];
+  const sub = f.subTab || 'visao';
   const prefix = `${YEAR}-${pad2(mIdx + 1)}-`;
-  const prevPrefix = mIdx > 0 ? `${YEAR}-${pad2(mIdx)}-` : null;
+  const cfg = getMesConfig(mIdx);
 
-  const monthTx = f.transacoes.filter(t => t.data.startsWith(prefix));
-  const prevTx = prevPrefix ? f.transacoes.filter(t => t.data.startsWith(prevPrefix)) : [];
+  const monthDesp = f.transacoes.filter(t => t.tipo === 'despesa' && getTxPayDate(t).startsWith(prefix));
+  const casaTx = monthDesp.filter(t => (t.escopo || 'Casa') === 'Casa');
+  const gabiTx = monthDesp.filter(t => t.escopo === 'Gabi');
+  const marcosTx = monthDesp.filter(t => t.escopo === 'Marcos');
 
-  const rec = monthTx.filter(t => t.tipo === 'receita').reduce((a, t) => a + t.valor, 0);
-  const desp = monthTx.filter(t => t.tipo === 'despesa').reduce((a, t) => a + t.valor, 0);
-  const saldo = rec - desp;
-  const prevRec = prevTx.filter(t => t.tipo === 'receita').reduce((a, t) => a + t.valor, 0);
-  const prevDesp = prevTx.filter(t => t.tipo === 'despesa').reduce((a, t) => a + t.valor, 0);
+  const totalCasa = casaTx.reduce((a, t) => a + (Number(t.valor) || 0), 0);
+  const pagoGabiCasa = casaTx.filter(t => (t.quemPagou || 'Gabi') === 'Gabi').reduce((a, t) => a + (Number(t.valor) || 0), 0);
+  const pagoMarcosCasa = casaTx.filter(t => t.quemPagou === 'Marcos').reduce((a, t) => a + (Number(t.valor) || 0), 0);
+  const totalGabiPessoal = gabiTx.reduce((a, t) => a + (Number(t.valor) || 0), 0);
+  const totalMarcosPessoal = marcosTx.reduce((a, t) => a + (Number(t.valor) || 0), 0);
 
-  const recDiff = prevRec > 0 ? Math.round(((rec - prevRec) / prevRec) * 100) : null;
-  const despDiff = prevDesp > 0 ? Math.round(((desp - prevDesp) / prevDesp) * 100) : null;
+  const cotaGabi = cfg.salarioGabi * (cfg.pctCasa / 100);
+  const cotaMarcos = cfg.salarioMarcos * (cfg.pctCasa / 100);
+  const tetoCasa = cotaGabi + cotaMarcos;
+  const somaSalarios = cfg.salarioGabi + cfg.salarioMarcos;
 
-  // Expenses by category sorted desc
-  const catTotals = {};
-  monthTx.filter(t => t.tipo === 'despesa').forEach(t => {
-    catTotals[t.categoria] = (catTotals[t.categoria] || 0) + t.valor;
-  });
-  const sortedCats = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
-  const maxCatVal = sortedCats.length ? sortedCats[0][1] : 1;
+  const pctRealGabi = cfg.salarioGabi > 0 ? (pagoGabiCasa / cfg.salarioGabi) * 100 : 0;
+  const pctRealMarcos = cfg.salarioMarcos > 0 ? (pagoMarcosCasa / cfg.salarioMarcos) * 100 : 0;
 
-  // Monthly comparison series (all months with data, or Jan..Jun)
+  // Acerto proporcional justo com base no gasto real da Casa no mês
+  let parteJustaGabi = 0, parteJustaMarcos = 0, diffAcertoGabi = 0, pctEfetivoCasa = 0;
+  if (somaSalarios > 0 && totalCasa > 0) {
+    parteJustaGabi = totalCasa * (cfg.salarioGabi / somaSalarios);
+    parteJustaMarcos = totalCasa * (cfg.salarioMarcos / somaSalarios);
+    diffAcertoGabi = pagoGabiCasa - parteJustaGabi;
+    pctEfetivoCasa = (totalCasa / somaSalarios) * 100;
+  }
+
+  // Monthly indicators for month selector pills
   const monthlySeries = MONTHS.map(m => {
     const px = `${YEAR}-${pad2(m.idx + 1)}-`;
-    const list = f.transacoes.filter(t => t.data.startsWith(px));
-    return {
-      m,
-      has: list.length > 0,
-      rec: list.filter(t => t.tipo === 'receita').reduce((a, t) => a + t.valor, 0),
-      desp: list.filter(t => t.tipo === 'despesa').reduce((a, t) => a + t.valor, 0),
-    };
+    const list = f.transacoes.filter(t => t.tipo === 'despesa' && getTxPayDate(t).startsWith(px));
+    const mCfg = getMesConfig(m.idx);
+    const renda = mCfg.salarioGabi + mCfg.salarioMarcos;
+    const casa = list.filter(t => (t.escopo || 'Casa') === 'Casa').reduce((a, t) => a + (Number(t.valor) || 0), 0);
+    const pessoal = list.filter(t => t.escopo === 'Gabi' || t.escopo === 'Marcos').reduce((a, t) => a + (Number(t.valor) || 0), 0);
+    return { m, has: list.length > 0 || renda > 0, renda, casa, pessoal, totalDesp: casa + pessoal };
   });
-  const maxBar = Math.max(1000, ...monthlySeries.map(x => Math.max(x.rec, x.desp)));
 
-  const totalInvest = f.investimentos.reduce((a, i) => a + (Number(i.atual) || 0), 0);
-  const visibleTx = finCatFilter === 'Todas' ? monthTx : monthTx.filter(t => t.categoria === finCatFilter);
-
-  const wineShades = ['#731938', '#9A254B', '#B64667', '#CD6E89', '#DF99AD', '#E9B9C7'];
+  const totalInvest = (f.investimentos || []).reduce((a, i) => a + (Number(i.atual) || 0), 0);
 
   return `
-    <div class="mb-6">
-      <div class="eyebrow text-[#9A254B] mb-1">ACOMPANHAMENTO · FINANÇAS</div>
-      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Fatura, gastos e investimentos</h2>
-      <p class="text-sm text-[#6F685F] mt-1">Suba o CSV/OFX do seu banco (ou cole a fatura), visualize para onde vai o dinheiro por categoria e acompanhe seu patrimônio.</p>
-    </div>
-
-    <!-- Upload + Receita x Despesas (inspirado no print #2!) -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-5">
-      <div class="card p-5">
-        <div class="flex items-center justify-between mb-1">
-          <h3 class="text-sm font-bold">Fatura / Extrato do mês</h3>
-          <button onclick="openPasteStatementModal()" class="text-xs font-semibold text-[#9A254B] hover:underline">Colar texto da fatura</button>
-        </div>
-        <p class="text-xs text-[#6F685F] mb-3">Importe arquivo CSV ou OFX do banco (Nubank, Itaú, Inter, BTG, etc.)</p>
-        <label class="block w-full border border-dashed border-[#D9BFC8] bg-[#FBF6F8] hover:bg-[#F7ECF0] rounded-2xl p-5 text-center cursor-pointer transition-colors mb-3">
-          <div class="text-xs font-semibold text-[#6F4654]">📎 Arraste o CSV/OFX aqui ou toque para selecionar</div>
-          <div class="text-[11px] text-[#9A7A85] mt-1">Os lançamentos são categorizados automaticamente</div>
-          <input type="file" accept=".csv,.ofx,.txt,.pdf,image/*" class="hidden" onchange="handleStatementFile(event)" />
-        </label>
-        <div class="flex flex-wrap gap-1.5">
-          ${monthlySeries.map(item => {
-            const active = item.m.idx === mIdx;
-            return `
-              <button onclick="state.financas.mesSelecionado=${item.m.idx}; finCatFilter='Todas'; saveState(); render();"
-                class="px-2.5 py-1 rounded-full text-xs font-semibold border transition-all ${active ? 'bg-[#9A254B] text-white border-[#9A254B]' : item.has ? 'bg-[#FBF0F3] text-[#9A254B] border-[#E7C6D1]' : 'bg-white text-[#8C857B] border-[#E8E2DA]'}">
-                ${item.has ? '✓ ' : ''}${item.m.short}
-              </button>
-            `;
-          }).join('')}
-        </div>
-      </div>
-
-      <div class="card p-5 flex flex-col justify-between">
+    <div class="mb-5">
+      <div class="eyebrow text-[#9A254B] mb-1">ACOMPANHAMENTO · FINANÇAS DO CASAL</div>
+      <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h3 class="text-sm font-bold">Receita × despesas</h3>
-          <p class="text-xs text-[#6F685F] mb-4">${mObj.name} 2027 ${mIdx > 0 ? `· comparativo vs ${MONTHS[mIdx - 1].name}` : ''}</p>
-          <div class="grid grid-cols-2 gap-4 mb-4">
-            <div>
-              <div class="text-xs text-[#6F685F] mb-0.5">Receita</div>
-              <div class="text-xl font-bold tabular text-[#1F1C18]">${formatBRL(rec)}</div>
-              ${recDiff !== null ? `<div class="text-xs font-semibold ${recDiff >= 0 ? 'text-[#0F7B6C]' : 'text-[#B44343]'}">${recDiff >= 0 ? '↑' : '↓'} ${Math.abs(recDiff)}% vs ${MONTHS[mIdx - 1].short}</div>` : '<div class="text-xs text-[#9A9287]">sem mês anterior</div>'}
-            </div>
-            <div>
-              <div class="text-xs text-[#6F685F] mb-0.5">Despesas</div>
-              <div class="text-xl font-bold tabular text-[#1F1C18]">${formatBRL(desp)}</div>
-              ${despDiff !== null ? `<div class="text-xs font-semibold ${despDiff <= 0 ? 'text-[#0F7B6C]' : 'text-[#B44343]'}">${despDiff >= 0 ? '↑' : '↓'} ${Math.abs(despDiff)}% vs ${MONTHS[mIdx - 1].short}</div>` : '<div class="text-xs text-[#9A9287]">sem mês anterior</div>'}
-            </div>
-          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Gabi & Marcos · ${mObj.name} 2027</h2>
+          <p class="text-sm text-[#6F685F] mt-1">Divisão proporcional da casa, gastos pessoais de cada um, cartões com vencimento no mês seguinte e investimentos.</p>
         </div>
-        <div>
-          <div class="flex items-center justify-between text-xs mb-1.5">
-            <span class="text-[#6F685F]">Saldo do mês</span>
-            <span class="font-bold tabular ${saldo >= 0 ? 'text-[#0F7B6C]' : 'text-[#B44343]'}">${formatBRL(saldo)}</span>
-          </div>
-          <div class="w-full h-2.5 rounded-full bg-[#F5E7EC] overflow-hidden">
-            <div class="h-full rounded-full bg-[#9A254B] transition-all" style="width:${rec > 0 ? Math.min(100, Math.round((desp / rec) * 100)) : 0}%"></div>
-          </div>
-          <div class="text-[11px] text-[#8C857B] mt-1">${rec > 0 ? `${Math.round((desp / rec) * 100)}% da receita comprometida em despesas` : 'Adicione receitas para calcular o saldo'}</div>
-        </div>
+        ${mIdx > 0 ? `
+          <button onclick="copyFixedFromPrevMonth(${mIdx})" class="btn btn-ghost text-xs py-1.5 px-3" title="Copia salários e todos os gastos fixos de ${MONTHS[mIdx - 1].name} para ${mObj.name}">
+            Copiar salários e fixos de ${MONTHS[mIdx - 1].short}
+          </button>
+        ` : ''}
       </div>
     </div>
 
-    <!-- Gastos por categoria (estilo print #2!) -->
-    <div class="card p-5 mb-5">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <div>
-          <h3 class="text-sm font-bold">Gastos por categoria</h3>
-          <p class="text-xs text-[#6F685F]">${mObj.name} · ordenado do maior para o menor (clique para filtrar lançamentos)</p>
-        </div>
-        ${finCatFilter !== 'Todas' ? `<button onclick="finCatFilter='Todas'; render();" class="text-xs font-semibold text-[#9A254B] underline">Limpar filtro (${esc(finCatFilter)})</button>` : ''}
-      </div>
-      ${sortedCats.length === 0 ? `
-        <div class="text-xs text-[#8C857B] py-4">Nenhuma despesa registrada em ${mObj.name} ainda.</div>
-      ` : `
-        <div class="space-y-3">
-          ${sortedCats.map(([cat, val], idx) => {
-            const wPct = Math.max(4, Math.round((val / maxCatVal) * 100));
-            const share = desp > 0 ? Math.round((val / desp) * 100) : 0;
-            const shade = wineShades[Math.min(idx, wineShades.length - 1)];
-            return `
-              <button onclick="finCatFilter=finCatFilter==='${esc(cat)}'?'Todas':'${esc(cat)}'; render();" class="w-full grid grid-cols-12 items-center gap-3 text-left group">
-                <span class="col-span-4 sm:col-span-3 text-xs font-medium text-[#2F2B26] truncate group-hover:text-[#9A254B]">${esc(cat)}</span>
-                <div class="col-span-5 sm:col-span-7 h-3 rounded-full bg-[#FBF0F3] overflow-hidden">
-                  <div class="h-full rounded-full transition-all" style="width:${wPct}%; background:${shade}"></div>
-                </div>
-                <span class="col-span-3 sm:col-span-2 text-right text-xs font-bold tabular text-[#1F1C18]">${formatBRL(val)} <span class="font-normal text-[#8C857B] hidden sm:inline">(${share}%)</span></span>
-              </button>
-            `;
-          }).join('')}
-        </div>
-      `}
-    </div>
-
-    <!-- Comparativo mensal Receita x Despesa -->
-    <div class="card p-5 mb-5">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <div>
-          <h3 class="text-sm font-bold">Comparativo mensal · 2027</h3>
-          <p class="text-xs text-[#6F685F]">Receitas (verde) × Despesas (vinho) mês a mês</p>
-        </div>
-        <div class="flex items-center gap-3 text-[11px] text-[#6F685F]">
-          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-[#0F7B6C]"></span> Receitas</span>
-          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-[#9A254B]"></span> Despesas</span>
-        </div>
-      </div>
-      <div class="grid grid-cols-12 gap-1.5 sm:gap-2 items-end h-36 pt-3">
+    <!-- Seletor de Mês + Sub-abas -->
+    <div class="card p-4 mb-5 space-y-3">
+      <div class="flex flex-wrap items-center gap-1.5">
         ${monthlySeries.map(item => {
-          const rH = item.rec > 0 ? Math.max(8, Math.round((item.rec / maxBar) * 100)) : 4;
-          const dH = item.desp > 0 ? Math.max(8, Math.round((item.desp / maxBar) * 100)) : 4;
+          const active = item.m.idx === mIdx;
           return `
-            <button onclick="state.financas.mesSelecionado=${item.m.idx}; saveState(); render();" class="flex flex-col items-center gap-1 h-full justify-end" title="${item.m.name}: Receita ${formatBRL(item.rec)} | Despesa ${formatBRL(item.desp)}">
-              <div class="w-full flex items-end justify-center gap-0.5 h-full">
-                <div class="w-1/2 rounded-t-sm transition-all" style="height:${rH}%; background:${item.rec > 0 ? '#0F7B6C' : '#EAE4DC'}"></div>
-                <div class="w-1/2 rounded-t-sm transition-all" style="height:${dH}%; background:${item.desp > 0 ? '#9A254B' : '#EAE4DC'}"></div>
-              </div>
-              <span class="text-[11px] ${item.m.idx === mIdx ? 'font-bold text-[#9A254B]' : 'text-[#7B746B]'}">${item.m.short}</span>
+            <button onclick="state.financas.mesSelecionado=${item.m.idx}; finCatFilter='Todas'; saveState(); render();"
+              class="px-2.5 py-1 rounded-full text-xs font-semibold border transition-all ${active ? 'bg-[#9A254B] text-white border-[#9A254B]' : item.has ? 'bg-[#FBF0F3] text-[#9A254B] border-[#E7C6D1]' : 'bg-white text-[#8C857B] border-[#E8E2DA]'}">
+              ${item.has ? '✓ ' : ''}${item.m.short}
             </button>
           `;
         }).join('')}
       </div>
+      <div class="flex items-center gap-1.5 overflow-x-auto pt-2 border-t border-[#F2EDE6]">
+        ${[
+          { id: 'visao', label: 'Visão do Mês (Casal)' },
+          { id: 'lancamentos', label: `Lançamentos (${monthDesp.length})` },
+          { id: 'cartoes', label: `Cartões & Faturas (${(f.cartoes || []).length})` },
+          { id: 'investimentos', label: `Investimentos (${formatBRL(totalInvest)})` },
+        ].map(t => `
+          <button onclick="state.financas.subTab='${t.id}'; saveState(); render();"
+            class="px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${sub === t.id ? 'bg-[#9A254B] text-white' : 'bg-[#F5F1EB] text-[#57514A] hover:bg-[#EAE4DC]'}">
+            ${t.label}
+          </button>
+        `).join('')}
+      </div>
     </div>
 
-    <!-- Investimentos e metas de patrimônio -->
+    ${sub === 'visao' ? renderFinancasVisao({ mIdx, mObj, cfg, monthDesp, casaTx, totalCasa, pagoGabiCasa, pagoMarcosCasa, totalGabiPessoal, totalMarcosPessoal, cotaGabi, cotaMarcos, tetoCasa, somaSalarios, pctRealGabi, pctRealMarcos, parteJustaGabi, parteJustaMarcos, diffAcertoGabi, pctEfetivoCasa, monthlySeries }) : ''}
+    ${sub === 'lancamentos' ? renderFinancasLancamentos({ mIdx, mObj, monthDesp }) : ''}
+    ${sub === 'cartoes' ? renderFinancasCartoes({ mIdx, mObj, monthDesp }) : ''}
+    ${sub === 'investimentos' ? renderFinancasInvestimentos({ totalInvest }) : ''}
+  `;
+}
+
+function renderFinancasVisao(d) {
+  const { mIdx, mObj, cfg, monthDesp, casaTx, totalCasa, pagoGabiCasa, pagoMarcosCasa, totalGabiPessoal, totalMarcosPessoal, cotaGabi, cotaMarcos, tetoCasa, somaSalarios, pctRealGabi, pctRealMarcos, parteJustaGabi, parteJustaMarcos, diffAcertoGabi, pctEfetivoCasa, monthlySeries } = d;
+
+  // Breakdown by Fixo / Fixo variável / Variável (Casa)
+  const fixoFixo = casaTx.filter(t => t.tipoGasto === 'Fixo (valor fixo)').reduce((a, t) => a + t.valor, 0);
+  const fixoVar = casaTx.filter(t => t.tipoGasto === 'Fixo (valor variável)').reduce((a, t) => a + t.valor, 0);
+  const variavel = casaTx.filter(t => !t.tipoGasto || t.tipoGasto === 'Variável').reduce((a, t) => a + t.valor, 0);
+
+  // Expenses by category (all month expenses)
+  const catTotals = {};
+  monthDesp.forEach(t => { catTotals[t.categoria || 'Outros'] = (catTotals[t.categoria || 'Outros'] || 0) + t.valor; });
+  const sortedCats = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
+  const maxCatVal = sortedCats.length ? sortedCats[0][1] : 1;
+  const totalMesAll = totalCasa + totalGabiPessoal + totalMarcosPessoal;
+  const wineShades = ['#731938', '#9A254B', '#B64667', '#CD6E89', '#DF99AD', '#E9B9C7'];
+
+  const maxBar = Math.max(1000, ...monthlySeries.map(x => Math.max(x.renda, x.totalDesp)));
+  const sobraGabi = cfg.salarioGabi - (somaSalarios > 0 && totalCasa > 0 ? parteJustaGabi : pagoGabiCasa) - totalGabiPessoal;
+  const sobraMarcos = cfg.salarioMarcos - (somaSalarios > 0 && totalCasa > 0 ? parteJustaMarcos : pagoMarcosCasa) - totalMarcosPessoal;
+
+  return `
+    <!-- Salários e % combinado da Casa -->
     <div class="card p-5 mb-5">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div>
-          <h3 class="text-sm font-bold">Investimentos e reservas</h3>
-          <p class="text-xs text-[#6F685F]">Patrimônio total acompanhado: <span class="font-bold text-[#1F1C18] tabular">${formatBRL(totalInvest)}</span></p>
+          <h3 class="text-sm font-bold">Salários líquidos e % combinado para a Casa (${mObj.name})</h3>
+          <p class="text-xs text-[#6F685F]">Os dois contribuem com o mesmo percentual do próprio salário para as despesas da casa</p>
+        </div>
+        <span class="text-xs font-semibold text-[#9A254B] tabular">Teto total da casa: ${formatBRL(tetoCasa)}</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <div class="p-3.5 rounded-2xl bg-[#FAF8F5] border border-[#EFEAE2]">
+          <label class="block text-xs font-semibold text-[#6F685F] mb-1">Salário líquido · Gabi (R$)</label>
+          <input type="number" step="0.01" min="0" value="${cfg.salarioGabi || ''}" placeholder="Ex: 10000"
+            onchange="updateMesConfig(${mIdx}, 'salarioGabi', this.value)" class="input-field bg-white font-bold tabular" />
+          <div class="text-[11px] text-[#9A254B] mt-1.5 font-semibold tabular">Cota ${cfg.pctCasa}% da casa: ${formatBRL(cotaGabi)}</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-[#FAF8F5] border border-[#EFEAE2]">
+          <label class="block text-xs font-semibold text-[#6F685F] mb-1">Salário líquido · Marcos (R$)</label>
+          <input type="number" step="0.01" min="0" value="${cfg.salarioMarcos || ''}" placeholder="Ex: 4000"
+            onchange="updateMesConfig(${mIdx}, 'salarioMarcos', this.value)" class="input-field bg-white font-bold tabular" />
+          <div class="text-[11px] text-[#2C4A6E] mt-1.5 font-semibold tabular">Cota ${cfg.pctCasa}% da casa: ${formatBRL(cotaMarcos)}</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-[#FBF0F3]/70 border border-[#EBD2DA]">
+          <label class="block text-xs font-semibold text-[#9A254B] mb-1">% do salário para a Casa</label>
+          <div class="flex items-center gap-2">
+            <input type="number" step="1" min="0" max="100" value="${cfg.pctCasa}"
+              onchange="updateMesConfig(${mIdx}, 'pctCasa', this.value)" class="input-field bg-white font-bold tabular text-center" />
+            <span class="text-sm font-bold text-[#9A254B]">%</span>
+          </div>
+          <div class="text-[11px] text-[#7A4B5A] mt-1.5 tabular">Renda do casal: ${formatBRL(somaSalarios)}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Divisão proporcional + Acerto do mês -->
+    <div class="card p-5 mb-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <h3 class="text-sm font-bold">Divisão proporcional da Casa · ${mObj.name}</h3>
+          <p class="text-xs text-[#6F685F]">Considera apenas despesas marcadas como "Casa" com pagamento em ${mObj.name} (total: <span class="font-bold text-[#1F1C18] tabular">${formatBRL(totalCasa)}</span>)</p>
+        </div>
+        <span class="px-2.5 py-1 rounded-full text-xs font-bold tabular ${totalCasa <= tetoCasa ? 'bg-[#E9F6F2] text-[#0F7B6C]' : 'bg-[#FDF0F0] text-[#B44343]'}">
+          ${tetoCasa > 0 ? `${Math.round((totalCasa / tetoCasa) * 100)}% do teto usado` : 'Defina os salários acima'}
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+        <!-- Gabi -->
+        <div class="p-4 rounded-2xl bg-[#FAF8F5] border border-[#EFEAE2]">
+          <div class="flex items-baseline justify-between mb-1">
+            <span class="text-sm font-bold text-[#1F1C18]">Gabi (Casa)</span>
+            <span class="text-xs font-bold tabular ${pctRealGabi > cfg.pctCasa ? 'text-[#B44343]' : 'text-[#0F7B6C]'}">${pctRealGabi.toFixed(1)}% do salário <span class="font-normal text-[#7B746B]">(meta ${cfg.pctCasa}%)</span></span>
+          </div>
+          <div class="text-xl font-bold tabular text-[#1F1C18] mb-2">
+            ${formatBRL(pagoGabiCasa)} <span class="text-xs font-normal text-[#6F685F]">pagos / teto ${formatBRL(cotaGabi)}</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-[#ECE6DE] overflow-hidden mb-1.5">
+            <div class="h-full rounded-full transition-all" style="width:${cotaGabi > 0 ? Math.min(100, Math.round((pagoGabiCasa / cotaGabi) * 100)) : 0}%; background:${pctRealGabi > cfg.pctCasa ? '#B44343' : '#9A254B'}"></div>
+          </div>
+          <div class="text-[11px] text-[#6F685F] tabular">
+            ${somaSalarios > 0 ? `Parte proporcional justa do gasto real: ${formatBRL(parteJustaGabi)}` : 'Informe os salários para ver a proporção exata'}
+          </div>
+        </div>
+
+        <!-- Marcos -->
+        <div class="p-4 rounded-2xl bg-[#FAF8F5] border border-[#EFEAE2]">
+          <div class="flex items-baseline justify-between mb-1">
+            <span class="text-sm font-bold text-[#1F1C18]">Marcos (Casa)</span>
+            <span class="text-xs font-bold tabular ${pctRealMarcos > cfg.pctCasa ? 'text-[#B44343]' : 'text-[#0F7B6C]'}">${pctRealMarcos.toFixed(1)}% do salário <span class="font-normal text-[#7B746B]">(meta ${cfg.pctCasa}%)</span></span>
+          </div>
+          <div class="text-xl font-bold tabular text-[#1F1C18] mb-2">
+            ${formatBRL(pagoMarcosCasa)} <span class="text-xs font-normal text-[#6F685F]">pagos / teto ${formatBRL(cotaMarcos)}</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-[#ECE6DE] overflow-hidden mb-1.5">
+            <div class="h-full rounded-full transition-all" style="width:${cotaMarcos > 0 ? Math.min(100, Math.round((pagoMarcosCasa / cotaMarcos) * 100)) : 0}%; background:${pctRealMarcos > cfg.pctCasa ? '#B44343' : '#2C4A6E'}"></div>
+          </div>
+          <div class="text-[11px] text-[#6F685F] tabular">
+            ${somaSalarios > 0 ? `Parte proporcional justa do gasto real: ${formatBRL(parteJustaMarcos)}` : 'Informe os salários para ver a proporção exata'}
+          </div>
         </div>
       </div>
 
-      <div class="space-y-4 mb-4">
-        ${f.investimentos.length === 0 ? '<div class="text-xs text-[#8C857B]">Nenhum investimento cadastrado ainda.</div>' : f.investimentos.map(inv => {
-          const pct = inv.meta > 0 ? Math.min(100, Math.round((inv.atual / inv.meta) * 100)) : 100;
-          return `
-            <div class="pb-3 border-b border-[#F2EDE6] last:border-0 last:pb-0">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                <div>
-                  <span class="text-sm font-bold text-[#1F1C18]">${esc(inv.nome)}</span>
-                  <span class="text-xs text-[#7B746B] ml-1.5">${esc(inv.tipo)}</span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <span class="text-xs font-bold tabular text-[#9A254B]">${formatBRL(inv.atual)}${inv.meta > 0 ? ` / ${formatBRL(inv.meta)} (${pct}%)` : ''}</span>
-                  <button onclick="openAporteModal('${inv.id}')" class="btn text-xs py-1 px-2.5 bg-[#FBF0F3] text-[#9A254B] border-[#E7C6D1]">+ Aporte</button>
-                  <button onclick="deleteInvestimento('${inv.id}')" class="btn-danger-ghost">×</button>
-                </div>
-              </div>
-              <div class="w-full h-2 rounded-full bg-[#FBF0F3] overflow-hidden">
-                <div class="h-full rounded-full bg-[#9A254B] transition-all" style="width:${pct}%"></div>
+      <!-- Faixa de acerto automático -->
+      <div class="p-4 rounded-2xl border ${Math.abs(diffAcertoGabi) <= 1 ? 'bg-[#E9F6F2] border-[#CBE7DF] text-[#0F7B6C]' : 'bg-[#FBF0F3] border-[#E7C6D1] text-[#7A1D3B]'}">
+        <div class="text-xs font-bold uppercase tracking-wider mb-0.5">Acerto proporcional do mês</div>
+        ${somaSalarios <= 0 || totalCasa <= 0 ? `
+          <div class="text-xs">Cadastre os salários do mês e lance as despesas da Casa para ver o acerto automático entre vocês dois.</div>
+        ` : Math.abs(diffAcertoGabi) <= 1 ? `
+          <div class="text-sm font-semibold">Tudo equilibrado! Os dois contribuíram com exatamente ${pctEfetivoCasa.toFixed(1)}% do próprio salário.</div>
+        ` : diffAcertoGabi > 1 ? `
+          <div class="text-sm font-semibold">Para os dois ficarem no mesmo percentual (${pctEfetivoCasa.toFixed(1)}% do próprio salário): Marcos transfere <span class="tabular underline">${formatBRL(diffAcertoGabi)}</span> para Gabi.</div>
+        ` : `
+          <div class="text-sm font-semibold">Para os dois ficarem no mesmo percentual (${pctEfetivoCasa.toFixed(1)}% do próprio salário): Gabi transfere <span class="tabular underline">${formatBRL(Math.abs(diffAcertoGabi))}</span> para Marcos.</div>
+        `}
+      </div>
+    </div>
+
+    <!-- Gastos pessoais ("Minhas coisinhas") + Tipos de gasto -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-5">
+      <div class="card p-5 lg:col-span-7">
+        <h3 class="text-sm font-bold mb-1">Gastos pessoais ("cada um com suas coisinhas")</h3>
+        <p class="text-xs text-[#6F685F] mb-4">Despesas individuais não entram na conta da Casa — saem só da sobra de cada um</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="p-4 rounded-2xl bg-[#FAF8F5] border border-[#EFEAE2]">
+            <div class="text-xs font-bold text-[#9A254B] mb-2">Gabi · Pessoal</div>
+            <div class="space-y-1 text-xs">
+              <div class="flex justify-between"><span class="text-[#6F685F]">Salário líquido</span><span class="font-semibold tabular">${formatBRL(cfg.salarioGabi)}</span></div>
+              <div class="flex justify-between"><span class="text-[#6F685F]">Parte da Casa</span><span class="tabular">-${formatBRL(somaSalarios > 0 && totalCasa > 0 ? parteJustaGabi : pagoGabiCasa)}</span></div>
+              <div class="flex justify-between"><span class="text-[#6F685F]">Coisinhas da Gabi</span><span class="tabular text-[#9A254B]">-${formatBRL(totalGabiPessoal)}</span></div>
+              <div class="flex justify-between pt-1.5 border-t border-[#E9E3DA] font-bold">
+                <span>Livre (pessoal / investir)</span>
+                <span class="tabular ${sobraGabi >= 0 ? 'text-[#0F7B6C]' : 'text-[#B44343]'}">${formatBRL(sobraGabi)}</span>
               </div>
             </div>
-          `;
-        }).join('')}
+          </div>
+          <div class="p-4 rounded-2xl bg-[#FAF8F5] border border-[#EFEAE2]">
+            <div class="text-xs font-bold text-[#2C4A6E] mb-2">Marcos · Pessoal</div>
+            <div class="space-y-1 text-xs">
+              <div class="flex justify-between"><span class="text-[#6F685F]">Salário líquido</span><span class="font-semibold tabular">${formatBRL(cfg.salarioMarcos)}</span></div>
+              <div class="flex justify-between"><span class="text-[#6F685F]">Parte da Casa</span><span class="tabular">-${formatBRL(somaSalarios > 0 && totalCasa > 0 ? parteJustaMarcos : pagoMarcosCasa)}</span></div>
+              <div class="flex justify-between"><span class="text-[#6F685F]">Coisinhas do Marcos</span><span class="tabular text-[#2C4A6E]">-${formatBRL(totalMarcosPessoal)}</span></div>
+              <div class="flex justify-between pt-1.5 border-t border-[#E9E3DA] font-bold">
+                <span>Livre (pessoal / investir)</span>
+                <span class="tabular ${sobraMarcos >= 0 ? 'text-[#0F7B6C]' : 'text-[#B44343]'}">${formatBRL(sobraMarcos)}</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <form onsubmit="addInvestimento(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2 pt-3 border-t border-[#F2EDE6]">
-        <input id="inv-nome" class="input-field sm:col-span-4 text-xs" placeholder="Nome (ex: Entrada Apê, CDB...)" required />
-        <input id="inv-tipo" class="input-field sm:col-span-3 text-xs" placeholder="Tipo (Tesouro, CDB, FIIs)" />
-        <input id="inv-atual" type="number" step="0.01" min="0" class="input-field sm:col-span-2 text-xs" placeholder="Atual (R$)" required />
-        <input id="inv-meta" type="number" step="0.01" min="0" class="input-field sm:col-span-2 text-xs" placeholder="Meta (R$)" />
-        <button type="submit" class="btn sm:col-span-1 text-white text-xs" style="background:#9A254B">+</button>
+      <div class="card p-5 lg:col-span-5">
+        <h3 class="text-sm font-bold mb-1">Estrutura dos gastos da Casa</h3>
+        <p class="text-xs text-[#6F685F] mb-4">Separação entre fixos e variáveis em ${mObj.name}</p>
+        <div class="space-y-3">
+          ${[
+            { label: 'Fixo (valor fixo)', val: fixoFixo, color: '#731938', desc: 'Aluguel, internet, condomínio...' },
+            { label: 'Fixo (valor variável)', val: fixoVar, color: '#B64667', desc: 'Plano coparticipação, luz, água...' },
+            { label: 'Variável', val: variavel, color: '#D98CA3', desc: 'Mercado, iFood, lazer, compras...' },
+          ].map(row => {
+            const p = totalCasa > 0 ? Math.round((row.val / totalCasa) * 100) : 0;
+            return `
+              <div>
+                <div class="flex items-baseline justify-between text-xs mb-1">
+                  <span class="font-semibold text-[#1F1C18]">${row.label}</span>
+                  <span class="font-bold tabular">${formatBRL(row.val)} <span class="font-normal text-[#8C857B]">(${p}%)</span></span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-[#FBF0F3] overflow-hidden mb-0.5">
+                  <div class="h-full rounded-full" style="width:${p}%; background:${row.color}"></div>
+                </div>
+                <div class="text-[11px] text-[#8C857B]">${row.desc}</div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    </div>
+
+    <!-- Gastos por categoria + Comparativo mensal -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="card p-5 lg:col-span-6">
+        <h3 class="text-sm font-bold mb-1">Gastos por categoria (${mObj.name})</h3>
+        <p class="text-xs text-[#6F685F] mb-4">Total geral do mês (Casa + Pessoais): <span class="font-semibold text-[#1F1C18] tabular">${formatBRL(totalMesAll)}</span></p>
+        ${sortedCats.length === 0 ? '<div class="text-xs text-[#8C857B] py-4">Nenhuma despesa registrada neste mês ainda.</div>' : `
+          <div class="space-y-2.5">
+            ${sortedCats.map(([cat, val], idx) => {
+              const wPct = Math.max(5, Math.round((val / maxCatVal) * 100));
+              const share = totalMesAll > 0 ? Math.round((val / totalMesAll) * 100) : 0;
+              return `
+                <div class="grid grid-cols-12 items-center gap-2">
+                  <span class="col-span-4 text-xs font-medium text-[#2F2B26] truncate">${esc(cat)}</span>
+                  <div class="col-span-5 h-2.5 rounded-full bg-[#FBF0F3] overflow-hidden">
+                    <div class="h-full rounded-full" style="width:${wPct}%; background:${wineShades[Math.min(idx, wineShades.length - 1)]}"></div>
+                  </div>
+                  <span class="col-span-3 text-right text-xs font-bold tabular">${formatBRL(val)} <span class="font-normal text-[#8C857B]">(${share}%)</span></span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `}
+      </div>
+
+      <div class="card p-5 lg:col-span-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 class="text-sm font-bold">Evolução mensal · 2027</h3>
+            <p class="text-xs text-[#6F685F]">Renda do casal (verde) × Total de gastos (vinho)</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-12 gap-1.5 items-end h-36 pt-3">
+          ${monthlySeries.map(item => {
+            const rH = item.renda > 0 ? Math.max(8, Math.round((item.renda / maxBar) * 100)) : 4;
+            const dH = item.totalDesp > 0 ? Math.max(8, Math.round((item.totalDesp / maxBar) * 100)) : 4;
+            return `
+              <button onclick="state.financas.mesSelecionado=${item.m.idx}; saveState(); render();" class="flex flex-col items-center gap-1 h-full justify-end" title="${item.m.name}: Renda ${formatBRL(item.renda)} | Gastos ${formatBRL(item.totalDesp)}">
+                <div class="w-full flex items-end justify-center gap-0.5 h-full">
+                  <div class="w-1/2 rounded-t-sm" style="height:${rH}%; background:${item.renda > 0 ? '#0F7B6C' : '#EAE4DC'}"></div>
+                  <div class="w-1/2 rounded-t-sm" style="height:${dH}%; background:${item.totalDesp > 0 ? '#9A254B' : '#EAE4DC'}"></div>
+                </div>
+                <span class="text-[11px] ${item.m.idx === mIdx ? 'font-bold text-[#9A254B]' : 'text-[#7B746B]'}">${item.m.short}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderFinancasLancamentos({ mIdx, mObj, monthDesp }) {
+  const f = state.financas;
+  const cartoes = f.cartoes || [];
+  const cardMap = {};
+  cartoes.forEach(c => { cardMap[c.id] = c; });
+
+  const defaultDate = `${YEAR}-${pad2(mIdx + 1)}-10`;
+
+  const visible = monthDesp.filter(tx => {
+    if (finEscopoFilter !== 'Todos' && (tx.escopo || 'Casa') !== finEscopoFilter) return false;
+    if (finTipoFilter !== 'Todos' && (tx.tipoGasto || 'Variável') !== finTipoFilter) return false;
+    if (finCatFilter !== 'Todas' && (tx.categoria || 'Outros') !== finCatFilter) return false;
+    return true;
+  }).sort((a, b) => getTxPayDate(b).localeCompare(getTxPayDate(a)));
+
+  const totalVisible = visible.reduce((a, t) => a + (Number(t.valor) || 0), 0);
+
+  return `
+    <!-- Formulário completo de lançamento -->
+    <div class="card p-5 mb-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div>
+          <h3 class="text-sm font-bold">Lançar despesa ou conta</h3>
+          <p class="text-xs text-[#6F685F]">No cartão de crédito, a data do pagamento (fatura) é calculada automaticamente conforme o fechamento</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <label class="btn btn-ghost text-xs py-1.5 px-2.5 cursor-pointer">
+            📎 Importar CSV/OFX
+            <input type="file" accept=".csv,.ofx,.txt,.pdf,image/*" class="hidden" onchange="handleStatementFile(event)" />
+          </label>
+          <button type="button" onclick="openPasteStatementModal()" class="btn btn-ghost text-xs py-1.5 px-2.5">Colar fatura</button>
+        </div>
+      </div>
+
+      <form onsubmit="addTransacaoCasal(event)" class="space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+          <div class="sm:col-span-4">
+            <label class="block text-[11px] font-semibold text-[#6F685F] mb-1">Descrição</label>
+            <input id="tx-desc" class="input-field text-xs" placeholder="Ex: Plano de saúde, Supermercado, Tênis..." required />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-semibold text-[#6F685F] mb-1">Valor total (R$)</label>
+            <input id="tx-val" type="number" step="0.01" min="0.01" class="input-field text-xs" placeholder="0,00" required />
+          </div>
+          <div class="sm:col-span-3">
+            <label class="block text-[11px] font-semibold text-[#6F685F] mb-1">Tipo de gasto</label>
+            <select id="tx-tipo-gasto" class="input-field text-xs">
+              <option value="Fixo (valor fixo)">Fixo (valor fixo)</option>
+              <option value="Fixo (valor variável)">Fixo (valor variável)</option>
+              <option value="Variável" selected>Variável</option>
+            </select>
+          </div>
+          <div class="sm:col-span-3">
+            <label class="block text-[11px] font-semibold text-[#6F685F] mb-1">Categoria</label>
+            <select id="tx-cat" class="input-field text-xs">
+              ${EXPENSE_CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+          <div class="sm:col-span-3">
+            <label class="block text-[11px] font-semibold text-[#6F685F] mb-1">De quem é a despesa?</label>
+            <select id="tx-escopo" class="input-field text-xs">
+              <option value="Casa">Casa (entra no % do casal)</option>
+              <option value="Gabi">Pessoal · Gabi</option>
+              <option value="Marcos">Pessoal · Marcos</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-semibold text-[#6F685F] mb-1">Quem pagou?</label>
+            <select id="tx-quem" onchange="this.dataset.touched='1'" class="input-field text-xs">
+              <option value="Gabi">Gabi</option>
+              <option value="Marcos">Marcos</option>
+            </select>
+          </div>
+          <div class="sm:col-span-3">
+            <label class="block text-[11px] font-semibold text-[#6F685F] mb-1">Forma de pagamento</label>
+            <select id="tx-forma" onchange="onFinFormChange()" class="input-field text-xs">
+              <option value="Pix">Pix</option>
+              <option value="Cartão de Crédito">Cartão de Crédito</option>
+              <option value="Débito">Débito</option>
+              <option value="Boleto">Boleto</option>
+              <option value="Dinheiro">Dinheiro</option>
+            </select>
+          </div>
+          <div id="tx-card-wrap" class="sm:col-span-2 hidden">
+            <label class="block text-[11px] font-semibold text-[#6F685F] mb-1">Qual cartão?</label>
+            <select id="tx-cartao" onchange="onFinFormChange()" class="input-field text-xs">
+              ${cartoes.map(c => `<option value="${c.id}">${esc(c.nome)}</option>`).join('')}
+            </select>
+          </div>
+          <div id="tx-parc-wrap" class="sm:col-span-2 hidden">
+            <label class="block text-[11px] font-semibold text-[#6F685F] mb-1">Parcelas</label>
+            <select id="tx-parcelas" class="input-field text-xs">
+              ${[1,2,3,4,5,6,7,8,9,10,11,12].map(n => `<option value="${n}">${n === 1 ? 'À vista (1x)' : `${n}x (divide o valor)`}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+          <div class="sm:col-span-3">
+            <label class="block text-[11px] font-semibold text-[#6F685F] mb-1">Data da compra</label>
+            <input id="tx-data-compra" type="date" value="${defaultDate}" onchange="onFinFormChange()" class="input-field text-xs" required />
+          </div>
+          <div class="sm:col-span-3">
+            <label class="block text-[11px] font-semibold text-[#6F685F] mb-1">Data de pagamento / vencimento</label>
+            <input id="tx-data-pag" type="date" value="${defaultDate}" class="input-field text-xs" required />
+          </div>
+          <div class="sm:col-span-4 pb-2">
+            <label class="flex items-center gap-2 text-xs cursor-pointer">
+              <input id="tx-pago" type="checkbox" class="accent-[#0F7B6C]" />
+              Já está pago
+            </label>
+            <div id="tx-pay-hint" class="text-[11px] text-[#7B746B] mt-0.5">Entra no orçamento do próprio mês da data de pagamento.</div>
+          </div>
+          <div class="sm:col-span-2">
+            <button type="submit" class="btn w-full text-white text-xs py-2.5" style="background:#9A254B">+ Lançar</button>
+          </div>
+        </div>
       </form>
     </div>
 
-    <!-- Lançamento manual + Lista de transações do mês -->
+    <!-- Filtros + Tabela -->
     <div class="card p-5">
-      <h3 class="text-sm font-bold mb-3">Lançamentos de ${mObj.name} (${visibleTx.length})</h3>
-      <form onsubmit="addTransacaoManual(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2 mb-4 p-3 rounded-2xl bg-[#FAF8F5] border border-[#EFEAE2]">
-        <select id="tx-tipo" class="input-field sm:col-span-2 text-xs">
-          <option value="despesa">Despesa</option>
-          <option value="receita">Receita</option>
-        </select>
-        <input id="tx-data" type="date" value="${YEAR}-${pad2(mIdx + 1)}-15" class="input-field sm:col-span-2 text-xs" required />
-        <input id="tx-desc" class="input-field sm:col-span-3 text-xs" placeholder="Descrição..." required />
-        <select id="tx-cat" class="input-field sm:col-span-2 text-xs">
-          <option value="Salário / Renda">Salário / Renda</option>
-          ${EXPENSE_CATEGORIES.map(c => `<option value="${c}" ${c === 'Alimentação' ? 'selected' : ''}>${c}</option>`).join('')}
-        </select>
-        <input id="tx-val" type="number" step="0.01" min="0" class="input-field sm:col-span-2 text-xs" placeholder="Valor (R$)" required />
-        <button type="submit" class="btn sm:col-span-1 text-white text-xs" style="background:#9A254B">+</button>
-      </form>
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h3 class="text-sm font-bold">Contas e gastos pagos em ${mObj.name} (${visible.length} · <span class="tabular text-[#9A254B]">${formatBRL(totalVisible)}</span>)</h3>
+        <div class="flex flex-wrap items-center gap-1.5">
+          ${['Todos', 'Casa', 'Gabi', 'Marcos'].map(e => `
+            <button onclick="finEscopoFilter='${e}'; render();" class="px-2.5 py-1 rounded-full text-xs font-semibold border ${finEscopoFilter === e ? 'bg-[#9A254B] text-white border-[#9A254B]' : 'bg-white text-[#57514A] border-[#E6DFD5]'}">
+              ${e === 'Gabi' ? 'Pessoal · Gabi' : e === 'Marcos' ? 'Pessoal · Marcos' : e}
+            </button>
+          `).join('')}
+          <select onchange="finTipoFilter=this.value; render();" class="input-field w-auto text-xs py-1 px-2">
+            <option value="Todos" ${finTipoFilter === 'Todos' ? 'selected' : ''}>Todos os tipos</option>
+            <option value="Fixo (valor fixo)" ${finTipoFilter === 'Fixo (valor fixo)' ? 'selected' : ''}>Fixo (valor fixo)</option>
+            <option value="Fixo (valor variável)" ${finTipoFilter === 'Fixo (valor variável)' ? 'selected' : ''}>Fixo (valor variável)</option>
+            <option value="Variável" ${finTipoFilter === 'Variável' ? 'selected' : ''}>Variável</option>
+          </select>
+        </div>
+      </div>
 
       <div class="overflow-x-auto">
         <table class="w-full text-xs">
           <thead>
             <tr class="text-left text-[#8C857B] border-b border-[#EFEAE2]">
-              <th class="py-2 pr-2 font-semibold">Data</th>
+              <th class="py-2 pr-2 font-semibold w-8">Pago</th>
+              <th class="py-2 pr-2 font-semibold">Venc. / Compra</th>
               <th class="py-2 pr-2 font-semibold">Descrição</th>
+              <th class="py-2 pr-2 font-semibold">Escopo & Tipo</th>
+              <th class="py-2 pr-2 font-semibold">Pagador & Forma</th>
               <th class="py-2 pr-2 font-semibold">Categoria</th>
               <th class="py-2 text-right font-semibold">Valor</th>
               <th class="py-2 w-8"></th>
             </tr>
           </thead>
           <tbody>
-            ${visibleTx.length === 0 ? `
-              <tr><td colspan="5" class="py-6 text-center text-[#8C857B]">Nenhum lançamento neste mês.</td></tr>
-            ` : visibleTx.slice().sort((a,b) => b.data.localeCompare(a.data)).map(tx => `
-              <tr class="border-b border-[#F4EFE8] last:border-0">
-                <td class="py-2.5 pr-2 tabular text-[#6F685F] whitespace-nowrap">${formatDateShort(tx.data)}</td>
-                <td class="py-2.5 pr-2 font-medium text-[#1F1C18]">${esc(tx.descricao)}</td>
-                <td class="py-2.5 pr-2">
-                  <select onchange="updateTxCategory('${tx.id}', this.value)" class="bg-[#FAF8F5] border border-[#EAE4DC] rounded-lg px-2 py-0.5 text-[11px] text-[#57514A]">
-                    <option value="Salário / Renda" ${tx.categoria === 'Salário / Renda' ? 'selected' : ''}>Salário / Renda</option>
-                    ${EXPENSE_CATEGORIES.map(c => `<option value="${c}" ${tx.categoria === c ? 'selected' : ''}>${c}</option>`).join('')}
-                  </select>
-                </td>
-                <td class="py-2.5 text-right font-bold tabular whitespace-nowrap ${tx.tipo === 'receita' ? 'text-[#0F7B6C]' : 'text-[#1F1C18]'}">
-                  ${tx.tipo === 'receita' ? '+' : '-'}${formatBRL(tx.valor)}
-                </td>
-                <td class="py-2.5 text-right">
-                  <button onclick="deleteTx('${tx.id}')" class="btn-danger-ghost">×</button>
-                </td>
-              </tr>
-            `).join('')}
+            ${visible.length === 0 ? `
+              <tr><td colspan="8" class="py-8 text-center text-[#8C857B]">Nenhum lançamento encontrado em ${mObj.name} com esses filtros.</td></tr>
+            ` : visible.map(tx => {
+              const payDt = getTxPayDate(tx);
+              const buyDt = tx.dataCompra || payDt;
+              const escopo = tx.escopo || 'Casa';
+              const escBadge = escopo === 'Casa' ? 'bg-[#FBF0F3] text-[#9A254B]' : escopo === 'Gabi' ? 'bg-[#F3EDF7] text-[#5E3B6E]' : 'bg-[#EBF1F7] text-[#2C4A6E]';
+              const card = tx.cartaoId && cardMap[tx.cartaoId];
+              return `
+                <tr class="border-b border-[#F4EFE8] last:border-0">
+                  <td class="py-2.5 pr-2">
+                    <input type="checkbox" ${tx.pago ? 'checked' : ''} onchange="toggleTxPago('${tx.id}')" class="accent-[#0F7B6C] cursor-pointer" />
+                  </td>
+                  <td class="py-2.5 pr-2 tabular whitespace-nowrap">
+                    <div class="font-semibold text-[#1F1C18]">${formatDateShort(payDt)}</div>
+                    ${buyDt !== payDt ? `<div class="text-[10px] text-[#8C857B]">compra ${formatDateShort(buyDt)}</div>` : ''}
+                  </td>
+                  <td class="py-2.5 pr-2">
+                    <div class="font-medium ${tx.pago ? 'text-[#7B746B]' : 'text-[#1F1C18]'}">${esc(tx.descricao)} ${tx.parcelaInfo ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-[#F4EFE6] text-[#6F685F] font-semibold">${esc(tx.parcelaInfo)}</span>` : ''}</div>
+                  </td>
+                  <td class="py-2.5 pr-2 whitespace-nowrap">
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${escBadge}">${escopo === 'Casa' ? 'Casa' : `Pessoal · ${escopo}`}</span>
+                    <div class="text-[10px] text-[#8C857B] mt-0.5">${esc(tx.tipoGasto || 'Variável')}</div>
+                  </td>
+                  <td class="py-2.5 pr-2 whitespace-nowrap">
+                    <div class="font-semibold text-[#1F1C18]">${esc(tx.quemPagou || 'Gabi')}</div>
+                    <div class="text-[10px] text-[#7B746B]">${esc(tx.formaPagamento || 'Pix')}${card ? ` · ${esc(card.nome)}` : ''}</div>
+                  </td>
+                  <td class="py-2.5 pr-2">
+                    <select onchange="updateTxCategory('${tx.id}', this.value)" class="bg-[#FAF8F5] border border-[#EAE4DC] rounded-lg px-2 py-0.5 text-[11px] text-[#57514A]">
+                      ${EXPENSE_CATEGORIES.map(c => `<option value="${c}" ${(tx.categoria || 'Outros') === c ? 'selected' : ''}>${c}</option>`).join('')}
+                    </select>
+                  </td>
+                  <td class="py-2.5 text-right font-bold tabular whitespace-nowrap text-[#1F1C18]">${formatBRL(tx.valor)}</td>
+                  <td class="py-2.5 text-right">
+                    <button onclick="deleteTx('${tx.id}')" class="btn-danger-ghost">×</button>
+                  </td>
+                </tr>
+              `;
+            }).join('')}
           </tbody>
         </table>
       </div>
@@ -3358,16 +3837,263 @@ function renderFinancas() {
   `;
 }
 
-function addTransacaoManual(e) {
+function renderFinancasCartoes({ mIdx, mObj, monthDesp }) {
+  const cartoes = state.financas.cartoes || [];
+  const cardTxAll = monthDesp.filter(t => t.formaPagamento === 'Cartão de Crédito' || t.cartaoId);
+
+  return `
+    <!-- Cadastro de novo cartão -->
+    <div class="card p-5 mb-5">
+      <h3 class="text-sm font-bold mb-1">Cadastrar novo cartão de crédito</h3>
+      <p class="text-xs text-[#6F685F] mb-3">Informe o dia de fechamento e vencimento para o painel jogar automaticamente as compras para a fatura do mês certo</p>
+      <form onsubmit="addCartao(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+        <div class="sm:col-span-4">
+          <label class="block text-[11px] text-[#6F685F] mb-1">Nome do cartão</label>
+          <input id="card-nome" class="input-field text-xs" placeholder="Ex: Nubank Gabi, Itaú Casa..." required />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-[11px] text-[#6F685F] mb-1">Titular padrão</label>
+          <select id="card-titular" class="input-field text-xs">
+            <option value="Gabi">Gabi</option>
+            <option value="Marcos">Marcos</option>
+          </select>
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-[11px] text-[#6F685F] mb-1">Fecha dia</label>
+          <input id="card-fech" type="number" min="1" max="31" value="25" class="input-field text-xs" required />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-[11px] text-[#6F685F] mb-1">Vence dia</label>
+          <input id="card-venc" type="number" min="1" max="31" value="5" class="input-field text-xs" required />
+        </div>
+        <div class="sm:col-span-2">
+          <button type="submit" class="btn w-full text-white text-xs py-2.5" style="background:#9A254B">+ Cartão</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Faturas de cada cartão no mês -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      ${cartoes.map(c => {
+        const itens = cardTxAll.filter(t => t.cartaoId === c.id);
+        const totalFat = itens.reduce((a, t) => a + (Number(t.valor) || 0), 0);
+        const vCasa = itens.filter(t => (t.escopo || 'Casa') === 'Casa').reduce((a, t) => a + t.valor, 0);
+        const vGabi = itens.filter(t => t.escopo === 'Gabi').reduce((a, t) => a + t.valor, 0);
+        const vMarcos = itens.filter(t => t.escopo === 'Marcos').reduce((a, t) => a + t.valor, 0);
+        const todosPagos = itens.length > 0 && itens.every(t => t.pago);
+        return `
+          <div class="card p-5 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-3.5 h-10 rounded-full shrink-0" style="background:${c.cor || '#9A254B'}"></span>
+                  <div>
+                    <h4 class="text-base font-bold text-[#1F1C18]">${esc(c.nome)}</h4>
+                    <div class="text-xs text-[#6F685F]">Titular: ${esc(c.titular)} · Fecha dia ${c.fechamento} · Vence dia ${c.vencimento}</div>
+                  </div>
+                </div>
+                ${cartoes.length > 1 ? `<button onclick="deleteCartao('${c.id}')" class="btn-danger-ghost" title="Remover cartão">×</button>` : ''}
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-[#FAF8F5] border border-[#EFEAE2] mb-3">
+                <div class="flex items-baseline justify-between mb-1.5">
+                  <span class="text-xs text-[#6F685F]">Fatura com vencimento em ${mObj.name}</span>
+                  <span class="text-xl font-bold tabular text-[#1F1C18]">${formatBRL(totalFat)}</span>
+                </div>
+                <div class="flex flex-wrap gap-2 text-[11px] tabular">
+                  <span class="px-2 py-0.5 rounded-full bg-[#FBF0F3] text-[#9A254B] font-semibold">Casa: ${formatBRL(vCasa)}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-[#F3EDF7] text-[#5E3B6E] font-semibold">Gabi: ${formatBRL(vGabi)}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-[#EBF1F7] text-[#2C4A6E] font-semibold">Marcos: ${formatBRL(vMarcos)}</span>
+                </div>
+              </div>
+
+              ${itens.length === 0 ? `
+                <div class="text-xs text-[#8C857B] py-2">Nenhuma compra nesta fatura de ${mObj.name}.</div>
+              ` : `
+                <div class="space-y-1.5 max-h-48 overflow-y-auto pr-1">
+                  ${itens.map(it => `
+                    <div class="flex items-center justify-between gap-2 text-xs py-1.5 border-b border-[#F2EDE6] last:border-0">
+                      <div class="min-w-0">
+                        <span class="text-[10px] text-[#8C857B] tabular mr-1">${formatDateShort(it.dataCompra || it.data)}</span>
+                        <span class="font-medium text-[#1F1C18]">${esc(it.descricao)} ${it.parcelaInfo ? `(${esc(it.parcelaInfo)})` : ''}</span>
+                        <span class="text-[10px] text-[#7B746B] ml-1">· ${esc(it.escopo || 'Casa')}</span>
+                      </div>
+                      <span class="font-bold tabular shrink-0">${formatBRL(it.valor)}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              `}
+            </div>
+
+            ${itens.length > 0 ? `
+              <button onclick="markCardBillPaid('${c.id}', ${mIdx}, ${!todosPagos})" class="btn w-full text-xs py-2 ${todosPagos ? 'bg-[#E9F6F2] text-[#0F7B6C] border-[#CBE7DF]' : 'btn-ghost'}">
+                ${todosPagos ? '✓ Fatura marcada como paga' : 'Marcar fatura inteira como paga'}
+              </button>
+            ` : ''}
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+function renderFinancasInvestimentos({ totalInvest }) {
+  const invs = state.financas.investimentos || [];
+  let apGabi = 0, apMarcos = 0, apCasal = 0;
+  invs.forEach(inv => {
+    (inv.aportes || []).forEach(ap => {
+      if (ap.quem === 'Gabi') apGabi += Number(ap.valor) || 0;
+      else if (ap.quem === 'Marcos') apMarcos += Number(ap.valor) || 0;
+      else apCasal += Number(ap.valor) || 0;
+    });
+  });
+
+  return `
+    <!-- Resumo Patrimônio -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mb-5">
+      <div class="card p-4">
+        <div class="text-xs text-[#6F685F] mb-1">Patrimônio total</div>
+        <div class="text-2xl font-bold tabular text-[#9A254B]">${formatBRL(totalInvest)}</div>
+      </div>
+      <div class="card p-4">
+        <div class="text-xs text-[#6F685F] mb-1">Aportes · Gabi</div>
+        <div class="text-xl font-bold tabular text-[#1F1C18]">${formatBRL(apGabi)}</div>
+      </div>
+      <div class="card p-4">
+        <div class="text-xs text-[#6F685F] mb-1">Aportes · Marcos</div>
+        <div class="text-xl font-bold tabular text-[#1F1C18]">${formatBRL(apMarcos)}</div>
+      </div>
+      <div class="card p-4">
+        <div class="text-xs text-[#6F685F] mb-1">Aportes · Casal</div>
+        <div class="text-xl font-bold tabular text-[#0F7B6C]">${formatBRL(apCasal)}</div>
+      </div>
+    </div>
+
+    <!-- Cadastrar novo investimento -->
+    <div class="card p-5 mb-5">
+      <h3 class="text-sm font-bold mb-3">Adicionar investimento ou reserva</h3>
+      <form onsubmit="addInvestimento(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+        <input id="inv-nome" class="input-field sm:col-span-3 text-xs" placeholder="Objetivo (ex: Entrada Apê)" required />
+        <input id="inv-onde" class="input-field sm:col-span-3 text-xs" placeholder="Onde está (Nubank, BTG, Tesouro...)" required />
+        <input id="inv-rend" class="input-field sm:col-span-2 text-xs" placeholder="Rendimento (ex: 100% CDI)" />
+        <input id="inv-liq" class="input-field sm:col-span-2 text-xs" placeholder="Liquidez (Diária, D+1...)" />
+        <input id="inv-atual" type="number" step="0.01" min="0" class="input-field sm:col-span-2 text-xs" placeholder="Saldo atual (R$)" required />
+        <input id="inv-meta" type="number" step="0.01" min="0" class="input-field sm:col-span-4 text-xs" placeholder="Meta opcional (R$)" />
+        <button type="submit" class="btn sm:col-span-3 text-white text-xs" style="background:#9A254B">+ Cadastrar investimento</button>
+      </form>
+    </div>
+
+    <!-- Lista de investimentos -->
+    <div class="space-y-4">
+      ${invs.length === 0 ? '<div class="card p-8 text-center text-xs text-[#8C857B]">Nenhum investimento cadastrado ainda.</div>' : invs.map(inv => {
+        const pct = inv.meta > 0 ? Math.min(100, Math.round((inv.atual / inv.meta) * 100)) : 100;
+        const onde = inv.onde || inv.tipo || 'Não informado';
+        const aportes = inv.aportes || [];
+        return `
+          <div class="card p-5">
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+              <div>
+                <h4 class="text-base font-bold text-[#1F1C18]">${esc(inv.nome)}</h4>
+                <div class="flex flex-wrap items-center gap-2 mt-1 text-xs text-[#6F685F]">
+                  <span class="px-2 py-0.5 rounded-full bg-[#FAF8F5] border border-[#E9E3DA]">Onde: ${esc(onde)}</span>
+                  ${inv.rendimento ? `<span class="px-2 py-0.5 rounded-full bg-[#E9F6F2] text-[#0F7B6C] font-semibold">Rend.: ${esc(inv.rendimento)}</span>` : ''}
+                  ${inv.liquidez ? `<span class="px-2 py-0.5 rounded-full bg-[#FBF0F3] text-[#9A254B]">Liquidez: ${esc(inv.liquidez)}</span>` : ''}
+                </div>
+              </div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <div class="text-right mr-1">
+                  <div class="text-lg font-bold tabular text-[#9A254B]">${formatBRL(inv.atual)}</div>
+                  ${inv.meta > 0 ? `<div class="text-[11px] text-[#7B746B] tabular">Meta: ${formatBRL(inv.meta)} (${pct}%)</div>` : ''}
+                </div>
+                <button onclick="openAporteModal('${inv.id}')" class="btn text-xs py-1.5 px-3 text-white" style="background:#9A254B">+ Aporte</button>
+                <button onclick="openUpdateSaldoModal('${inv.id}')" class="btn btn-ghost text-xs py-1.5 px-2.5">Atualizar saldo</button>
+                <button onclick="deleteInvestimento('${inv.id}')" class="btn-danger-ghost">×</button>
+              </div>
+            </div>
+
+            ${inv.meta > 0 ? `
+              <div class="w-full h-2 rounded-full bg-[#FBF0F3] overflow-hidden mb-3">
+                <div class="h-full rounded-full bg-[#9A254B] transition-all" style="width:${pct}%"></div>
+              </div>
+            ` : ''}
+
+            ${aportes.length > 0 ? `
+              <div class="pt-3 border-t border-[#F2EDE6]">
+                <div class="text-[11px] font-bold text-[#8C857B] uppercase tracking-wider mb-1.5">Histórico de aportes (${aportes.length})</div>
+                <div class="flex flex-wrap gap-2">
+                  ${aportes.slice(-6).reverse().map(ap => `
+                    <span class="text-xs px-2.5 py-1 rounded-xl bg-[#FAF8F5] border border-[#EFEAE2] tabular">
+                      ${formatDateShort(ap.data)} · <span class="font-semibold">${esc(ap.quem)}</span>: <span class="font-bold ${ap.valor >= 0 ? 'text-[#0F7B6C]' : 'text-[#B44343]'}">${ap.valor >= 0 ? '+' : ''}${formatBRL(ap.valor)}</span>
+                    </span>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+function addTransacaoCasal(e) {
   e.preventDefault();
-  const tipo = document.getElementById('tx-tipo').value;
-  const data = document.getElementById('tx-data').value;
   const descricao = document.getElementById('tx-desc').value.trim();
+  const valorTotal = Number(document.getElementById('tx-val').value) || 0;
+  const tipoGasto = document.getElementById('tx-tipo-gasto').value;
   const categoria = document.getElementById('tx-cat').value;
-  const valor = Number(document.getElementById('tx-val').value) || 0;
-  if (!descricao || valor <= 0) return;
-  state.financas.transacoes.push({ id: uid(), data, tipo, categoria, descricao, valor });
-  saveState(); render(); showToast('Lançamento adicionado!');
+  const escopo = document.getElementById('tx-escopo').value;
+  const quemPagou = document.getElementById('tx-quem').value;
+  const formaPagamento = document.getElementById('tx-forma').value;
+  const isCard = formaPagamento === 'Cartão de Crédito';
+  const cartaoId = isCard ? (document.getElementById('tx-cartao').value || '') : '';
+  const parcelas = isCard ? (Number(document.getElementById('tx-parcelas').value) || 1) : 1;
+  const dataCompra = document.getElementById('tx-data-compra').value;
+  const dataPagBase = document.getElementById('tx-data-pag').value || dataCompra;
+  const pago = document.getElementById('tx-pago').checked;
+
+  if (!descricao || valorTotal <= 0) return;
+
+  const valorParc = Math.round((valorTotal / parcelas) * 100) / 100;
+  const [py, pm, pd] = dataPagBase.split('-').map(Number);
+
+  for (let i = 0; i < parcelas; i++) {
+    const dtPag = i === 0 ? dataPagBase : addMonthsToYMD(py, pm, pd, i);
+    state.financas.transacoes.push({
+      id: uid(),
+      data: dtPag,
+      dataCompra,
+      dataPagamento: dtPag,
+      tipo: 'despesa',
+      tipoGasto,
+      escopo,
+      quemPagou,
+      categoria,
+      formaPagamento,
+      cartaoId,
+      descricao,
+      valor: valorParc,
+      pago: i === 0 ? pago : false,
+      parcelaInfo: parcelas > 1 ? `${i + 1}/${parcelas}` : ''
+    });
+  }
+
+  // Switch view if single purchase lands in next month so she sees feedback clearly
+  const payMonthIdx = parseInt(dataPagBase.split('-')[1], 10) - 1;
+  saveState();
+  render();
+  if (parcelas > 1) {
+    showToast(`${parcelas} parcelas de ${formatBRL(valorParc)} lançadas a partir de ${MONTHS[payMonthIdx] ? MONTHS[payMonthIdx].short : ''}!`);
+  } else if (payMonthIdx !== state.financas.mesSelecionado && MONTHS[payMonthIdx]) {
+    showToast(`Lançado na fatura de ${MONTHS[payMonthIdx].name} (${formatDateBR(dataPagBase)})!`);
+  } else {
+    showToast('Despesa lançada!');
+  }
+}
+
+function toggleTxPago(id) {
+  const tx = state.financas.transacoes.find(x => x.id === id);
+  if (tx) { tx.pago = !tx.pago; saveState(); render(); }
 }
 function updateTxCategory(id, cat) {
   const tx = state.financas.transacoes.find(x => x.id === id);
@@ -3377,17 +4103,46 @@ function deleteTx(id) {
   state.financas.transacoes = state.financas.transacoes.filter(x => x.id !== id);
   saveState(); render();
 }
+
+function addCartao(e) {
+  e.preventDefault();
+  const nome = document.getElementById('card-nome').value.trim();
+  const titular = document.getElementById('card-titular').value;
+  const fechamento = Math.min(31, Math.max(1, Number(document.getElementById('card-fech').value) || 25));
+  const vencimento = Math.min(31, Math.max(1, Number(document.getElementById('card-venc').value) || 5));
+  if (!nome) return;
+  if (!Array.isArray(state.financas.cartoes)) state.financas.cartoes = [];
+  const cor = COLOR_SWATCHES[(state.financas.cartoes.length * 2 + 6) % COLOR_SWATCHES.length];
+  state.financas.cartoes.push({ id: uid(), nome, titular, fechamento, vencimento, cor });
+  saveState(); render(); showToast(`Cartão "${nome}" cadastrado!`);
+}
+function deleteCartao(id) {
+  state.financas.cartoes = (state.financas.cartoes || []).filter(c => c.id !== id);
+  saveState(); render();
+}
+function markCardBillPaid(cardId, mIdx, paidVal) {
+  const prefix = `${YEAR}-${pad2(mIdx + 1)}-`;
+  state.financas.transacoes.forEach(t => {
+    if (t.cartaoId === cardId && getTxPayDate(t).startsWith(prefix)) {
+      t.pago = paidVal;
+    }
+  });
+  saveState(); render(); showToast(paidVal ? 'Fatura marcada como paga!' : 'Fatura reaberta.');
+}
+
 function addInvestimento(e) {
   e.preventDefault();
-  state.financas.investimentos.push({
-    id: uid(),
-    nome: document.getElementById('inv-nome').value.trim(),
-    tipo: document.getElementById('inv-tipo').value.trim() || 'Investimento',
-    atual: Number(document.getElementById('inv-atual').value) || 0,
-    meta: Number(document.getElementById('inv-meta').value) || 0
-  });
+  const nome = document.getElementById('inv-nome').value.trim();
+  const onde = document.getElementById('inv-onde').value.trim();
+  const rendimento = document.getElementById('inv-rend').value.trim();
+  const liquidez = document.getElementById('inv-liq').value.trim();
+  const atual = Number(document.getElementById('inv-atual').value) || 0;
+  const meta = Number(document.getElementById('inv-meta').value) || 0;
+  if (!nome) return;
+  state.financas.investimentos.push({ id: uid(), nome, onde, rendimento, liquidez, atual, meta, aportes: [] });
   saveState(); render(); showToast('Investimento cadastrado!');
 }
+
 function openAporteModal(invId) {
   const inv = state.financas.investimentos.find(x => x.id === invId);
   if (!inv) return;
@@ -3397,8 +4152,23 @@ function openAporteModal(invId) {
         <h3 class="text-base font-bold mb-1">Novo aporte · ${esc(inv.nome)}</h3>
         <p class="text-xs text-[#6F685F] mb-3">Saldo atual: ${formatBRL(inv.atual)}</p>
         <form onsubmit="confirmAporte(event, '${inv.id}')" class="space-y-3">
-          <input id="aporte-val" type="number" step="0.01" class="input-field" placeholder="Valor do aporte (use negativo para resgate)" required autofocus />
-          <div class="flex justify-end gap-2">
+          <div>
+            <label class="block text-xs font-semibold text-[#595249] mb-1">Quem fez o aporte?</label>
+            <select id="aporte-quem" class="input-field text-xs">
+              <option value="Gabi">Gabi</option>
+              <option value="Marcos">Marcos</option>
+              <option value="Casal">Casal</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#595249] mb-1">Valor (use negativo para resgate)</label>
+            <input id="aporte-val" type="number" step="0.01" class="input-field" placeholder="Ex: 1500" required autofocus />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#595249] mb-1">Data</label>
+            <input id="aporte-data" type="date" value="${getTodayISO()}" class="input-field text-xs" required />
+          </div>
+          <div class="flex justify-end gap-2 pt-1">
             <button type="button" onclick="closeModal()" class="btn btn-ghost text-xs">Cancelar</button>
             <button type="submit" class="btn text-white text-xs" style="background:#9A254B">Confirmar</button>
           </div>
@@ -3407,15 +4177,62 @@ function openAporteModal(invId) {
     </div>
   `;
 }
+
 function confirmAporte(e, invId) {
   e.preventDefault();
   const inv = state.financas.investimentos.find(x => x.id === invId);
   const val = Number(document.getElementById('aporte-val').value) || 0;
+  const quem = document.getElementById('aporte-quem').value;
+  const data = document.getElementById('aporte-data').value || getTodayISO();
   if (inv && val !== 0) {
     inv.atual = Math.max(0, (Number(inv.atual) || 0) + val);
-    saveState(); closeModal(); render(); showToast('Saldo atualizado!');
+    if (!Array.isArray(inv.aportes)) inv.aportes = [];
+    inv.aportes.push({ id: uid(), data, quem, valor: val });
+    saveState(); closeModal(); render(); showToast('Aporte registrado!');
   }
 }
+
+function openUpdateSaldoModal(invId) {
+  const inv = state.financas.investimentos.find(x => x.id === invId);
+  if (!inv) return;
+  document.getElementById('modal-root').innerHTML = `
+    <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+      <div class="card max-w-sm w-full p-6">
+        <h3 class="text-base font-bold mb-1">Atualizar saldo · ${esc(inv.nome)}</h3>
+        <p class="text-xs text-[#6F685F] mb-3">Ideal para atualizar com os rendimentos do mês sem contar como novo aporte</p>
+        <form onsubmit="confirmUpdateSaldo(event, '${inv.id}')" class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-[#595249] mb-1">Novo saldo atual (R$)</label>
+            <input id="upd-saldo-val" type="number" step="0.01" min="0" value="${inv.atual}" class="input-field" required autofocus />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#595249] mb-1">Rendimento (opcional)</label>
+            <input id="upd-rend-val" value="${esc(inv.rendimento || '')}" class="input-field text-xs" placeholder="Ex: 105% CDI" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#595249] mb-1">Liquidez (opcional)</label>
+            <input id="upd-liq-val" value="${esc(inv.liquidez || '')}" class="input-field text-xs" placeholder="Ex: Diária, D+1" />
+          </div>
+          <div class="flex justify-end gap-2 pt-1">
+            <button type="button" onclick="closeModal()" class="btn btn-ghost text-xs">Cancelar</button>
+            <button type="submit" class="btn text-white text-xs" style="background:#9A254B">Salvar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  `;
+}
+
+function confirmUpdateSaldo(e, invId) {
+  e.preventDefault();
+  const inv = state.financas.investimentos.find(x => x.id === invId);
+  if (!inv) return;
+  inv.atual = Math.max(0, Number(document.getElementById('upd-saldo-val').value) || 0);
+  inv.rendimento = document.getElementById('upd-rend-val').value.trim();
+  inv.liquidez = document.getElementById('upd-liq-val').value.trim();
+  saveState(); closeModal(); render(); showToast('Investimento atualizado!');
+}
+
 function deleteInvestimento(id) {
   state.financas.investimentos = state.financas.investimentos.filter(x => x.id !== id);
   saveState(); render();
