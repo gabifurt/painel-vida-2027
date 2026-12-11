@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html class="light" lang="pt-BR"><head><meta http-equiv="Content-Security-Policy" content="script-src 'unsafe-inline' https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js https://www.gstatic.com/antigravity/libs/tailwindcss/3.4.17/tailwindcss.min.js; frame-src 'none'; object-src 'none'"><script>(function(){var MAX_BLOBS=16,blobOrder=[],blobMap=typeof Map==="function"?new Map():null;var EXT_MIMES=[[".csv","text/csv"],[".tsv","text/tab-separated-values"],[".json","application/json"],[".txt","text/plain"],[".md","text/markdown"],[".svg","image/svg+xml"]];var winUrl=window.URL;var sched=typeof window.setTimeout==="function"?window.setTimeout.bind(window):setTimeout;if(blobMap&&winUrl&&typeof winUrl.createObjectURL==="function"){var origCreate=winUrl.createObjectURL;winUrl.createObjectURL=function(obj){var u=origCreate.apply(this,arguments);try{if(typeof u==="string"&&obj instanceof Blob){if(!blobMap.has(u)){blobOrder.push(u);while(blobOrder.length>MAX_BLOBS){var old=blobOrder.shift();if(old)blobMap.delete(old);}}blobMap.set(u,obj);}}catch(e){}return u;};if(typeof winUrl.revokeObjectURL==="function"){var origRevoke=winUrl.revokeObjectURL;winUrl.revokeObjectURL=function(u){if(typeof u==="string"){sched(function(){try{blobMap.delete(u);var idx=blobOrder.indexOf(u);if(idx!==-1)blobOrder.splice(idx,1);}catch(e){}},0);}return origRevoke.apply(this,arguments);};}}function hasUserActivation(){var ua=window.navigator&&window.navigator.userActivation;return Boolean(ua&&ua.isActive);}function inferMime(fileName){var low=String(fileName||"").trim().toLowerCase();for(var i=0;i<EXT_MIMES.length;i++){var e=EXT_MIMES[i][0];if(low.length>e.length&&low.slice(-e.length)===e)return EXT_MIMES[i][1];}return "";}function postDataUrl(dataUrl,fileName){if(typeof dataUrl!=="string"||dataUrl.slice(0,5).toLowerCase()!=="data:")return;window.parent.postMessage({type:"DOWNLOAD",dataUrl:dataUrl,fileName:fileName||""},"*");}function sendBlob(blob,fileName){if(!(blob instanceof Blob)||typeof FileReader!=="function")return;var bt=String(blob.type||"").trim().toLowerCase();if(!bt||bt==="application/octet-stream"){var inf=inferMime(fileName);if(inf){try{blob=new Blob([blob],{type:inf});}catch(e){}}}var reader=new FileReader();reader.onload=function(){if(typeof reader.result==="string")postDataUrl(reader.result,fileName);};try{reader.readAsDataURL(blob);}catch(e){}}function isDownloadAnchor(el){if(!el||el.nodeType!==1||typeof el.hasAttribute!=="function")return false;var tag=String(el.localName||el.tagName||"").toLowerCase();return (tag==="a"||tag==="area")&&el.hasAttribute("download");}function forwardAnchor(el){if(!isDownloadAnchor(el)||!hasUserActivation())return false;var rawHref=(el.getAttribute("href")||"").trim();if(!rawHref)return false;var scheme=rawHref.slice(0,5).toLowerCase();var fileName=el.getAttribute("download")||"";if(scheme==="data:"){postDataUrl(rawHref,fileName);return true;}if(scheme==="blob:"){var tracked=blobMap?blobMap.get(rawHref):null;if(tracked){sendBlob(tracked,fileName);return true;}if(typeof fetch==="function"){fetch(rawHref).then(function(r){return r.blob();}).then(function(b){sendBlob(b,fileName);}).catch(function(){});return true;}}return false;}function wrapClick(proto){if(!proto||typeof proto.click!=="function")return;var origClick=proto.click;proto.click=function(){if(forwardAnchor(this))return;return origClick.apply(this,arguments);};}var htmlProto=window.HTMLElement&&window.HTMLElement.prototype;var anchorProto=window.HTMLAnchorElement&&window.HTMLAnchorElement.prototype;wrapClick(htmlProto);if(anchorProto&&Object.prototype.hasOwnProperty.call(anchorProto,"click")){wrapClick(anchorProto);}document.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var path=typeof e.composedPath==="function"?e.composedPath():null;var link=null;if(path&&path.length){for(var i=0;i<path.length;i++){if(isDownloadAnchor(path[i])){link=path[i];break;}}}else{var n=e.target;while(n){if(isDownloadAnchor(n)){link=n;break;}n=n.parentElement||n.parentNode||null;}}if(link&&forwardAnchor(link)){e.preventDefault();}},true);})();</script><style data-host-theme="">:root { --background: #FFFFFF; --foreground: #0A0A0C; --primary: #2F75C3; --primary-foreground: #FFFFFF; --secondary: rgb(10 10 12 / 0.06); --secondary-foreground: #3F3F46; --muted: rgb(10 10 12 / 0.038); --muted-foreground: #71717A; --placeholder: #8E8E95; --sidebar: #FAFAFA; --sidebar-secondary: rgb(10 10 12 / 0.075); --sidebar-muted: rgb(10 10 12 / 0.042); --content: #FFFFFF; --card: #FFFFFF; --card-border: rgb(10 10 12 / 0.07); --border: rgb(10 10 12 / 0.06); --code-foreground: color-mix(in oklab, #3F3F46 65%, #2F75C3); --link: #1d588e; --success: #58983f; --warning: #ac830b; --error: #f05151; --chart-1: #1d4ed8; --chart-2: #b45309; --chart-3: #15803d; --chart-4: #7e22ce; --chart-5: #be123c; --chart-6: #0369a1; --accent: #2F75C3; --font-family: "Google Sans Flex", "Google Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; --editor-font-family: 'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace; --font-size: 14px; --theme-type: light; } html, body { margin: 0; padding: 0; overflow: hidden; color-scheme: light; background-color: transparent; color: var(--foreground, inherit); font-family: var(--font-family, sans-serif); } html { font-size: 16px; } body { font-size: var(--font-size, 14px); } body.font-sans, body .font-sans { font-family: var(--font-family, sans-serif); } body :is(code, pre, kbd, samp), body .font-mono { font-family: var(--editor-font-family, ui-monospace, monospace); } body, body :where(.font-sans) { --font-weight-light: 250; --font-weight-normal: 350; --font-weight-medium: 450; --font-weight-semibold: 550; --font-weight-bold: 650; --font-weight-black: 850; --agy-gsf-rond: 0; --agy-gsf-slnt: 0; --agy-gsf-wdth: 92; --agy-gsf-bold-wght: 490; --agy-gsf-wght: initial; --agy-gsf-fvs: initial; --agy-gsf-italic: normal; font-weight: 350; font-variation-settings: "ROND" var(--agy-gsf-rond), "slnt" var(--agy-gsf-slnt), "wdth" var(--agy-gsf-wdth); } body { font-variant-ligatures: no-contextual; } body :is(h1, h2) { --agy-gsf-rond: 20; --agy-gsf-wdth: 100; --agy-gsf-bold-wght: 650; font-variation-settings: var(--agy-gsf-fvs, "ROND" var(--agy-gsf-rond), "slnt" var(--agy-gsf-slnt), "wdth" var(--agy-gsf-wdth)); } body :is(h3, h4, h5, h6) { --agy-gsf-rond: 20; --agy-gsf-wdth: 94; --agy-gsf-bold-wght: 650; font-variation-settings: var(--agy-gsf-fvs, "ROND" var(--agy-gsf-rond), "slnt" var(--agy-gsf-slnt), "wdth" var(--agy-gsf-wdth)); } body :is(b, strong), body :is(b, strong) :is(code, pre, kbd, samp, .font-mono, .code-block, .katex):not(.font-sans) { font-weight: max(600, var(--agy-gsf-bold-wght)); } body :is(b, strong) { --agy-gsf-wght: , "wght" var(--agy-gsf-bold-wght); font-variation-settings: var(--agy-gsf-fvs, "ROND" var(--agy-gsf-rond), "slnt" var(--agy-gsf-slnt), "wdth" var(--agy-gsf-wdth) var(--agy-gsf-wght,)); } body :is(i, em, .italic):not(.codicon, .google-symbols), body :is(i, em, .italic):not(.codicon, .google-symbols) :is(code, pre, kbd, samp, .font-mono, .code-block, .katex):not(.font-sans, .codicon, .google-symbols) { --agy-gsf-slnt: -10; font-style: var(--agy-gsf-italic, normal); font-variation-settings: var(--agy-gsf-fvs, "ROND" var(--agy-gsf-rond), "slnt" var(--agy-gsf-slnt), "wdth" var(--agy-gsf-wdth) var(--agy-gsf-wght,)); } body :where(code, pre, kbd, samp, .font-mono, .code-block, .katex, .google-symbols):where(:not(.font-sans)) { font-weight: 400; } body :is(code, pre, kbd, samp, .font-mono, .code-block, .katex, .google-symbols):not(.font-sans) { --font-weight-light: 300; --font-weight-normal: 400; --font-weight-medium: 500; --font-weight-semibold: 600; --font-weight-bold: 700; --font-weight-black: 900; --agy-gsf-bold-wght: 600; --agy-gsf-fvs: normal; --agy-gsf-italic: italic; font-variation-settings: normal; }</style><script>(function(){var h=document.head;if(!h||h.querySelector('link[data-host-fonts]'))return;var l=document.createElement('link');l.rel='stylesheet';l.setAttribute('data-host-fonts','');l.href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400..700;1,400..700&family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Google+Sans+Flex:ROND,opsz,slnt,wdth,wght@0..100,6..144,-10..0,92..100,100..1000&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap";h.appendChild(l);})();</script><link rel="stylesheet" data-host-fonts="" href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400..700;1,400..700&amp;family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&amp;family=Google+Sans+Flex:ROND,opsz,slnt,wdth,wght@0..100,6..144,-10..0,92..100,100..1000&amp;family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&amp;display=swap"><style>html, body { overflow: auto; }</style><script>(function(){var t=window.tailwind=window.tailwind||{};if(!t.config){t.config={darkMode:'class'};}else if(t.config.darkMode!=='class'){t.config.darkMode='class';}})();document.addEventListener('DOMContentLoaded',function(){(function(){var t=window.tailwind=window.tailwind||{};if(!t.config){t.config={darkMode:'class'};}else if(t.config.darkMode!=='class'){t.config.darkMode='class';}})();});window.addEventListener('load',function(){(function(){var t=window.tailwind=window.tailwind||{};if(!t.config){t.config={darkMode:'class'};}else if(t.config.darkMode!=='class'){t.config.darkMode='class';}})();});</script><style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sticky{position:sticky}.top-0{top:0px}.z-40{z-index:40}.-mx-1{margin-left:-0.25rem;margin-right:-0.25rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mt-1{margin-top:0.25rem}.mb-0\.5{margin-bottom:0.125rem}.mb-4{margin-bottom:1rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-2{height:0.5rem}.h-9{height:2.25rem}.h-full{height:100%}.max-h-\[90vh\]{max-height:90vh}.min-h-screen{min-height:100vh}.w-2{width:0.5rem}.w-9{width:2.25rem}.w-full{width:100%}.max-w-6xl{max-width:72rem}.max-w-lg{max-width:32rem}.shrink-0{flex-shrink:0}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-\[\#E5DDD0\]{--tw-border-opacity:1;border-color:rgb(229 221 208 / var(--tw-border-opacity, 1))}.border-\[\#E9E3DA\]{--tw-border-opacity:1;border-color:rgb(233 227 218 / var(--tw-border-opacity, 1))}.border-\[\#EFEAE2\]{--tw-border-opacity:1;border-color:rgb(239 234 226 / var(--tw-border-opacity, 1))}.bg-\[\#1F1C18\]{--tw-bg-opacity:1;background-color:rgb(31 28 24 / var(--tw-bg-opacity, 1))}.bg-\[\#F1ECE4\]{--tw-bg-opacity:1;background-color:rgb(241 236 228 / var(--tw-bg-opacity, 1))}.bg-\[\#F4EFE6\]{--tw-bg-opacity:1;background-color:rgb(244 239 230 / var(--tw-bg-opacity, 1))}.bg-\[\#FAF8F5\]\/95{background-color:rgb(250 248 245 / 0.95)}.bg-white\/80{background-color:rgb(255 255 255 / 0.8)}.bg-\[\#FAF8F5\]{--tw-bg-opacity:1;background-color:rgb(250 248 245 / var(--tw-bg-opacity, 1))}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.pb-1\.5{padding-bottom:0.375rem}.pb-16{padding-bottom:4rem}.pb-2{padding-bottom:0.5rem}.pt-3{padding-top:0.75rem}.pt-1{padding-top:0.25rem}.text-left{text-align:left}.font-serif{font-family:ui-serif, Georgia, Cambria, "Times New Roman", Times, serif}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-semibold{font-weight:600}.italic{font-style:italic}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.text-\[\#1F1C18\]{--tw-text-opacity:1;color:rgb(31 28 24 / var(--tw-text-opacity, 1))}.text-\[\#595249\]{--tw-text-opacity:1;color:rgb(89 82 73 / var(--tw-text-opacity, 1))}.text-\[\#6F685F\]{--tw-text-opacity:1;color:rgb(111 104 95 / var(--tw-text-opacity, 1))}.text-\[\#7B746B\]{--tw-text-opacity:1;color:rgb(123 116 107 / var(--tw-text-opacity, 1))}.text-\[\#7C7367\]{--tw-text-opacity:1;color:rgb(124 115 103 / var(--tw-text-opacity, 1))}.text-\[\#8A4A3A\]{--tw-text-opacity:1;color:rgb(138 74 58 / var(--tw-text-opacity, 1))}.text-\[\#9A254B\]{--tw-text-opacity:1;color:rgb(154 37 75 / var(--tw-text-opacity, 1))}.text-\[\#9A9287\]{--tw-text-opacity:1;color:rgb(154 146 135 / var(--tw-text-opacity, 1))}.text-\[\#B95D76\]{--tw-text-opacity:1;color:rgb(185 93 118 / var(--tw-text-opacity, 1))}.text-\[\#FAF8F5\]{--tw-text-opacity:1;color:rgb(250 248 245 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-\[\#0F7B6C\]{--tw-text-opacity:1;color:rgb(15 123 108 / var(--tw-text-opacity, 1))}.text-\[\#635D55\]{--tw-text-opacity:1;color:rgb(99 93 85 / var(--tw-text-opacity, 1))}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:border-\[\#CFC7BA\]:hover{--tw-border-opacity:1;border-color:rgb(207 199 186 / var(--tw-border-opacity, 1))}.hover\:opacity-90:hover{opacity:0.9}.group:hover .group-hover\:translate-x-0\.5{--tw-translate-x:0.125rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}}</style></head><body class="min-h-screen">
+<html class="light" lang="pt-BR"><head><style data-host-theme="">:root { --background: #FFFFFF; --foreground: #0A0A0C; --primary: #2F75C3; --primary-foreground: #FFFFFF; --secondary: rgb(10 10 12 / 0.06); --secondary-foreground: #3F3F46; --muted: rgb(10 10 12 / 0.038); --muted-foreground: #71717A; --placeholder: #8E8E95; --sidebar: #FAFAFA; --sidebar-secondary: rgb(10 10 12 / 0.075); --sidebar-muted: rgb(10 10 12 / 0.042); --content: #FFFFFF; --card: #FFFFFF; --card-border: rgb(10 10 12 / 0.07); --border: rgb(10 10 12 / 0.06); --code-foreground: color-mix(in oklab, #3F3F46 65%, #2F75C3); --link: #1d588e; --success: #58983f; --warning: #ac830b; --error: #f05151; --chart-1: #1d4ed8; --chart-2: #b45309; --chart-3: #15803d; --chart-4: #7e22ce; --chart-5: #be123c; --chart-6: #0369a1; --accent: #2F75C3; --font-family: "Google Sans Flex", "Google Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; --editor-font-family: 'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace; --font-size: 14px; --theme-type: light; } html, body { margin: 0; padding: 0; overflow: hidden; color-scheme: light; background-color: transparent; color: var(--foreground, inherit); font-family: var(--font-family, sans-serif); } html { font-size: 16px; } body { font-size: var(--font-size, 14px); } body.font-sans, body .font-sans { font-family: var(--font-family, sans-serif); } body :is(code, pre, kbd, samp), body .font-mono { font-family: var(--editor-font-family, ui-monospace, monospace); } body, body :where(.font-sans) { --font-weight-light: 250; --font-weight-normal: 350; --font-weight-medium: 450; --font-weight-semibold: 550; --font-weight-bold: 650; --font-weight-black: 850; --agy-gsf-rond: 0; --agy-gsf-slnt: 0; --agy-gsf-wdth: 92; --agy-gsf-bold-wght: 490; --agy-gsf-wght: initial; --agy-gsf-fvs: initial; --agy-gsf-italic: normal; font-weight: 350; font-variation-settings: "ROND" var(--agy-gsf-rond), "slnt" var(--agy-gsf-slnt), "wdth" var(--agy-gsf-wdth); } body { font-variant-ligatures: no-contextual; } body :is(h1, h2) { --agy-gsf-rond: 20; --agy-gsf-wdth: 100; --agy-gsf-bold-wght: 650; font-variation-settings: var(--agy-gsf-fvs, "ROND" var(--agy-gsf-rond), "slnt" var(--agy-gsf-slnt), "wdth" var(--agy-gsf-wdth)); } body :is(h3, h4, h5, h6) { --agy-gsf-rond: 20; --agy-gsf-wdth: 94; --agy-gsf-bold-wght: 650; font-variation-settings: var(--agy-gsf-fvs, "ROND" var(--agy-gsf-rond), "slnt" var(--agy-gsf-slnt), "wdth" var(--agy-gsf-wdth)); } body :is(b, strong), body :is(b, strong) :is(code, pre, kbd, samp, .font-mono, .code-block, .katex):not(.font-sans) { font-weight: max(600, var(--agy-gsf-bold-wght)); } body :is(b, strong) { --agy-gsf-wght: , "wght" var(--agy-gsf-bold-wght); font-variation-settings: var(--agy-gsf-fvs, "ROND" var(--agy-gsf-rond), "slnt" var(--agy-gsf-slnt), "wdth" var(--agy-gsf-wdth) var(--agy-gsf-wght,)); } body :is(i, em, .italic):not(.codicon, .google-symbols), body :is(i, em, .italic):not(.codicon, .google-symbols) :is(code, pre, kbd, samp, .font-mono, .code-block, .katex):not(.font-sans, .codicon, .google-symbols) { --agy-gsf-slnt: -10; font-style: var(--agy-gsf-italic, normal); font-variation-settings: var(--agy-gsf-fvs, "ROND" var(--agy-gsf-rond), "slnt" var(--agy-gsf-slnt), "wdth" var(--agy-gsf-wdth) var(--agy-gsf-wght,)); } body :where(code, pre, kbd, samp, .font-mono, .code-block, .katex, .google-symbols):where(:not(.font-sans)) { font-weight: 400; } body :is(code, pre, kbd, samp, .font-mono, .code-block, .katex, .google-symbols):not(.font-sans) { --font-weight-light: 300; --font-weight-normal: 400; --font-weight-medium: 500; --font-weight-semibold: 600; --font-weight-bold: 700; --font-weight-black: 900; --agy-gsf-bold-wght: 600; --agy-gsf-fvs: normal; --agy-gsf-italic: italic; font-variation-settings: normal; }</style><script>(function(){var h=document.head;if(!h||h.querySelector('link[data-host-fonts]'))return;var l=document.createElement('link');l.rel='stylesheet';l.setAttribute('data-host-fonts','');l.href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400..700;1,400..700&family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Google+Sans+Flex:ROND,opsz,slnt,wdth,wght@0..100,6..144,-10..0,92..100,100..1000&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap";h.appendChild(l);})();</script><link rel="stylesheet" data-host-fonts="" href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400..700;1,400..700&amp;family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&amp;family=Google+Sans+Flex:ROND,opsz,slnt,wdth,wght@0..100,6..144,-10..0,92..100,100..1000&amp;family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&amp;display=swap"><style>html, body { overflow: auto; }</style><script>(function(){var t=window.tailwind=window.tailwind||{};if(!t.config){t.config={darkMode:'class'};}else if(t.config.darkMode!=='class'){t.config.darkMode='class';}})();document.addEventListener('DOMContentLoaded',function(){(function(){var t=window.tailwind=window.tailwind||{};if(!t.config){t.config={darkMode:'class'};}else if(t.config.darkMode!=='class'){t.config.darkMode='class';}})();});window.addEventListener('load',function(){(function(){var t=window.tailwind=window.tailwind||{};if(!t.config){t.config={darkMode:'class'};}else if(t.config.darkMode!=='class'){t.config.darkMode='class';}})();});</script><style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sticky{position:sticky}.top-0{top:0px}.z-40{z-index:40}.-mx-1{margin-left:-0.25rem;margin-right:-0.25rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-6{margin-bottom:1.5rem}.mt-1{margin-top:0.25rem}.mb-0\.5{margin-bottom:0.125rem}.mb-4{margin-bottom:1rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-2{height:0.5rem}.h-9{height:2.25rem}.h-full{height:100%}.max-h-\[90vh\]{max-height:90vh}.min-h-screen{min-height:100vh}.w-2{width:0.5rem}.w-9{width:2.25rem}.w-full{width:100%}.max-w-6xl{max-width:72rem}.max-w-lg{max-width:32rem}.shrink-0{flex-shrink:0}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-\[\#E9E3DA\]{--tw-border-opacity:1;border-color:rgb(233 227 218 / var(--tw-border-opacity, 1))}.border-\[\#EFEAE2\]{--tw-border-opacity:1;border-color:rgb(239 234 226 / var(--tw-border-opacity, 1))}.bg-\[\#1F1C18\]{--tw-bg-opacity:1;background-color:rgb(31 28 24 / var(--tw-bg-opacity, 1))}.bg-\[\#F1ECE4\]{--tw-bg-opacity:1;background-color:rgb(241 236 228 / var(--tw-bg-opacity, 1))}.bg-\[\#FAF8F5\]\/95{background-color:rgb(250 248 245 / 0.95)}.bg-white\/80{background-color:rgb(255 255 255 / 0.8)}.bg-\[\#FAF8F5\]{--tw-bg-opacity:1;background-color:rgb(250 248 245 / var(--tw-bg-opacity, 1))}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-3\.5{padding:0.875rem}.p-6{padding:1.5rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.pb-1\.5{padding-bottom:0.375rem}.pb-16{padding-bottom:4rem}.pb-2{padding-bottom:0.5rem}.pt-3{padding-top:0.75rem}.pt-1{padding-top:0.25rem}.text-left{text-align:left}.font-serif{font-family:ui-serif, Georgia, Cambria, "Times New Roman", Times, serif}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-semibold{font-weight:600}.italic{font-style:italic}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.text-\[\#1F1C18\]{--tw-text-opacity:1;color:rgb(31 28 24 / var(--tw-text-opacity, 1))}.text-\[\#6F685F\]{--tw-text-opacity:1;color:rgb(111 104 95 / var(--tw-text-opacity, 1))}.text-\[\#7B746B\]{--tw-text-opacity:1;color:rgb(123 116 107 / var(--tw-text-opacity, 1))}.text-\[\#7C7367\]{--tw-text-opacity:1;color:rgb(124 115 103 / var(--tw-text-opacity, 1))}.text-\[\#8A4A3A\]{--tw-text-opacity:1;color:rgb(138 74 58 / var(--tw-text-opacity, 1))}.text-\[\#9A254B\]{--tw-text-opacity:1;color:rgb(154 37 75 / var(--tw-text-opacity, 1))}.text-\[\#9A9287\]{--tw-text-opacity:1;color:rgb(154 146 135 / var(--tw-text-opacity, 1))}.text-\[\#B95D76\]{--tw-text-opacity:1;color:rgb(185 93 118 / var(--tw-text-opacity, 1))}.text-\[\#FAF8F5\]{--tw-text-opacity:1;color:rgb(250 248 245 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-\[\#0F7B6C\]{--tw-text-opacity:1;color:rgb(15 123 108 / var(--tw-text-opacity, 1))}.text-\[\#595249\]{--tw-text-opacity:1;color:rgb(89 82 73 / var(--tw-text-opacity, 1))}.text-\[\#635D55\]{--tw-text-opacity:1;color:rgb(99 93 85 / var(--tw-text-opacity, 1))}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:border-\[\#CFC7BA\]:hover{--tw-border-opacity:1;border-color:rgb(207 199 186 / var(--tw-border-opacity, 1))}.hover\:opacity-90:hover{opacity:0.9}.group:hover .group-hover\:translate-x-0\.5{--tw-translate-x:0.125rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}}</style></head><body class="min-h-screen">
 
 
   <meta charset="UTF-8">
@@ -8,7 +8,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Vida 2027">
-  <link rel="icon" type="image/svg+xml" href="https://gabifurt.github.io/painel-vida-2027/favicon.svg?v=3" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=4">
+  <link rel="shortcut icon" type="image/svg+xml" href="./favicon.svg?v=4">
   <link rel="apple-touch-icon" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAANiElEQVR42t2ba3Bc5XnHf897ztmLVitZkm2ErGCGGHPzUC4hweAgzMXG5pqG27RQSDJQ28WhzbcymaEJF2cm6ZBm2inEhpLECVjYE5wwJSlkCp0hKW4n1HcgxrYsYcuybGm1K612zznv0w97sWQkayULkHhn9oNWOue8z///PP/novc4jG8ZwAGEqbec4gdAK71IxmG4AOHQL+fOnTtjKlje1taWPmFvUtxzOBkAOKUbzZkzp9mV4HoRuVnRZrVy9jiBnOylRsCihwTpEPQ1deSVtrbO3UOI05N5hFQAjjY3n7bAFfmWKl81xtSAogqq+qnHggIigkhhy1Y1QPU/jcj397Ufem0IEHY8AJQvmDvntH9A5O+NMRFrLSe4lZki8a8qoqiqWOsaY1DHgNUX86E8dPDgwaNDPXksAAxgm5ub6x0JfmHELLXWohDIVBVAESSfR42DVsUUq9b0D4jxXBM65k+h1b/s6Oj8n5FAkJEAaWpqqvec8FVHnMsCa30Bd4oqf9F4H7+5kcGLLyCsrwNVvI5DRP+4PfD6Mq56bk9gdWkRhGHhICMJ3tzmxtccY64rGu8xVVeR+dy58+i/5gpQRYICwRrxMP1Zql95PfSOpRzrOl3GDS/ct6+rq2i3PTGGHSA8s7nxUTMdjAcILbY6Qfbyi5EgRHI+RXVGBgaxiTjZhZc6Vm1gRGZb36wvGi9DjS7H/ZlNTeeo6AuqKjJ1C57ijgXJ5cldMJ/85+ci+TwYM/z3QUBYW0Pkw8NGevsCE/HmzahO7O1NZ/6vaLuaoaGgJnzEGONpwT2EabA0Fjl5QjMGjUQQVaOqakUfaW5ujg8NAQHCuXPnNoJ8Va1VOe4ZU9jyggaY3nTB7UeqdQQk72My/eAYo9ZaI+YcY/1rixe4pqWlaGw4uMwYk7DThX1VNOIR+aAN52gPGouCtWUNILTYqioie9twuo+inouCioiK4XaAlpaCoS4QnDGn8WXHkVut1ZDp4AGlLOAHBLMbyCy5CltTXQABwHFw2w9R/dp/IXmfYqmoAqLKoVDcz3d0dAwKYFpaWsz+D95724hcYlXtFKrwKgTBx8Zj5BacQ9A4C6wlsredyPt7C97gOMUwQaXg+1nXmnM/OHiw3QXsvn37alHO1kIcCdNpqaKeh+TyxN9+p5AJ9HiIFH4u64MoWCNS5Ut4NtDuFkAU1VGahekCAo5BnehHv1cdrdOzFOP/s7F0XHOQ8nLHH3Iy7KOq6AkoS0FwUFWstRXf1xgzCc5Q+TPHDYDjOPi+Ty6Xw/d9rLU4joMxZpjRYRigCpFIhHg8juM4hGF4UuN932dwcPDUC0RjqKqqmnwAVJVUKkVdXT3nnXc+8+fP58wz59LYeDr1DfVEozFUlVxukK6uI+zZs4d33vkj27duJd3XR01tbfk+JxofBAGzZ8/mnHPPQ204QR1WxDhkMmm2bd1aJuSUARARwjAkFovx5JNrWPTlq2hqasKLxse8uQ3ybNu2jeeeXUdr6wY8z8PzvGEuaoyhv7+fG2+8kafX/luxQp1IKBSue2/3Dq6/7trJAwDAWksikeDOu+7EiybIZTOgAf/x29/yq19tpquri2QyyaJFi7jrrrtxPY/Q93Fcl4suuZQfXfIFlixdysMPryafy+O67jBPKHmBtZZcNjMhLbDWEo0nGBgY+HhEUFXp7e1lxgwhGqviB9//Hk88/jgiguM4qCqtGzbwm1dfZd1zzxOLxVAbksv2Y63lplu+gus6fO3++3Fdd1QRNMaMS8SA8v2GalHFmjHedOtG4rz5xu9Y8+ST1NXVUV9fTzKZpLa2ltNPP51Xfv1r/vlH/4QXiWGtxRiD67pk+/u4Yfkt3H77HaRSKRzHGVXE4omacX1KHqOqI4I7OR4AeK6LiLB+/fryZoMgGOYlM+rq2Lz5ZVZ/85vE43HCMByWMm+/4w5aWzd8RAxLK5PJsP7pfyWXyxUM05N7pTGG++6/n2QyiYhhy5Yt9Pf3M2PGjJNmnvEDYC3pTAY/CNi2dSuxWOwjD7DW4nkenZ2d7N+/nwUXXkQQ9JfdWzTg7HnzaGhoIJ1OD2PLWksYhvT1pfjemjWkUik8z0WtjkiG67r0pvq55eblPPTw3yEakk4dY+2PnyESiYwK8LgBKLlVOp3mphuXo6qk02k8zxvxISVV7+3tAWTY31hrqUokiMXjpFKpYc/wPA/HcaitrWXmzJlEIpGPiOWJmpFIJHj00UfxXAckwks/eZ53332XhoaGYZ45aSJ47NixsuiNFTB2BObESKGIyucxQwon13U5cuQIf/j9WxzpOkQulyt710gAOI5DT08Pt956Gxddehl+LstgLse6deuIx+MfXyXoed6omxoKVCQSpSZZUyhOhhiKuBxoa+Po0aNEo9FyGZ1IJNiyZQu33rwcESEej2OMGfU51lqi0SgrV63EhiFetIqf/eyn7N69e1zsTyAL6EmNL5W0M2fO5HNnfA4b+mUArA0RMbz6m1fJZgcwQ7yo5AXV1dUkEokxy/G+vj6WLr2By750BWGQJ93Xy7MTYH/cAFRSh2ezWS699As0zDoNP58vV5LxqiT7977Pz9evJ5mswZ4goKUmZiwDRmJ/40sb2LVrF1VVVZ8uACUQ/uq++8rpKwxDItEYAwMDrF69mp6eHlzXq1ilR2J/yZKlfPHyKwmDPJm+3gnF/qQD4HkeR44c4Z577+Wqq68lN1ioAGNV1aTTGe6/7x5+/9ZbJJNJrA0n9IwS+6tWrUJtkf2NrezauXNC7E8aAJ7n0d3dzeJrruGxJ9aQHxzAWks8UcN77+7iz2+7md+9/jp1dXUVFScnY//6JUv44sIrCPw8mXSKdWvXEovFJmT8KQMgIriuS1dXF4sXL+YnP11P1PNwXId4ooYNL6znlpuWs337durq6salziOxH4lEiuxbvGgVmza2snPnThKJxCcPgDGFBqi7u5t77r2X9T9/kepEAi8ap6vrCCse+DqrVq5gYCBLMpkkCIJyszPx2F/ClxZeSeDn6J8E9ic8E3Rdl0wmg+u6PPHkGlateggxAiJsemkD3/3Oo7S3t1NXV1cuca215VY1Ho+Pq2srsb+yzH6CF36xjh07dlDfUE8YhBMX7fEqvDGG7u5u5s8/h9aNm/ib1X+LOC4dHR2seOAbPPjANzh69Cj19fXlRiiXy3HWWWfx8ubNbGh9icbGRnzfrwiEcuxffz2XL1xUYD+TYu26Hxdbbj0l/XLHY/zg4CBBELBixUoe+fa3qamtB5RNL7Xy+GPfob29nfr6+nJOH+rytbW1XLHoaiAsK3apQ6yYfVW8aIIXX3iWndt3UFffQBgGHz8AJeObmpp4/Ik13LD8Jmzos3vXDp54/Lts2riReDxOLBYb1uQMbY4ymQxBPks2m604Zh3HIZXqZdnyG1l4xZfx81nyfsjatWuJxmIU/onFxwuAiDA4OMi8efPY9MvNzJrdSLa/D8+LEAY+d999N6tWrcJaRa0dYZ4p2DCkOpksZ41Kh56F9jrCqpXH2d/w4nNs376tHGKfCAD5fJ6mOXOYNbuRgUyq2AqHLLjwz1hw4cUVj1SC/OC4lD+VSrFs2TIWXllg3w9C1q4txr4qk7EqCoESCL6fQ1XL+dz300XWZcxZWmmIEQRBRZsvacQDDz6I7/t40SpaNzzPtm2Tx37FABRa3AieF8Xzoqf0wFiR3ZOBUGL/zjvv4qqrryuP2J955plJZb/iiVA0GuXAgQP88KkfEFaYvj4aAIXZgA0tPT3HRp0oDR2tWRvyw6f+EVTZt3cPe/b8acJNz6jeDYVDzxrk9huhVouHT0bq89PpdMH4iTBQvExEqKmpGdMLRIRMJkM+nwMEz/NIJpOTwb41IsZau7jtw8NvuCfMGkf1As/zmDVr1qSgHobhmIaoKslkEmOO/0ttsuK+CLCWQ0BVZaxwGCp+n9SqZEByCvf2SqWwiEgWoaPo+Mpne4lVzYnndJQAMG1tbYOoHiiK22cZABUQlIHBwVntAKalheJJe94o/O4zDYAVI6qi/3348LYs4Jg33yyemFRnk7U2kOlyRG4i9Jfkz9IK2JaW4yWcATijufF1R+Tq4lE55zPo/qroMS+Q8/d0dnYPnQcIYEX1MZ1ux+QqZz8UYwzKv+zp7DxStF2HvmbmpNL9e2uT1RcYxyywqoFMpwOTFRQ/anWfE018raenxy9FxFADLWBCcVdYa/c5Ii4VvHY2HYwvcSzoX+zduzc1VBLMiRrR0dFxzAp3qmqPiDgKwTQ2PgSkWPr+9f4PD79d1DY72kzQAk57e+f/BrAU1UOOEZcCCNPpJKkqBCLiiBCGlgcPfNi1tljtDvNqZ5Rs4fT1ZTqStdEXwCxwjJnP8TdH7YnN1JTJcGALR+IxjjFGVd/XUL5y4OChl4vGByN2g6O15SW05jaf9nVBviVGLigdeig2M1PFK4xI6YSqYK09jOrTzkD+qb09PSlGeWewEgbLb4+ef/75kYF09zLU3KZwLaozjTHxT5t2EbBWLegxkD+A/tLk9d/3dXUdHhLmdiwDxxzRDUWwubk5HlNt8AnmTZEk1+klcgf37DnWd8Ke7WT2NsLwV9Sn4jIt43zJ8/8BiWzeIuiUUYYAAAAASUVORK5CYII=">
   <title>Painel da Vida 2027</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
@@ -296,10 +297,15 @@ function createEmptyState() {
     },
     familia: {
       ideias: [],
-      momentos: []
+      momentos: [],
+      subTab: 'momentos',
+      consultas: [], // { id, pessoa: 'Mãe' | 'Luísa', tipo, especialidade, medico, local, data, hora, notas, realizada, vouAcompanhar, anexos }
+      filtroPessoa: 'Todas',
+      filtroStatus: 'Próximas'
     },
     saude: {
       meta: 200,
+      subTab: 'treino',
       atividades: [
         { id: 'act-academia', nome: 'Academia', cor: '#0F7B6C' },
         { id: 'act-caminhada', nome: 'Caminhada', cor: '#49A078' },
@@ -307,7 +313,12 @@ function createEmptyState() {
         { id: 'act-corrida', nome: 'Corrida', cor: '#C26D3A' },
       ],
       atividadeSelecionada: 'act-academia',
-      dias: {} // { "2027-01-03": "act-academia" }
+      dias: {}, // { "2027-01-03": "act-academia" }
+      bioimpedancias: [], // { id, data, peso, massaMuscular, massaGordura, imc, pgc, nota }
+      medicacoes: [], // { id, nome, comprimidos, dosesPorDia, dataInicio, obs, historico }
+      consultas: [], // { id, tipo, especialidade, medico, local, data, hora, notas, realizada, anexos }
+      exames: [], // { id, nome, unidade, refMin, refMax, refTexto, registros: [{ id, data, valor, origemPdf }] }
+      exameSelecionado: ''
     },
     hobbies: {
       meta: 4,
@@ -349,199 +360,6 @@ function createEmptyState() {
       investimentos: []
     }
   };
-}
-
-function createSampleState() {
-  const s = createEmptyState();
-  s.isSample = true;
-
-  // Trabalho
-  s.trabalho = {
-    sistemaDefinido: true,
-    revisoesSexta: 6,
-    projetos: [
-      { id: uid(), titulo: 'Revisão do fluxo interno de pareceres', area: 'Processos', periodo: 'Jan–Mar 2027', status: 'Em andamento', resumo: 'Padronização dos modelos de resposta e checklist de conferência antes do envio.' },
-      { id: uid(), titulo: 'Relatório anual de atendimento do setor', area: 'Gestão', periodo: 'Jan 2027', status: 'Concluído', resumo: 'Consolidação dos dados de 2026 com indicadores visuais para a chefia.' },
-      { id: uid(), titulo: 'Atualização do guia de rotinas da equipe', area: 'Documentação', periodo: 'Fev–Abr 2027', status: 'Em andamento', resumo: 'Documentar passo a passo das demandas recorrentes para facilitar consultas.' },
-    ]
-  };
-
-  // Mestrado
-  s.mestrado.tema = 'Dissertação de Mestrado 2027';
-  s.mestrado.orientador = 'Prof. Orientador(a)';
-  s.mestrado.semanaSelecionada = 6;
-  s.mestrado.blocosSemanais = {
-    '1': [true, true],
-    '2': [true, true],
-    '3': [true, false],
-    '4': [true, true],
-    '5': [true, true],
-    '6': [true, false],
-  };
-  s.mestrado.capitulos[0].progresso = 70; s.mestrado.capitulos[0].status = 'Escrevendo';
-  s.mestrado.capitulos[1].progresso = 45; s.mestrado.capitulos[1].status = 'Escrevendo';
-  s.mestrado.capitulos[2].progresso = 20; s.mestrado.capitulos[2].status = 'Escrevendo';
-  s.mestrado.notas = [
-    { id: uid(), data: '2027-02-04', texto: 'Orientação: alinhar recorte temporal da metodologia e incluir 3 referências novas.' },
-    { id: uid(), data: '2027-01-20', texto: 'Definir dias fixos dos 2 blocos de 2h (terça e quinta à noite).' }
-  ];
-
-  // Casamento
-  s.casamento.ideias = [
-    { id: uid(), titulo: 'Noite de massa caseira e vinho sem celular' },
-    { id: uid(), titulo: 'Café da manhã demorado numa padaria nova no sábado' },
-    { id: uid(), titulo: 'Piquenique no parque no fim da tarde' },
-    { id: uid(), titulo: 'Maratona de série com fondue em casa' },
-  ];
-  s.casamento.momentos = [
-    { id: uid(), data: '2027-01-16', titulo: 'Jantar italiano para comemorar o começo do ano', nota: 'Conversamos sobre os planos do apê e da viagem sem pressa nenhuma.', foto: '' },
-    { id: uid(), data: '2027-02-06', titulo: 'Cinema à tarde e sorvete depois', nota: 'Sábado leve, muito amorzinho.', foto: '' },
-  ];
-
-  // Família
-  s.familia.ideias = [
-    { id: uid(), titulo: 'Almoço de domingo com sobremesa especial' },
-    { id: uid(), titulo: 'Ir juntas numa feira de artesanato ou café' },
-    { id: uid(), titulo: 'Tarde de fotos antigas e bolo caseiro' },
-  ];
-  s.familia.momentos = [
-    { id: uid(), data: '2027-01-24', titulo: 'Almoço especial de domingo com mãe e irmã', nota: 'Ficamos a tarde inteira conversando na mesa.', foto: '' },
-  ];
-
-  // Saúde (sample days in Jan & Feb)
-  const sampleWorkouts = [
-    ['2027-01-02', 'act-academia'], ['2027-01-04', 'act-academia'], ['2027-01-05', 'act-caminhada'],
-    ['2027-01-07', 'act-academia'], ['2027-01-09', 'act-pilates'], ['2027-01-11', 'act-academia'],
-    ['2027-01-13', 'act-academia'], ['2027-01-14', 'act-caminhada'], ['2027-01-16', 'act-academia'],
-    ['2027-01-18', 'act-academia'], ['2027-01-20', 'act-pilates'], ['2027-01-22', 'act-academia'],
-    ['2027-01-25', 'act-academia'], ['2027-01-27', 'act-caminhada'], ['2027-01-29', 'act-academia'],
-    ['2027-01-30', 'act-academia'],
-    ['2027-02-01', 'act-academia'], ['2027-02-03', 'act-academia'], ['2027-02-05', 'act-pilates'],
-    ['2027-02-06', 'act-caminhada'], ['2027-02-08', 'act-academia'], ['2027-02-10', 'act-academia'],
-  ];
-  sampleWorkouts.forEach(([d, a]) => { s.saude.dias[d] = a; });
-
-  // Hobbies
-  s.hobbies.itens = [
-    { id: uid(), titulo: 'Oficina de caneca em cerâmica fria', tipo: 'Cerâmica', formato: 'Oficina avulsa', detalhe: 'Ateliê no bairro · sábado à tarde', feito: true, dataFeito: '2027-01-23', foto: '' },
-    { id: uid(), titulo: 'Bordado livre botânico em bastidor', tipo: 'Bordado', formato: 'Em casa', detalhe: 'Comprar kit iniciante e fazer vendo série', feito: false, dataFeito: '', foto: '' },
-    { id: uid(), titulo: 'Tarde de colagem criativa com amigas', tipo: 'Colagem', formato: 'Com amigas', detalhe: 'Revistas antigas, café e música boa', feito: false, dataFeito: '', foto: '' },
-    { id: uid(), titulo: 'Aula avulsa de pintura em tela', tipo: 'Pintura', formato: 'Oficina avulsa', detalhe: 'Procurar estúdio que ofereça vinho + pintura', feito: false, dataFeito: '', foto: '' },
-  ];
-
-  // Leitura
-  const b1 = 'book-1';
-  const b2 = 'book-2';
-  s.leitura.livros = [
-    { id: b1, titulo: 'Tudo sobre o amor', autor: 'bell hooks', cor: '#A67B17', paginasTotal: 272, paginasLidas: 272, status: 'Concluído' },
-    { id: b2, titulo: 'A Biblioteca da Meia-Noite', autor: 'Matt Haig', cor: '#2B8A9E', paginasTotal: 308, paginasLidas: 140, status: 'Lendo' },
-  ];
-  s.leitura.livroSelecionado = b2;
-  const sampleRead = [
-    ['2027-01-01', b1], ['2027-01-02', b1], ['2027-01-04', b1], ['2027-01-05', b1],
-    ['2027-01-07', b1], ['2027-01-08', b1], ['2027-01-10', b1], ['2027-01-11', b1],
-    ['2027-01-13', b1], ['2027-01-15', b1], ['2027-01-16', b1], ['2027-01-18', b1],
-    ['2027-01-22', b2], ['2027-01-24', b2], ['2027-01-26', b2], ['2027-01-28', b2],
-    ['2027-01-30', b2], ['2027-02-01', b2], ['2027-02-03', b2], ['2027-02-05', b2],
-  ];
-  sampleRead.forEach(([d, b]) => { s.leitura.dias[d] = b; });
-
-  // Viagens
-  const tripId = 'trip-1';
-  s.viagens.lista = [
-    {
-      id: tripId,
-      destino: 'Florianópolis',
-      uf: 'SC',
-      capital: true,
-      status: 'Planejando',
-      dataIda: '2027-05-14',
-      dataVolta: '2027-05-18',
-      hospedagem: 'Pousada na Lagoa da Conceição (a confirmar)',
-      myMapsUrl: '',
-      notas: 'Checar previsão de sol e reservar restaurante no Ribeirão da Ilha.',
-      lugares: [
-        { id: uid(), nome: 'Ribeirão da Ilha', categoria: 'Gastronomia', obs: 'Ostras e pôr do sol' },
-        { id: uid(), nome: 'Santo Antônio de Lisboa', categoria: 'Passeio', obs: 'Centrinho histórico e cafés' },
-        { id: uid(), nome: 'Praia da Joaquina / Campeche', categoria: 'Praia', obs: 'Caminhada pela manhã' },
-      ],
-      roteiro: [
-        { id: uid(), data: '2027-05-14', periodo: 'Tarde', hora: '15:00', atividade: 'Check-in na pousada e passeio pela Lagoa', feito: false },
-        { id: uid(), data: '2027-05-15', periodo: 'Manhã', hora: '09:30', atividade: 'Praia do Campeche e almoço pé na areia', feito: false },
-        { id: uid(), data: '2027-05-15', periodo: 'Noite', hora: '19:30', atividade: 'Jantar em Santo Antônio de Lisboa', feito: false },
-        { id: uid(), data: '2027-05-16', periodo: 'Tarde', hora: '13:00', atividade: 'Ribeirão da Ilha e pôr do sol', feito: false },
-      ],
-      gastos: [
-        { id: uid(), categoria: 'Passagem', descricao: 'Voos ida e volta (casal)', valor: 1650, pago: false },
-        { id: uid(), categoria: 'Hospedagem', descricao: '4 diárias com café da manhã', valor: 1800, pago: false },
-        { id: uid(), categoria: 'Alimentação', descricao: 'Estimativa restaurantes e cafés', valor: 1100, pago: false },
-        { id: uid(), categoria: 'Transporte local', descricao: 'Aluguel de carro / Uber', valor: 450, pago: false },
-      ]
-    }
-  ];
-  s.viagens.viagemSelecionada = tripId;
-
-  // Gravidez
-  s.gravidez.menstruacoes = [
-    { id: uid(), dataInicio: '2027-01-05', duracao: 5, nota: 'Ciclo regular' },
-    { id: uid(), dataInicio: '2027-02-02', duracao: 5, nota: 'Sem cólicas fortes' },
-  ];
-  s.gravidez.medicacoes = [
-    { id: uid(), nome: 'Metilfolato (Ácido Fólico)', dose: '400 mcg', horario: 'Manhã', historico: {} },
-    { id: uid(), nome: 'Vitamina D', dose: '2000 UI', horario: 'Almoço', historico: {} },
-    { id: uid(), nome: 'Ômega 3', dose: '1 cápsula', horario: 'Noite', historico: {} },
-  ];
-  s.gravidez.consultas = [
-    { id: uid(), data: '2027-02-18', hora: '14:30', especialidade: 'Ginecologista / Obstetra', medico: 'Dra. Exemplo', local: 'Clínica Central', notas: 'Levar últimos exames de sangue e perguntar sobre suplementação pré-concepcional.', realizada: false },
-    { id: uid(), data: '2027-03-10', hora: '09:00', especialidade: 'Endocrinologista', medico: 'Dr. Exemplo', local: 'Consultório', notas: 'Revisão semestral de vitaminas e tireoide.', realizada: false },
-  ];
-
-  // Finanças (Exemplos do casal Gabi & Marcos para ilustrar divisão proporcional, cartões e investimentos!)
-  s.financas.mesSelecionado = 1; // Fevereiro
-  s.financas.configMensal = {
-    '0': { salarioGabi: 10000, salarioMarcos: 4000, pctCasa: 40 },
-    '1': { salarioGabi: 10000, salarioMarcos: 4000, pctCasa: 40 },
-  };
-  s.financas.transacoes = [
-    // Janeiro (mês 0)
-    { id: uid(), data: '2027-01-05', dataCompra: '2027-01-05', dataPagamento: '2027-01-05', tipo: 'despesa', tipoGasto: 'Fixo (valor fixo)', escopo: 'Casa', quemPagou: 'Gabi', categoria: 'Moradia', formaPagamento: 'Pix', cartaoId: '', descricao: 'Aluguel + Condomínio', valor: 2600, pago: true, parcelaInfo: '' },
-    { id: uid(), data: '2027-01-10', dataCompra: '2027-01-10', dataPagamento: '2027-01-10', tipo: 'despesa', tipoGasto: 'Fixo (valor variável)', escopo: 'Casa', quemPagou: 'Gabi', categoria: 'Saúde', formaPagamento: 'Boleto', cartaoId: '', descricao: 'Plano de saúde (com coparticipação)', valor: 680, pago: true, parcelaInfo: '' },
-    { id: uid(), data: '2027-01-12', dataCompra: '2027-01-12', dataPagamento: '2027-01-12', tipo: 'despesa', tipoGasto: 'Fixo (valor variável)', escopo: 'Casa', quemPagou: 'Marcos', categoria: 'Moradia', formaPagamento: 'Pix', cartaoId: '', descricao: 'Energia + Água', valor: 390, pago: true, parcelaInfo: '' },
-    { id: uid(), data: '2027-01-18', dataCompra: '2027-01-18', dataPagamento: '2027-01-18', tipo: 'despesa', tipoGasto: 'Variável', escopo: 'Casa', quemPagou: 'Marcos', categoria: 'Mercado', formaPagamento: 'Débito', cartaoId: '', descricao: 'Supermercado', valor: 1120, pago: true, parcelaInfo: '' },
-    // Fevereiro (mês 1) — incluindo compras feitas em Janeiro no cartão que vencem em Fevereiro!
-    { id: uid(), data: '2027-02-05', dataCompra: '2027-02-05', dataPagamento: '2027-02-05', tipo: 'despesa', tipoGasto: 'Fixo (valor fixo)', escopo: 'Casa', quemPagou: 'Gabi', categoria: 'Moradia', formaPagamento: 'Pix', cartaoId: '', descricao: 'Aluguel + Condomínio', valor: 2600, pago: true, parcelaInfo: '' },
-    { id: uid(), data: '2027-02-05', dataCompra: '2027-02-05', dataPagamento: '2027-02-05', tipo: 'despesa', tipoGasto: 'Fixo (valor fixo)', escopo: 'Casa', quemPagou: 'Marcos', categoria: 'Moradia', formaPagamento: 'Pix', cartaoId: '', descricao: 'Internet fibra', valor: 140, pago: true, parcelaInfo: '' },
-    { id: uid(), data: '2027-02-10', dataCompra: '2027-02-10', dataPagamento: '2027-02-10', tipo: 'despesa', tipoGasto: 'Fixo (valor variável)', escopo: 'Casa', quemPagou: 'Gabi', categoria: 'Saúde', formaPagamento: 'Boleto', cartaoId: '', descricao: 'Plano de saúde (com coparticipação)', valor: 740, pago: false, parcelaInfo: '' },
-    { id: uid(), data: '2027-02-12', dataCompra: '2027-02-12', dataPagamento: '2027-02-12', tipo: 'despesa', tipoGasto: 'Fixo (valor variável)', escopo: 'Casa', quemPagou: 'Marcos', categoria: 'Moradia', formaPagamento: 'Pix', cartaoId: '', descricao: 'Energia elétrica', valor: 310, pago: true, parcelaInfo: '' },
-    { id: uid(), data: '2027-02-05', dataCompra: '2027-01-19', dataPagamento: '2027-02-05', tipo: 'despesa', tipoGasto: 'Variável', escopo: 'Casa', quemPagou: 'Gabi', categoria: 'Mercado', formaPagamento: 'Cartão de Crédito', cartaoId: 'card-casa', descricao: 'Supermercado do mês', valor: 980, pago: false, parcelaInfo: '' },
-    { id: uid(), data: '2027-02-05', dataCompra: '2027-01-22', dataPagamento: '2027-02-05', tipo: 'despesa', tipoGasto: 'Variável', escopo: 'Casa', quemPagou: 'Marcos', categoria: 'Alimentação', formaPagamento: 'Cartão de Crédito', cartaoId: 'card-marcos', descricao: 'Jantar e iFood', valor: 420, pago: false, parcelaInfo: '' },
-    { id: uid(), data: '2027-02-01', dataCompra: '2027-01-14', dataPagamento: '2027-02-01', tipo: 'despesa', tipoGasto: 'Variável', escopo: 'Gabi', quemPagou: 'Gabi', categoria: 'Lazer', formaPagamento: 'Cartão de Crédito', cartaoId: 'card-gabi', descricao: 'Livros e oficina de cerâmica', valor: 320, pago: true, parcelaInfo: '' },
-    { id: uid(), data: '2027-02-05', dataCompra: '2027-01-16', dataPagamento: '2027-02-05', tipo: 'despesa', tipoGasto: 'Variável', escopo: 'Marcos', quemPagou: 'Marcos', categoria: 'Lazer', formaPagamento: 'Cartão de Crédito', cartaoId: 'card-marcos', descricao: 'Futebol e tênis', valor: 260, pago: true, parcelaInfo: '' },
-  ];
-  s.financas.investimentos = [
-    {
-      id: uid(), nome: 'Reserva de emergência', onde: 'Nubank / Tesouro Selic', rendimento: '100% CDI', liquidez: 'Diária', atual: 32000, meta: 50000,
-      aportes: [
-        { id: uid(), data: '2027-01-06', quem: 'Gabi', valor: 1500 },
-        { id: uid(), data: '2027-01-06', quem: 'Marcos', valor: 500 },
-      ]
-    },
-    {
-      id: uid(), nome: 'Entrada do apartamento', onde: 'BTG / CDB Pós', rendimento: '105% CDI', liquidez: 'D+1', atual: 48000, meta: 120000,
-      aportes: [
-        { id: uid(), data: '2027-02-05', quem: 'Gabi', valor: 2500 },
-        { id: uid(), data: '2027-02-05', quem: 'Marcos', valor: 800 },
-      ]
-    },
-    {
-      id: uid(), nome: 'Fundo Viagens 2027', onde: 'Caixinha Nubank', rendimento: '100% CDI', liquidez: 'Imediata', atual: 3500, meta: 8000,
-      aportes: [
-        { id: uid(), data: '2027-01-15', quem: 'Casal', valor: 600 },
-      ]
-    },
-  ];
-
-  return s;
 }
 
 // ============================================================================
@@ -648,10 +466,13 @@ function loadState() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
+      if (parsed && parsed.isSample) {
+        return createEmptyState();
+      }
       return deepMergeDefaults(createEmptyState(), parsed);
     }
   } catch (e) {}
-  return createSampleState();
+  return createEmptyState();
 }
 
 function deepMergeDefaults(base, loaded) {
@@ -661,7 +482,14 @@ function deepMergeDefaults(base, loaded) {
   out.mestrado = { ...base.mestrado, ...(loaded.mestrado || {}) };
   out.casamento = { ...base.casamento, ...(loaded.casamento || {}) };
   out.familia = { ...base.familia, ...(loaded.familia || {}) };
+  if (!Array.isArray(out.familia.consultas)) out.familia.consultas = [];
+  if (!out.familia.subTab) out.familia.subTab = 'momentos';
   out.saude = { ...base.saude, ...(loaded.saude || {}) };
+  if (!out.saude.subTab) out.saude.subTab = 'treino';
+  if (!Array.isArray(out.saude.bioimpedancias)) out.saude.bioimpedancias = [];
+  if (!Array.isArray(out.saude.medicacoes)) out.saude.medicacoes = [];
+  if (!Array.isArray(out.saude.consultas)) out.saude.consultas = [];
+  if (!Array.isArray(out.saude.exames)) out.saude.exames = [];
   out.hobbies = { ...base.hobbies, ...(loaded.hobbies || {}) };
   out.leitura = { ...base.leitura, ...(loaded.leitura || {}) };
   if (!Array.isArray(out.leitura.sugestoes)) out.leitura.sugestoes = [];
@@ -759,11 +587,10 @@ function openClearModal() {
   root.innerHTML = `
     <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
       <div class="card max-w-md w-full p-6">
-        <h3 class="text-base font-bold mb-1">Limpar ou restaurar dados</h3>
-        <p class="text-xs text-[#6F685F] mb-4">Escolha se quer começar seu painel limpinho do zero (mantendo as atividades padrão de Saúde e estrutura do Mestrado) ou carregar novamente os dados de exemplo.</p>
+        <h3 class="text-base font-bold mb-1">Zerar dados do painel</h3>
+        <p class="text-xs text-[#6F685F] mb-4">Isso vai apagar todos os registros cadastrados e deixar o painel em branco (mantendo as atividades padrão de Saúde, cartões padrão e estrutura do Mestrado).</p>
         <div class="space-y-2.5">
-          <button onclick="resetToBlank()" class="btn w-full bg-[#1F1C18] text-white py-2.5">Começar do zero (limpar exemplos)</button>
-          <button onclick="resetToSample()" class="btn btn-ghost w-full py-2.5">Recarregar dados de exemplo</button>
+          <button onclick="resetToBlank()" class="btn w-full bg-[#B44343] text-white py-2.5">Sim, zerar tudo</button>
           <button onclick="closeModal()" class="btn w-full text-[#6F685F] py-2">Cancelar</button>
         </div>
       </div>
@@ -779,16 +606,6 @@ function resetToBlank() {
   closeModal();
   render();
   showToast('Painel zerado! Pronto para os seus dados de 2027.');
-}
-
-function resetToSample() {
-  const curTab = state.activeTab;
-  state = createSampleState();
-  state.activeTab = curTab;
-  saveState();
-  closeModal();
-  render();
-  showToast('Dados de exemplo carregados.');
 }
 
 function closeModal() {
@@ -840,6 +657,71 @@ function renderTabs() {
 // ============================================================================
 // TAB 0: RESUMO 2027 (ALL 8 GOALS)
 // ============================================================================
+// Alertas dos próximos 7 dias na página inicial
+function collectResumoAlertas() {
+  const today = getTodayISO();
+  const alertas = [];
+  const quandoTxt = (d) => d < 0 ? `há ${-d} dia(s)` : d === 0 ? 'HOJE' : d === 1 ? 'amanhã' : `em ${d} dias`;
+
+  // Remédios acabando (só ativos, não arquivados)
+  ((state.saude && state.saude.medicacoes) || []).filter(m => !m.arquivado).forEach(m => {
+    const st = computeSaudeMedStatus(m);
+    if (st.isExpired || st.isUrgent) {
+      alertas.push({
+        ordem: st.diasRestantes, tipo: 'remedio', cor: '#B44343',
+        titulo: `Remédio: ${m.nome}`,
+        detalhe: st.isExpired ? 'acabou — comprar mais!' : `acaba ${quandoTxt(st.diasRestantes)} (${formatDateBR(st.dataTermino)}) — comprar mais`,
+        go: "state.activeTab='saude'; state.saude.subTab='medicacoes'; saveState(); render(); window.scrollTo(0,0);"
+      });
+    }
+  });
+
+  const addConsultas = (lista, quem, cor, go) => {
+    (lista || []).filter(c => !c.realizada && c.data).forEach(c => {
+      const d = daysBetweenISO(today, c.data);
+      if (d < 0 || d > 7) return;
+      alertas.push({
+        ordem: d, tipo: 'consulta', cor,
+        titulo: `${quem(c)}: ${c.especialidade || 'Consulta'}`,
+        detalhe: `${quandoTxt(d)} · ${formatDateBR(c.data)}${c.hora ? ' às ' + c.hora : ''}${c.vouAcompanhar ? ' · você vai acompanhar' : ''}`,
+        go
+      });
+    });
+  };
+  addConsultas(state.saude && state.saude.consultas, () => 'Sua consulta', '#0F7B6C',
+    "state.activeTab='saude'; state.saude.subTab='consultas'; saveState(); render(); window.scrollTo(0,0);");
+  addConsultas(state.familia && state.familia.consultas, (c) => c.pessoa || 'Família', '#C26D3A',
+    "state.activeTab='familia'; state.familia.subTab='consultas'; saveState(); render(); window.scrollTo(0,0);");
+  addConsultas(state.gravidez && state.gravidez.consultas, () => 'Gravidez', '#9A4E8C',
+    "state.activeTab='gravidez'; saveState(); render(); window.scrollTo(0,0);");
+
+  return alertas.sort((a, b) => a.ordem - b.ordem);
+}
+
+function renderResumoAlertas() {
+  const alertas = collectResumoAlertas();
+  if (alertas.length === 0) return '';
+  return `
+    <div class="mb-6 rounded-2xl border border-[#ECC3C3] bg-[#FFF7F5] p-4 sm:p-5">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="w-6 h-6 rounded-full bg-[#B44343] text-white text-xs font-bold flex items-center justify-center">${alertas.length}</span>
+        <h3 class="text-sm font-bold text-[#9C2F2F]">Atenção nos próximos 7 dias</h3>
+      </div>
+      <div class="space-y-2">
+        ${alertas.map(a => `
+          <button onclick="${a.go}" class="w-full text-left flex items-center justify-between gap-3 p-3 rounded-xl bg-white border border-[#F0DEDA] hover:border-[#E0B8B0] transition-all" style="border-left:4px solid ${a.cor}">
+            <div class="min-w-0">
+              <div class="text-sm font-semibold text-[#1F1C18] truncate">${a.tipo === 'remedio' ? '💊' : '🩺'} ${esc(a.titulo)}</div>
+              <div class="text-xs text-[#6F685F]">${esc(a.detalhe)}</div>
+            </div>
+            <span class="text-xs font-semibold shrink-0" style="color:${a.cor}">Ver →</span>
+          </button>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
 function renderResumo() {
   const saudeStats = computeDayTrackerStats(state.saude.dias, state.saude.meta);
   const leituraStats = computeDayTrackerStats(state.leitura.dias, state.leitura.meta);
@@ -919,14 +801,7 @@ function renderResumo() {
     .sort((a, b) => a.data.localeCompare(b.data))[0];
 
   return `
-    ${state.isSample ? `
-      <div class="mb-5 p-3.5 rounded-2xl bg-[#F4EFE6] border border-[#E5DDD0] flex flex-wrap items-center justify-between gap-3">
-        <div class="text-xs text-[#595249]">
-          <span class="font-semibold text-[#1F1C18]">Modo demonstração:</span> preenchemos alguns números e itens de exemplo para você explorar cada aba. Quando quiser usar pra valer, clique em "Começar do zero".
-        </div>
-        <button onclick="resetToBlank()" class="btn bg-[#1F1C18] text-white text-xs py-1.5 px-3">Começar do zero</button>
-      </div>
-    ` : ''}
+    ${renderResumoAlertas()}
 
     <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
       <div>
@@ -1462,21 +1337,56 @@ function renderMomentosTab(key) {
   const color = isCas ? '#B8535B' : '#C26D3A';
   const softBg = isCas ? '#FBEFF0' : '#FCF2EB';
   const eyebrow = isCas ? 'PILAR 03 · CASAMENTO' : 'PILAR 04 · FAMÍLIA';
-  const title = isCas ? 'Eu & Marcos · 20 Encontros' : 'Mãe & Irmã · 10 Encontros';
+  const title = isCas ? 'Eu & Marcos · 20 Encontros' : 'Mãe & Luísa';
   const subtitle = isCas
     ? 'Guarde ideias de "amorzinho" e registre os momentos intencionais a dois com fotos e memórias.'
-    : 'Anote ideias de passeios e registre os 10 momentos especiais juntas em 2027.';
+    : 'Registre os 10 momentos especiais juntas em 2027 e organize as consultas e exames que você marca para elas.';
 
   const data = state[key];
   const feitos = data.momentos.length;
   const pct = Math.min(100, Math.round((feitos / meta) * 100));
 
-  return `
+  const headerHtml = `
     <div class="mb-6">
       <div class="eyebrow mb-1" style="color:${color}">${eyebrow}</div>
       <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">${title}</h2>
       <p class="text-sm text-[#6F685F] mt-1">${subtitle}</p>
     </div>
+  `;
+
+  let subTabsHtml = '';
+  if (!isCas) {
+    const sub = data.subTab || 'momentos';
+    const proximas7 = (data.consultas || []).filter(c => {
+      if (c.realizada) return false;
+      const d = daysBetweenISO(getTodayISO(), c.data);
+      return d >= 0 && d <= 7;
+    }).length;
+    subTabsHtml = `
+      <div class="card p-3 mb-5">
+        <div class="flex items-center gap-1.5 overflow-x-auto">
+          ${[
+            { id: 'momentos', label: `Momentos juntas (${feitos}/${meta})` },
+            { id: 'consultas', label: `Consultas e exames (${(data.consultas || []).filter(c => !c.realizada).length} agendados)`, alert: proximas7 },
+          ].map(t => `
+            <button onclick="state.familia.subTab='${t.id}'; saveState(); render();"
+              class="px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 ${sub === t.id ? 'text-white' : 'bg-[#F5F1EB] text-[#57514A] hover:bg-[#EAE4DC]'}"
+              style="${sub === t.id ? `background:${color}` : ''}">
+              ${t.label}
+              ${t.alert ? `<span class="px-1.5 rounded-full text-[10px] font-bold ${sub === t.id ? 'bg-white' : 'text-white'}" style="${sub === t.id ? `color:${color}` : `background:${color}`}" title="Nos próximos 7 dias">${t.alert}</span>` : ''}
+            </button>
+          `).join('')}
+        </div>
+      </div>
+    `;
+    if (sub === 'consultas') {
+      return headerHtml + subTabsHtml + renderFamiliaConsultas();
+    }
+  }
+
+  return `
+    ${headerHtml}
+    ${subTabsHtml}
 
     <!-- Progresso com selos -->
     <div class="card p-5 mb-5">
@@ -1585,6 +1495,234 @@ function renderMomentosTab(key) {
   `;
 }
 
+// --- FAMÍLIA: CONSULTAS E EXAMES DA MÃE E DA LUÍSA ---
+const FAMILIA_PESSOAS = [
+  { nome: 'Mãe', cor: '#C26D3A', soft: '#FCF2EB' },
+  { nome: 'Luísa', cor: '#7A5BA6', soft: '#F3EEFA' },
+];
+function famPessoaInfo(nome) {
+  return FAMILIA_PESSOAS.find(p => p.nome === nome) || FAMILIA_PESSOAS[0];
+}
+
+function renderFamiliaConsultas() {
+  const f = state.familia;
+  const today = getTodayISO();
+  const filtroPessoa = f.filtroPessoa || 'Todas';
+  const filtroStatus = f.filtroStatus || 'Próximas';
+  const all = (f.consultas || []).slice();
+
+  let list = all.filter(c => filtroPessoa === 'Todas' || c.pessoa === filtroPessoa);
+  if (filtroStatus === 'Próximas') {
+    list = list.filter(c => !c.realizada).sort((a, b) => (a.data + (a.hora || '')).localeCompare(b.data + (b.hora || '')));
+  } else if (filtroStatus === 'Realizadas') {
+    list = list.filter(c => c.realizada).sort((a, b) => b.data.localeCompare(a.data));
+  } else {
+    list = list.sort((a, b) => b.data.localeCompare(a.data));
+  }
+
+  const resumoPessoa = FAMILIA_PESSOAS.map(p => {
+    const deles = all.filter(c => c.pessoa === p.nome);
+    const pend = deles.filter(c => !c.realizada).sort((a, b) => a.data.localeCompare(b.data));
+    return { ...p, total: deles.length, pendentes: pend.length, proxima: pend[0] || null };
+  });
+
+  const chip = (active, label, onclick, cor) => `
+    <button onclick="${onclick}" class="px-3 py-1 rounded-full text-xs font-semibold border transition-all"
+      style="${active ? `background:${cor}; color:#fff; border-color:${cor}` : 'background:#fff; color:#57514A; border-color:#E6DFD5'}">${label}</button>`;
+
+  return `
+    <!-- Resumo por pessoa -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+      ${resumoPessoa.map(p => {
+        const dias = p.proxima ? daysBetweenISO(today, p.proxima.data) : null;
+        const quando = dias === null ? '' : dias < 0 ? `atrasada há ${-dias} dia(s) — marcar como feita?` : dias === 0 ? 'é HOJE' : dias === 1 ? 'é amanhã' : `em ${dias} dias`;
+        return `
+          <div class="card p-5" style="border-left:4px solid ${p.cor}">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="text-base font-bold" style="color:${p.cor}">${p.nome}</h3>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full" style="background:${p.soft}; color:${p.cor}">${p.pendentes} agendada(s) · ${p.total} no total</span>
+            </div>
+            ${p.proxima ? `
+              <div class="text-xs text-[#595249]">Próxima: <span class="font-bold text-[#1F1C18]">${esc(p.proxima.especialidade)}</span></div>
+              <div class="text-xs text-[#595249] tabular">${formatDateBR(p.proxima.data)}${p.proxima.hora ? ' · ' + esc(p.proxima.hora) : ''} — <span class="font-semibold ${dias !== null && dias <= 7 ? 'text-[#B44343]' : ''}">${quando}</span></div>
+            ` : `<div class="text-xs text-[#8C857B]">Nenhuma consulta ou exame agendado.</div>`}
+          </div>
+        `;
+      }).join('')}
+    </div>
+
+    <!-- Formulário -->
+    <div class="card p-5 mb-5">
+      <h3 class="text-sm font-bold mb-1">Marcar consulta ou exame</h3>
+      <p class="text-xs text-[#6F685F] mb-3">Para quando você agenda algo para sua mãe ou para a Luísa — com anotações, preparo e anexos (pedido médico, receita, resultado).</p>
+      <form onsubmit="addFamiliaConsulta(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+        <select id="fc-pessoa" class="input-field sm:col-span-2 text-xs">
+          ${FAMILIA_PESSOAS.map(p => `<option value="${p.nome}" ${filtroPessoa === p.nome ? 'selected' : ''}>${p.nome}</option>`).join('')}
+        </select>
+        <select id="fc-tipo" class="input-field sm:col-span-3 text-xs">
+          <option value="Consulta médica">Consulta médica</option>
+          <option value="Exame">Exame</option>
+          <option value="Retorno">Retorno</option>
+          <option value="Procedimento">Procedimento</option>
+        </select>
+        <input id="fc-esp" class="input-field sm:col-span-4 text-xs" placeholder="Especialidade ou exame (ex: Cardiologista, Mamografia)" required />
+        <input id="fc-med" class="input-field sm:col-span-3 text-xs" placeholder="Médico(a) / Clínica / Laboratório" />
+        <input id="fc-data" type="date" value="${today}" class="input-field sm:col-span-2 text-xs" required />
+        <input id="fc-hora" type="time" value="09:00" class="input-field sm:col-span-2 text-xs" />
+        <input id="fc-local" class="input-field sm:col-span-4 text-xs" placeholder="Endereço / Local (opc.)" />
+        <label class="sm:col-span-4 flex items-center gap-2 text-xs text-[#57514A] cursor-pointer px-1">
+          <input id="fc-acomp" type="checkbox" class="w-4 h-4 accent-[#C26D3A]" /> Vou acompanhar
+        </label>
+        <label class="btn btn-ghost text-xs sm:col-span-6 cursor-pointer">
+          📎 <span id="fc-anexo-label">Anexar pedido / receita (foto ou PDF)</span>
+          <input id="fc-anexo" type="file" accept="image/*,application/pdf" class="hidden" onchange="onPhotoSelectLabel(this, 'fc-anexo-label')" />
+        </label>
+        <button type="submit" class="btn sm:col-span-6 text-white text-xs" style="background:#C26D3A">+ Salvar</button>
+        <textarea id="fc-notas" rows="2" class="input-field sm:col-span-12 text-xs" placeholder="Anotações: preparo (jejum, levar exames antigos), convênio, sintomas, perguntas para o médico..."></textarea>
+      </form>
+    </div>
+
+    <!-- Filtros -->
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+      <div class="flex flex-wrap items-center gap-1.5">
+        ${chip(filtroPessoa === 'Todas', 'Todas', "state.familia.filtroPessoa='Todas'; saveState(); render();", '#57514A')}
+        ${FAMILIA_PESSOAS.map(p => chip(filtroPessoa === p.nome, p.nome, `state.familia.filtroPessoa='${p.nome}'; saveState(); render();`, p.cor)).join('')}
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5">
+        ${['Próximas', 'Realizadas', 'Todas'].map(st => chip(filtroStatus === st, st, `state.familia.filtroStatus='${st}'; saveState(); render();`, '#C26D3A')).join('')}
+      </div>
+    </div>
+
+    ${list.length === 0 ? `
+      <div class="card p-10 text-center text-sm text-[#7B746B]">Nada por aqui nessa visualização.</div>
+    ` : `
+      <div class="space-y-3.5">
+        ${list.map(c => {
+          const p = famPessoaInfo(c.pessoa);
+          const dias = daysBetweenISO(today, c.data);
+          let quandoBadge = '';
+          if (!c.realizada) {
+            if (dias < 0) quandoBadge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#FDF0F0] text-[#B44343]">Já passou — foi realizada?</span>`;
+            else if (dias === 0) quandoBadge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#B44343] text-white">HOJE</span>`;
+            else if (dias <= 7) quandoBadge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#FFF1E6] text-[#B4561E]">Em ${dias} dia(s)</span>`;
+          }
+          return `
+          <div class="card p-5" style="border-left:4px solid ${p.cor}">
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-2">
+              <label class="flex items-start gap-2.5 cursor-pointer flex-1 min-w-0">
+                <input type="checkbox" ${c.realizada ? 'checked' : ''} onchange="toggleFamiliaConsulta('${c.id}')" class="mt-1 w-4 h-4" style="accent-color:${p.cor}" title="Marcar como realizada" />
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-bold" style="background:${p.soft}; color:${p.cor}">${esc(c.pessoa)}</span>
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#F5F1EB] text-[#57514A]">${esc(c.tipo || 'Consulta médica')}</span>
+                    <span class="text-xs font-bold tabular" style="color:${p.cor}">${formatDateBR(c.data)}${c.hora ? ` · ${esc(c.hora)}` : ''}</span>
+                    ${quandoBadge}
+                    ${c.vouAcompanhar ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#E9F6F2] text-[#0F7B6C]">Vou acompanhar</span>` : ''}
+                  </div>
+                  <h4 class="text-base font-bold mt-1 ${c.realizada ? 'line-through text-[#9A9287]' : 'text-[#1F1C18]'}">${esc(c.especialidade)}</h4>
+                  <div class="text-xs text-[#6F685F]">${[c.medico, c.local].filter(Boolean).map(esc).join(' · ')}</div>
+                </div>
+              </label>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="toggleFamiliaAcomp('${c.id}')" class="btn btn-ghost text-xs py-1 px-2.5" title="Marcar/desmarcar se você vai junto">${c.vouAcompanhar ? 'Não vou junto' : 'Vou junto'}</button>
+                <label class="btn btn-ghost text-xs py-1 px-2.5 cursor-pointer">
+                  + Anexo
+                  <input type="file" accept="image/*,application/pdf" class="hidden" onchange="attachFileToFamiliaConsulta(event, '${c.id}')" />
+                </label>
+                <button onclick="deleteFamiliaConsulta('${c.id}')" class="btn-danger-ghost" title="Excluir">×</button>
+              </div>
+            </div>
+            <textarea rows="2" onchange="updateFamiliaConsultaNotas('${c.id}', this.value)" class="input-field text-xs bg-[#FAF8F5] mt-1" placeholder="Anotações, preparo, o que o médico disse...">${esc(c.notas || '')}</textarea>
+            ${(c.anexos && c.anexos.length > 0) ? `
+              <div class="mt-3 pt-3 border-t border-[#F2EDE6] flex flex-wrap gap-2">
+                ${c.anexos.map(ax => `
+                  <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#FAF8F5] border border-[#E6DFD5] text-xs">
+                    <button onclick="openFamiliaAnexo('${c.id}', '${ax.id}')" class="font-semibold hover:underline flex items-center gap-1.5" style="color:${p.cor}">
+                      ${ax.tipo === 'pdf' ? '📄' : '🖼️'} ${esc(ax.nome)}
+                    </button>
+                    <button onclick="deleteFamiliaAnexo('${c.id}', '${ax.id}')" class="text-[#B44343] font-bold pl-1">×</button>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>`;
+        }).join('')}
+      </div>
+    `}
+  `;
+}
+
+function findFamiliaConsulta(id) {
+  return (state.familia.consultas || []).find(x => x.id === id);
+}
+function addFamiliaConsulta(e) {
+  e.preventDefault();
+  if (!Array.isArray(state.familia.consultas)) state.familia.consultas = [];
+  const item = {
+    id: uid(),
+    pessoa: document.getElementById('fc-pessoa').value,
+    tipo: document.getElementById('fc-tipo').value,
+    especialidade: document.getElementById('fc-esp').value.trim(),
+    medico: document.getElementById('fc-med').value.trim(),
+    local: document.getElementById('fc-local').value.trim(),
+    data: document.getElementById('fc-data').value,
+    hora: document.getElementById('fc-hora').value,
+    notas: document.getElementById('fc-notas').value.trim(),
+    vouAcompanhar: document.getElementById('fc-acomp').checked,
+    realizada: false,
+    anexos: []
+  };
+  const fileInp = document.getElementById('fc-anexo');
+  const finish = (anexo) => {
+    if (anexo) item.anexos.push(anexo);
+    state.familia.consultas.push(item);
+    saveState(); render(); showToast(`Consulta de ${item.pessoa} salva!`);
+  };
+  if (fileInp && fileInp.files && fileInp.files[0]) readAnexoFile(fileInp.files[0], finish);
+  else finish(null);
+}
+function attachFileToFamiliaConsulta(e, id) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  readAnexoFile(file, (anexo) => {
+    const c = findFamiliaConsulta(id);
+    if (!anexo || !c) return;
+    if (!Array.isArray(c.anexos)) c.anexos = [];
+    c.anexos.push(anexo);
+    saveState(); render(); showToast('Anexo adicionado!');
+  });
+}
+function openFamiliaAnexo(id, anexoId) {
+  const c = findFamiliaConsulta(id);
+  const ax = c && (c.anexos || []).find(a => a.id === anexoId);
+  if (!ax) return;
+  if (ax.tipo === 'image') { openPhotoLightbox(ax.dataUrl, ax.nome); return; }
+  const win = window.open();
+  if (win) win.document.write(`<iframe src="${ax.dataUrl}" style="width:100%;height:100vh;border:0"></iframe>`);
+  else { const a = document.createElement('a'); a.href = ax.dataUrl; a.download = ax.nome || 'anexo.pdf'; a.click(); }
+}
+function deleteFamiliaAnexo(id, anexoId) {
+  const c = findFamiliaConsulta(id);
+  if (c && c.anexos) { c.anexos = c.anexos.filter(a => a.id !== anexoId); saveState(); render(); }
+}
+function toggleFamiliaConsulta(id) {
+  const c = findFamiliaConsulta(id);
+  if (c) { c.realizada = !c.realizada; saveState(); render(); }
+}
+function toggleFamiliaAcomp(id) {
+  const c = findFamiliaConsulta(id);
+  if (c) { c.vouAcompanhar = !c.vouAcompanhar; saveState(); render(); }
+}
+function updateFamiliaConsultaNotas(id, val) {
+  const c = findFamiliaConsulta(id);
+  if (c) { c.notas = val; saveState(); }
+}
+function deleteFamiliaConsulta(id) {
+  if (!confirm('Excluir esta consulta/exame?')) return;
+  state.familia.consultas = (state.familia.consultas || []).filter(x => x.id !== id);
+  saveState(); render();
+}
+
 function onPhotoSelectLabel(input, labelId) {
   const el = document.getElementById(labelId);
   if (el && input.files && input.files[0]) {
@@ -1649,27 +1787,105 @@ function deleteMomento(key, id) {
 }
 
 // ============================================================================
-// TAB 5: SAÚDE (Calendário 2027 em quadradinhos coloridos por atividade)
+// TAB 5: SAÚDE (5 sub-abas: Treino, Composição Corporal, Medicações, Consultas, Exames)
 // ============================================================================
+let saudeConsultaFilter = 'Todas';
+let pendingExamImport = null; // { data, origemPdf, rows: [...] }
+
+function computeSaudeMedStatus(med) {
+  const comprimidos = Math.max(1, Number(med.comprimidos) || 30);
+  const dosesPorDia = Math.max(0.25, Number(med.dosesPorDia) || 1);
+  const diasDuracao = Math.max(1, Math.floor(comprimidos / dosesPorDia));
+  const dataInicio = med.dataInicio || getTodayISO();
+  const dataTermino = addDaysISO(dataInicio, diasDuracao);
+  const diasRestantes = daysBetweenISO(getTodayISO(), dataTermino);
+  const comprimidosRestantes = Math.max(0, Math.round(diasRestantes * dosesPorDia));
+  const isExpired = diasRestantes <= 0;
+  const isUrgent = diasRestantes > 0 && diasRestantes <= 7;
+  const pctRestante = Math.max(0, Math.min(100, Math.round((diasRestantes / diasDuracao) * 100)));
+  return { comprimidos, dosesPorDia, diasDuracao, dataInicio, dataTermino, diasRestantes, comprimidosRestantes, isExpired, isUrgent, pctRestante };
+}
+
+function formatMedDuration(startISO, endISO) {
+  const raw = daysBetweenISO(startISO, endISO);
+  const dias = Math.max(1, raw);
+  if (dias === 1) return '1 dia';
+  if (dias < 30) return `${dias} dias`;
+  const meses = Math.floor(dias / 30);
+  const resto = dias % 30;
+  const mLabel = meses === 1 ? '1 mês' : `${meses} meses`;
+  if (resto === 0) return `${mLabel} (${dias} dias)`;
+  const rLabel = resto === 1 ? '1 dia' : `${resto} dias`;
+  return `${mLabel} e ${rLabel} (${dias} dias)`;
+}
+
 function renderSaude() {
+  const s = state.saude;
+  const sub = s.subTab || 'treino';
+  const medsAtivas = (s.medicacoes || []).filter(m => !m.arquivado);
+  const medsAlert = medsAtivas.filter(m => {
+    const st = computeSaudeMedStatus(m);
+    return st.isExpired || st.isUrgent;
+  });
+
+  return `
+    <div class="mb-5">
+      <div class="eyebrow text-[#0F7B6C] mb-1">PILAR 05 · SAÚDE</div>
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Saúde & Bem-estar</h2>
+      <p class="text-sm text-[#6F685F] mt-1">Treinos de 2027, histórico de bioimpedância, medicações com alerta de reposição, consultas e resultados de exames.</p>
+    </div>
+
+    ${medsAlert.length > 0 ? `
+      <div class="mb-4 p-3.5 rounded-2xl bg-[#FDF0F0] border border-[#ECC3C3] flex flex-wrap items-center justify-between gap-3">
+        <div class="text-xs text-[#9C2F2F]">
+          <span class="font-bold">Alerta de medicação:</span>
+          ${medsAlert.map(m => {
+            const st = computeSaudeMedStatus(m);
+            return `${esc(m.nome)} (${st.isExpired ? 'acabou!' : `acaba em ${st.diasRestantes}d`})`;
+          }).join(' · ')}
+        </div>
+        ${sub !== 'medicacoes' ? `<button onclick="state.saude.subTab='medicacoes'; saveState(); render();" class="btn bg-[#B44343] text-white text-xs py-1 px-3">Ver medicações</button>` : ''}
+      </div>
+    ` : ''}
+
+    <!-- Sub-abas de Saúde -->
+    <div class="card p-3 mb-5">
+      <div class="flex items-center gap-1.5 overflow-x-auto">
+        ${[
+          { id: 'treino', label: 'Treino e movimento' },
+          { id: 'bio', label: `Composição corporal (${(s.bioimpedancias || []).length})` },
+          { id: 'medicacoes', label: `Medicações (${medsAtivas.length})`, alert: medsAlert.length },
+          { id: 'consultas', label: `Consultas médicas (${(s.consultas || []).length})` },
+          { id: 'exames', label: `Resultados de exames (${(s.exames || []).length})` },
+        ].map(t => `
+          <button onclick="state.saude.subTab='${t.id}'; saveState(); render();"
+            class="px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 ${sub === t.id ? 'bg-[#0F7B6C] text-white' : 'bg-[#F5F1EB] text-[#57514A] hover:bg-[#EAE4DC]'}">
+            ${t.label}
+            ${t.alert ? `<span class="px-1.5 py-0.2 rounded-full text-[10px] font-bold ${sub === t.id ? 'bg-white text-[#B44343]' : 'bg-[#B44343] text-white'}">${t.alert}</span>` : ''}
+          </button>
+        `).join('')}
+      </div>
+    </div>
+
+    ${sub === 'treino' ? renderSaudeTreino() : ''}
+    ${sub === 'bio' ? renderSaudeBio() : ''}
+    ${sub === 'medicacoes' ? renderSaudeMedicacoes() : ''}
+    ${sub === 'consultas' ? renderSaudeConsultas() : ''}
+    ${sub === 'exames' ? renderSaudeExames() : ''}
+  `;
+}
+
+// --- SUB-ABA 1: TREINO E MOVIMENTO ---
+function renderSaudeTreino() {
   const s = state.saude;
   const stats = computeDayTrackerStats(s.dias, s.meta);
   const actMap = {};
   s.atividades.forEach(a => { actMap[a.id] = a; });
-
-  // Count per activity
   const actCounts = {};
   Object.values(s.dias).forEach(aid => { actCounts[aid] = (actCounts[aid] || 0) + 1; });
-
   const maxMes = Math.max(15, ...stats.porMes);
 
   return `
-    <div class="mb-6">
-      <div class="eyebrow text-[#0F7B6C] mb-1">PILAR 05 · SAÚDE</div>
-      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Treino e movimento · 200 dias</h2>
-      <p class="text-sm text-[#6F685F] mt-1">Escolha a atividade abaixo e toque nos quadradinhos do calendário de 2027. Tudo se atualiza sozinho.</p>
-    </div>
-
     <!-- 4 KPIs exatos pedidos -->
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mb-5">
       <div class="card p-4">
@@ -1779,6 +1995,1150 @@ function renderSaude() {
       </div>
     </div>
   `;
+}
+
+// --- SUB-ABA 2: COMPOSIÇÃO CORPORAL (BIOIMPEDÂNCIA + GRÁFICO ESTILO INBODY) ---
+function fmtDecBR(val) {
+  if (val === null || val === undefined || val === '' || isNaN(Number(val))) return '—';
+  return Number(val).toFixed(1).replace('.', ',');
+}
+
+function renderInBodySparkChart(list) {
+  if (!list || list.length === 0) {
+    return `<div class="p-8 text-center text-xs text-[#8C857B]">Registre sua primeira bioimpedância acima para ver o gráfico comparativo estilo InBody.</div>`;
+  }
+  const sorted = list.slice().sort((a, b) => a.data.localeCompare(b.data));
+  const metrics = [
+    { key: 'peso', label: 'Peso', unit: '(kg)', color: '#1F1C18', goodDown: false },
+    { key: 'massaMuscular', label: 'Massa Muscular Esquelética', unit: '(kg)', color: '#0F7B6C', goodUp: true },
+    { key: 'massaGordura', label: 'Massa de Gordura', unit: '(kg)', color: '#C26D3A', goodDown: true },
+    { key: 'imc', label: 'IMC', unit: '(kg/m²)', color: '#2C4A6E', goodDown: false },
+    { key: 'pgc', label: 'PGC · Percentual de Gordura', unit: '(%)', color: '#9A254B', goodDown: true },
+  ];
+
+  const colW = 86;
+  const totalCols = Math.max(sorted.length, 5);
+  const svgW = totalCols * colW;
+  const rowH = 68;
+
+  const formatInBodyDate = (iso) => {
+    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || '';
+    const [y, m, d] = iso.split('-');
+    return `${d}.${m}.${y.slice(2)}`;
+  };
+
+  return `
+    <div class="overflow-x-auto">
+      <div class="min-w-[540px]">
+        <div class="border border-[#E6DFD5] rounded-2xl overflow-hidden bg-white">
+          ${metrics.map(met => {
+            const vals = sorted.map(r => (r[met.key] !== '' && r[met.key] !== null && r[met.key] !== undefined && !isNaN(Number(r[met.key]))) ? Number(r[met.key]) : null);
+            const nums = vals.filter(v => v !== null);
+            const minV = nums.length ? Math.min(...nums) : 0;
+            const maxV = nums.length ? Math.max(...nums) : 1;
+            const span = maxV - minV;
+
+            // Latest delta vs previous
+            let deltaHtml = '';
+            if (nums.length >= 2) {
+              const diff = nums[nums.length - 1] - nums[nums.length - 2];
+              const sign = diff > 0 ? '+' : '';
+              const good = (met.goodUp && diff > 0) || (met.goodDown && diff < 0);
+              const bad = (met.goodUp && diff < 0) || (met.goodDown && diff > 0);
+              const cls = good ? 'text-[#0F7B6C]' : bad ? 'text-[#B44343]' : 'text-[#6F685F]';
+              deltaHtml = `<div class="text-[11px] font-bold tabular ${cls}">${sign}${diff.toFixed(1).replace('.', ',')}</div>`;
+            }
+
+            // Build SVG points
+            const pts = [];
+            vals.forEach((v, idx) => {
+              if (v === null) return;
+              const x = idx * colW + colW / 2;
+              const norm = span > 0.001 ? (v - minV) / span : 0.5;
+              const y = rowH - 14 - norm * (rowH - 36);
+              pts.push({ x, y, v });
+            });
+            const polyStr = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+
+            return `
+              <div class="flex items-stretch border-b border-[#EAE4DC] last:border-b-0">
+                <div class="w-44 sm:w-52 shrink-0 bg-[#F5F2EC] px-3.5 py-2.5 border-r border-[#E2DBD0] flex items-center justify-between gap-2">
+                  <div>
+                    <div class="text-xs font-bold text-[#2F2B26] leading-tight">${met.label}</div>
+                    <div class="text-[11px] text-[#7B746B]">${met.unit}</div>
+                  </div>
+                  ${deltaHtml}
+                </div>
+                <div class="flex-1 bg-white">
+                  <svg viewBox="0 0 ${svgW} ${rowH}" class="w-full h-[68px] block">
+                    ${Array.from({ length: totalCols }, (_, ci) => ci > 0 ? `<line x1="${ci * colW}" y1="0" x2="${ci * colW}" y2="${rowH}" stroke="#E6DFD5" stroke-dasharray="3 3" stroke-width="1" />` : '').join('')}
+                    ${pts.length > 1 ? `<polyline points="${polyStr}" fill="none" stroke="${met.color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />` : ''}
+                    ${pts.map(p => `
+                      <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="${met.color}" />
+                      <text x="${p.x.toFixed(1)}" y="${(p.y - 9).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="#1F1C18">${p.v.toFixed(1).replace('.', ',')}</text>
+                    `).join('')}
+                  </svg>
+                </div>
+              </div>
+            `;
+          }).join('')}
+
+          <!-- Linha de datas no rodapé estilo InBody -->
+          <div class="flex items-stretch bg-[#FAF8F5] border-t border-[#DCD5CA]">
+            <div class="w-44 sm:w-52 shrink-0 px-3.5 py-2 border-r border-[#E2DBD0] text-[11px] font-bold text-[#7B746B] uppercase tracking-wider">Data</div>
+            <div class="flex-1">
+              <svg viewBox="0 0 ${svgW} 28" class="w-full h-[28px] block">
+                ${Array.from({ length: totalCols }, (_, ci) => ci > 0 ? `<line x1="${ci * colW}" y1="0" x2="${ci * colW}" y2="28" stroke="#E6DFD5" stroke-dasharray="3 3" stroke-width="1" />` : '').join('')}
+                ${sorted.map((r, idx) => `
+                  <text x="${idx * colW + colW / 2}" y="18" text-anchor="middle" font-size="11" font-weight="600" fill="#595249">${formatInBodyDate(r.data)}</text>
+                `).join('')}
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderSaudeBio() {
+  const list = (state.saude.bioimpedancias || []).slice().sort((a, b) => b.data.localeCompare(a.data));
+  return `
+    <!-- Registrar bioimpedância -->
+    <div class="card p-5 mb-5">
+      <h3 class="text-sm font-bold mb-1">Registrar nova bioimpedância</h3>
+      <p class="text-xs text-[#6F685F] mb-3">Preencha os 5 indicadores principais da avaliação para atualizar o gráfico comparativo</p>
+      <form onsubmit="addBioimpedancia(event)" class="grid grid-cols-2 sm:grid-cols-12 gap-2.5 items-end">
+        <div class="col-span-2 sm:col-span-2">
+          <label class="block text-[11px] font-semibold text-[#6F685F] mb-1">Data</label>
+          <input id="bio-data" type="date" value="${getTodayISO()}" class="input-field text-xs" required />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-[11px] font-semibold text-[#6F685F] mb-1">Peso (kg)</label>
+          <input id="bio-peso" type="number" step="0.1" min="0" class="input-field text-xs" placeholder="Ex: 64.5" required />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-[11px] font-semibold text-[#6F685F] mb-1">Massa Musc. (kg)</label>
+          <input id="bio-mm" type="number" step="0.1" min="0" class="input-field text-xs" placeholder="Ex: 27.4" required />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-[11px] font-semibold text-[#6F685F] mb-1">Massa Gord. (kg)</label>
+          <input id="bio-mg" type="number" step="0.1" min="0" class="input-field text-xs" placeholder="Ex: 15.8" required />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-[11px] font-semibold text-[#6F685F] mb-1">IMC</label>
+          <input id="bio-imc" type="number" step="0.1" min="0" class="input-field text-xs" placeholder="Ex: 23.1" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-[11px] font-semibold text-[#6F685F] mb-1">% Gordura (PGC)</label>
+          <input id="bio-pgc" type="number" step="0.1" min="0" max="100" class="input-field text-xs" placeholder="Ex: 24.5" required />
+        </div>
+        <div class="col-span-2 sm:col-span-10">
+          <input id="bio-nota" class="input-field text-xs" placeholder="Observação opcional (ex: jejum, aparelho InBody, consulta endócrino...)" />
+        </div>
+        <div class="col-span-2 sm:col-span-2">
+          <button type="submit" class="btn w-full text-white text-xs py-2.5" style="background:#0F7B6C">+ Salvar</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Gráfico comparativo estilo InBody -->
+    <div class="card p-5 mb-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div>
+          <h3 class="text-base font-bold text-[#1F1C18]">Histórico da Composição Corporal</h3>
+          <p class="text-xs text-[#6F685F]">Evolução comparativa por data (com variação da última avaliação à esquerda)</p>
+        </div>
+        <span class="text-xs font-semibold text-[#0F7B6C] tabular">${list.length} avaliação(ões)</span>
+      </div>
+      ${renderInBodySparkChart(list)}
+    </div>
+
+    <!-- Tabela de registros -->
+    <div class="card p-5">
+      <h3 class="text-sm font-bold mb-3">Registros salvos</h3>
+      ${list.length === 0 ? '<div class="text-xs text-[#8C857B]">Nenhuma bioimpedância registrada ainda.</div>' : `
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs">
+            <thead>
+              <tr class="text-left text-[#8C857B] border-b border-[#EFEAE2]">
+                <th class="py-2 pr-2 font-semibold">Data</th>
+                <th class="py-2 pr-2 font-semibold">Peso</th>
+                <th class="py-2 pr-2 font-semibold">Massa Musc.</th>
+                <th class="py-2 pr-2 font-semibold">Massa Gord.</th>
+                <th class="py-2 pr-2 font-semibold">IMC</th>
+                <th class="py-2 pr-2 font-semibold">PGC (%)</th>
+                <th class="py-2 pr-2 font-semibold">Nota</th>
+                <th class="py-2 w-8"></th>
+              </tr>
+            </thead>
+            <tbody>
+              ${list.map(b => `
+                <tr class="border-b border-[#F4EFE8] last:border-0">
+                  <td class="py-2.5 pr-2 font-bold tabular text-[#0F7B6C] whitespace-nowrap">${formatDateBR(b.data)}</td>
+                  <td class="py-2.5 pr-2 tabular font-semibold">${fmtDecBR(b.peso)} kg</td>
+                  <td class="py-2.5 pr-2 tabular font-semibold text-[#0F7B6C]">${fmtDecBR(b.massaMuscular)} kg</td>
+                  <td class="py-2.5 pr-2 tabular">${fmtDecBR(b.massaGordura)} kg</td>
+                  <td class="py-2.5 pr-2 tabular">${fmtDecBR(b.imc)}</td>
+                  <td class="py-2.5 pr-2 tabular font-semibold text-[#9A254B]">${fmtDecBR(b.pgc)}%</td>
+                  <td class="py-2.5 pr-2 text-[#6F685F]">${esc(b.nota || '—')}</td>
+                  <td class="py-2.5 text-right"><button onclick="deleteBioimpedancia('${b.id}')" class="btn-danger-ghost">×</button></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `}
+    </div>
+  `;
+}
+
+// --- SUB-ABA 3: MEDICAÇÕES (CONTAGEM DE CARTELA + ALERTA 7 DIAS ANTES + ARQUIVO) ---
+function renderSaudeMedicacoes() {
+  const allMeds = state.saude.medicacoes || [];
+  const medsAtivas = allMeds
+    .filter(m => !m.arquivado)
+    .slice()
+    .sort((a, b) => computeSaudeMedStatus(a).diasRestantes - computeSaudeMedStatus(b).diasRestantes);
+  const medsArquivadas = allMeds
+    .filter(m => !!m.arquivado)
+    .slice()
+    .sort((a, b) => (b.dataFim || b.dataInicio || '').localeCompare(a.dataFim || a.dataInicio || ''));
+  const todayISO = getTodayISO();
+
+  return `
+    <!-- Cadastrar medicação / cartela -->
+    <div class="card p-5 mb-5">
+      <h3 class="text-sm font-bold mb-1">Cadastrar remédio ou suplemento</h3>
+      <p class="text-xs text-[#6F685F] mb-3">Informe quando começou a cartela e quantos comprimidos tem — o painel sinaliza em vermelho automaticamente 1 semana (7 dias) antes de acabar!</p>
+      <form onsubmit="addSaudeMed(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+        <div class="sm:col-span-4">
+          <label class="block text-[11px] font-semibold text-[#6F685F] mb-1">Nome do remédio / suplemento</label>
+          <input id="smed-nome" class="input-field text-xs" placeholder="Ex: Vitamina D, Puran T4, Magnésio..." required />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-[11px] font-semibold text-[#6F685F] mb-1">Comprimidos na caixa</label>
+          <input id="smed-qtd" type="number" min="1" value="60" class="input-field text-xs" required />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-[11px] font-semibold text-[#6F685F] mb-1">Por dia</label>
+          <input id="smed-dose" type="number" step="0.5" min="0.5" value="1" class="input-field text-xs" required />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-[11px] font-semibold text-[#6F685F] mb-1">Início da cartela</label>
+          <input id="smed-inicio" type="date" value="${todayISO}" class="input-field text-xs" required />
+        </div>
+        <div class="sm:col-span-2">
+          <button type="submit" class="btn w-full text-white text-xs py-2.5" style="background:#0F7B6C">+ Cadastrar</button>
+        </div>
+        <div class="sm:col-span-12">
+          <input id="smed-obs" class="input-field text-xs" placeholder="Horário / observação opcional (ex: em jejum, após almoço, dose em mg...)" />
+        </div>
+      </form>
+    </div>
+
+    ${medsAtivas.length === 0 ? `
+      <div class="card p-10 text-center text-sm text-[#7B746B] mb-6">Nenhuma medicação ativa no momento.</div>
+    ` : `
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        ${medsAtivas.map(m => {
+          const st = computeSaudeMedStatus(m);
+          const tomouHoje = !!(m.historico && m.historico[todayISO]);
+          const alertStyle = st.isExpired
+            ? 'border-[#D96B6B] bg-[#FDF0F0]'
+            : st.isUrgent
+            ? 'border-[#E6A3A3] bg-[#FFF5F5]'
+            : 'border-[#E9E3DA] bg-white';
+          const badgeHtml = st.isExpired
+            ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#B44343] text-white">ACABOU · Comprar novo!</span>`
+            : st.isUrgent
+            ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#B44343] text-white">Acaba em ${st.diasRestantes} ${st.diasRestantes === 1 ? 'dia' : 'dias'} · Comprar mais!</span>`
+            : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#E9F6F2] text-[#0F7B6C]">Restam ${st.diasRestantes} dias</span>`;
+          const barColor = (st.isExpired || st.isUrgent) ? '#B44343' : '#0F7B6C';
+
+          return `
+            <div class="rounded-2xl border p-5 flex flex-col justify-between gap-3 transition-all ${alertStyle}">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-2">
+                  <div>
+                    <h4 class="text-base font-bold text-[#1F1C18]">${esc(m.nome)}</h4>
+                    ${m.obs ? `<div class="text-xs text-[#6F685F]">${esc(m.obs)}</div>` : ''}
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    ${badgeHtml}
+                    <button onclick="deleteSaudeMed('${m.id}')" class="btn-danger-ghost" title="Excluir">×</button>
+                  </div>
+                </div>
+
+                <div class="text-xs text-[#595249] space-y-1 mb-3 tabular">
+                  <div>Cartela de <span class="font-semibold">${st.comprimidos}</span> un. (${st.dosesPorDia}/dia · dura ${st.diasDuracao} dias)</div>
+                  <div>Início: <span class="font-semibold">${formatDateBR(st.dataInicio)}</span> · Previsão término: <span class="font-bold ${(st.isExpired || st.isUrgent) ? 'text-[#B44343]' : 'text-[#1F1C18]'}">${formatDateBR(st.dataTermino)}</span></div>
+                  <div>Restam aproximadamente <span class="font-bold">${st.comprimidosRestantes} comprimido(s)</span></div>
+                </div>
+
+                <div class="w-full h-2 rounded-full bg-black/10 overflow-hidden">
+                  <div class="h-full rounded-full transition-all" style="width:${st.pctRestante}%; background:${barColor}"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-black/5">
+                <button onclick="toggleSaudeMedHoje('${m.id}')" class="btn text-xs py-1.5 px-3 flex-1 ${tomouHoje ? 'bg-[#0F7B6C] text-white' : 'bg-white border border-[#E2DBD0] text-[#1F1C18]'}">
+                  ${tomouHoje ? '✓ Tomei hoje' : 'Marcar tomei hoje'}
+                </button>
+                <button onclick="renewSaudeMed('${m.id}')" class="btn btn-ghost text-xs py-1.5 px-3 bg-white" title="Reinicia a contagem da cartela começando hoje">
+                  Nova cartela hoje
+                </button>
+                <button onclick="archiveSaudeMed('${m.id}')" class="btn btn-ghost text-xs py-1.5 px-3 bg-white text-[#6F685F]" title="Move para o histórico no fim da página e desativa lembretes de compra">
+                  Arquivar
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `}
+
+    <!-- Arquivo de medicações encerradas (histórico sem alertas) -->
+    <div class="card p-5 bg-[#FAF8F4]">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div>
+          <h3 class="text-sm font-bold text-[#4A443D]">Medicações arquivadas · Histórico (${medsArquivadas.length})</h3>
+          <p class="text-xs text-[#7B746B]">Registro de quando e por quanto tempo você tomou cada remédio ou vitamina — sem lembretes de reposição.</p>
+        </div>
+      </div>
+      ${medsArquivadas.length === 0 ? `
+        <div class="rounded-xl border border-dashed border-[#DFD8CE] bg-white/60 p-4 text-xs text-[#8A8278] text-center">
+          Nenhuma medicação arquivada ainda. Quando parar de tomar algo, clique em "Arquivar" no card acima para guardar o histórico aqui.
+        </div>
+      ` : `
+        <div class="space-y-2.5">
+          ${medsArquivadas.map(m => {
+            const inicio = m.dataInicio || todayISO;
+            const fim = m.dataFim || todayISO;
+            const duracaoTxt = formatMedDuration(inicio, fim);
+            return `
+              <div class="rounded-xl border border-[#E7E1D7] bg-white p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <span class="text-sm font-bold text-[#3B3630]">${esc(m.nome)}</span>
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#F2EEE7] text-[#5D554B]">Tomou por ${duracaoTxt}</span>
+                  </div>
+                  ${m.obs ? `<div class="text-xs text-[#7B746B] mb-1.5">${esc(m.obs)}</div>` : ''}
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] text-[#6F685F]">
+                    <label class="inline-flex items-center gap-1">
+                      <span>Início:</span>
+                      <input type="date" value="${esc(inicio)}" onchange="updateArchivedMedDate('${m.id}', 'dataInicio', this.value)"
+                        class="px-1.5 py-0.5 rounded border border-[#E2DBD0] bg-[#FAF8F4] text-[11px] text-[#1F1C18]" />
+                    </label>
+                    <label class="inline-flex items-center gap-1">
+                      <span>Parou em:</span>
+                      <input type="date" value="${esc(fim)}" onchange="updateArchivedMedDate('${m.id}', 'dataFim', this.value)"
+                        class="px-1.5 py-0.5 rounded border border-[#E2DBD0] bg-[#FAF8F4] text-[11px] text-[#1F1C18]" />
+                    </label>
+                    <span>Cartela: ${Number(m.comprimidos) || 30} un. (${Number(m.dosesPorDia) || 1}/dia)</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button onclick="unarchiveSaudeMed('${m.id}')" class="btn btn-ghost text-xs py-1 px-2.5 bg-white">Reativar</button>
+                  <button onclick="deleteSaudeMed('${m.id}')" class="btn-danger-ghost" title="Excluir do histórico">×</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `}
+    </div>
+  `;
+}
+
+// --- SUB-ABA 4: CONSULTAS MÉDICAS (GERAIS + RECEITAS + ANOTAÇÕES) ---
+function renderSaudeConsultas() {
+  const all = (state.saude.consultas || []).slice().sort((a, b) => a.data.localeCompare(b.data));
+  const filtered = saudeConsultaFilter === 'Todas'
+    ? all
+    : saudeConsultaFilter === 'Agendadas'
+    ? all.filter(c => !c.realizada)
+    : all.filter(c => c.realizada);
+
+  return `
+    <!-- Agendar consulta / exame -->
+    <div class="card p-5 mb-5">
+      <h3 class="text-sm font-bold mb-1">Marcar consulta médica ou exame</h3>
+      <p class="text-xs text-[#6F685F] mb-3">Acompanhe suas consultas gerais (endócrino, dermato, dentista, etc.), faça anotações e anexe fotos ou PDFs de receitas</p>
+      <form onsubmit="addSaudeConsulta(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+        <select id="sc-tipo" class="input-field sm:col-span-3 text-xs">
+          <option value="Consulta médica">Consulta médica</option>
+          <option value="Exame agendado">Exame agendado</option>
+        </select>
+        <input id="sc-esp" class="input-field sm:col-span-4 text-xs" placeholder="Especialidade ou exame (ex: Endocrinologista)" required />
+        <input id="sc-med" class="input-field sm:col-span-3 text-xs" placeholder="Médico(a) / Clínica" />
+        <input id="sc-data" type="date" value="${getTodayISO()}" class="input-field sm:col-span-2 text-xs" required />
+        <input id="sc-hora" type="time" value="10:00" class="input-field sm:col-span-2 text-xs" />
+        <input id="sc-local" class="input-field sm:col-span-4 text-xs" placeholder="Endereço / Local (opc.)" />
+        <label class="btn btn-ghost text-xs sm:col-span-4 cursor-pointer">
+          📎 <span id="sc-anexo-label">Anexar receita / pedido (foto ou PDF)</span>
+          <input id="sc-anexo" type="file" accept="image/*,application/pdf" class="hidden" onchange="onPhotoSelectLabel(this, 'sc-anexo-label')" />
+        </label>
+        <button type="submit" class="btn sm:col-span-2 text-white text-xs" style="background:#0F7B6C">+ Salvar</button>
+        <textarea id="sc-notas" rows="2" class="input-field sm:col-span-12 text-xs" placeholder="Anotações, sintomas, perguntas para levar ou resumo pós-consulta..."></textarea>
+      </form>
+    </div>
+
+    <!-- Filtros -->
+    <div class="flex items-center gap-1.5 mb-4">
+      ${['Todas', 'Agendadas', 'Realizadas'].map(st => `
+        <button onclick="saudeConsultaFilter='${st}'; render();" class="px-3 py-1 rounded-full text-xs font-semibold border ${saudeConsultaFilter === st ? 'bg-[#0F7B6C] text-white border-[#0F7B6C]' : 'bg-white text-[#57514A] border-[#E6DFD5]'}">${st}</button>
+      `).join('')}
+    </div>
+
+    ${filtered.length === 0 ? `
+      <div class="card p-10 text-center text-sm text-[#7B746B]">Nenhuma consulta ou exame nessa visualização ainda.</div>
+    ` : `
+      <div class="space-y-3.5">
+        ${filtered.map(c => `
+          <div class="card p-5">
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-2">
+              <label class="flex items-start gap-2.5 cursor-pointer flex-1">
+                <input type="checkbox" ${c.realizada ? 'checked' : ''} onchange="toggleSaudeConsulta('${c.id}')" class="mt-1 w-4 h-4 accent-[#0F7B6C]" />
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${c.tipo === 'Exame agendado' ? 'bg-[#EAF4F8] text-[#1E6F8C]' : 'bg-[#E9F6F2] text-[#0F7B6C]'}">${esc(c.tipo || 'Consulta médica')}</span>
+                    <span class="text-xs font-bold tabular text-[#0F7B6C]">${formatDateBR(c.data)}${c.hora ? ` · ${esc(c.hora)}` : ''}</span>
+                  </div>
+                  <h4 class="text-base font-bold mt-1 ${c.realizada ? 'line-through text-[#9A9287]' : 'text-[#1F1C18]'}">${esc(c.especialidade)}</h4>
+                  <div class="text-xs text-[#6F685F]">${[c.medico, c.local].filter(Boolean).map(esc).join(' · ') || ''}</div>
+                </div>
+              </label>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <label class="btn btn-ghost text-xs py-1 px-2.5 cursor-pointer">
+                  + Receita/Anexo
+                  <input type="file" accept="image/*,application/pdf" class="hidden" onchange="attachFileToSaudeConsulta(event, '${c.id}')" />
+                </label>
+                <button onclick="deleteSaudeConsulta('${c.id}')" class="btn-danger-ghost">×</button>
+              </div>
+            </div>
+
+            <div class="mt-2">
+              <textarea rows="2" onchange="updateSaudeConsultaNotas('${c.id}', this.value)" class="input-field text-xs bg-[#FAF8F5]" placeholder="Anotações da consulta...">${esc(c.notas || '')}</textarea>
+            </div>
+
+            ${(c.anexos && c.anexos.length > 0) ? `
+              <div class="mt-3 pt-3 border-t border-[#F2EDE6] flex flex-wrap gap-2">
+                ${c.anexos.map(ax => `
+                  <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#FAF8F5] border border-[#E6DFD5] text-xs">
+                    <button onclick="openSaudeAnexo('${c.id}', '${ax.id}')" class="font-semibold text-[#0F7B6C] hover:underline flex items-center gap-1.5">
+                      ${ax.tipo === 'pdf' ? '📄' : '🖼️'} ${esc(ax.nome)}
+                    </button>
+                    <button onclick="deleteSaudeAnexo('${c.id}', '${ax.id}')" class="text-[#B44343] font-bold pl-1">×</button>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `).join('')}
+      </div>
+    `}
+  `;
+}
+
+// --- SUB-ABA 5: RESULTADOS DE EXAMES (PDF.JS + PARSER + TABELA + GRÁFICO) ---
+const LAB_EXAM_CATALOG = [
+  { nome: 'Vitamina D (25-OH)', unit: 'ng/mL', refMin: 30, refMax: 60, re: /vitamina\s*d|25[\s-]*hidroxi/i },
+  { nome: 'Vitamina B12', unit: 'pg/mL', refMin: 300, refMax: 900, re: /vitamina\s*b12|cobalamina/i },
+  { nome: 'Ferritina', unit: 'ng/mL', refMin: 30, refMax: 150, re: /\bferritina\b/i },
+  { nome: 'Ferro Sérico', unit: 'µg/dL', refMin: 50, refMax: 170, re: /ferro\s*s[eé]rico|\bferro\b/i },
+  { nome: 'TSH', unit: 'µUI/mL', refMin: 0.4, refMax: 4.0, re: /\btsh\b|horm[oô]nio\s+tireoestimulante/i },
+  { nome: 'T4 Livre', unit: 'ng/dL', refMin: 0.7, refMax: 1.8, re: /t4\s*livre|tiroxina\s*livre/i },
+  { nome: 'T3 Livre', unit: 'pg/mL', refMin: 2.0, refMax: 4.4, re: /t3\s*livre|triiodotironina\s*livre/i },
+  { nome: 'Glicose (Jejum)', unit: 'mg/dL', refMin: 70, refMax: 99, re: /\bglicose\b|\bglicemia\b/i },
+  { nome: 'Hemoglobina Glicada (HbA1c)', unit: '%', refMin: 4.0, refMax: 5.6, re: /hemoglobina\s*glicada|\bhba1c\b/i },
+  { nome: 'Insulina', unit: 'µU/mL', refMin: 2, refMax: 12, re: /\binsulina\b/i },
+  { nome: 'Colesterol Total', unit: 'mg/dL', refMin: 0, refMax: 190, re: /colesterol\s*total/i },
+  { nome: 'Colesterol HDL', unit: 'mg/dL', refMin: 40, refMax: 120, re: /colesterol\s*hdl|\bhdl\b/i },
+  { nome: 'Colesterol LDL', unit: 'mg/dL', refMin: 0, refMax: 130, re: /colesterol\s*ldl|\bldl\b/i },
+  { nome: 'Triglicerídeos', unit: 'mg/dL', refMin: 0, refMax: 150, re: /triglicer[ií]d/i },
+  { nome: 'Hemoglobina', unit: 'g/dL', refMin: 12.0, refMax: 16.0, re: /\bhemoglobina\b(?!\s*glicada)/i },
+  { nome: 'Hematócrito', unit: '%', refMin: 35, refMax: 47, re: /hemat[oó]crito/i },
+  { nome: 'Leucócitos', unit: '/mm³', refMin: 4000, refMax: 10000, re: /leuc[oó]citos/i },
+  { nome: 'Plaquetas', unit: '/mm³', refMin: 150000, refMax: 450000, re: /\bplaquetas\b/i },
+  { nome: 'TGO (AST)', unit: 'U/L', refMin: 0, refMax: 32, re: /\btgo\b|\bast\b|aspartato\s*aminotransferase/i },
+  { nome: 'TGP (ALT)', unit: 'U/L', refMin: 0, refMax: 33, re: /\btgp\b|\balt\b|alanina\s*aminotransferase/i },
+  { nome: 'Gama GT', unit: 'U/L', refMin: 0, refMax: 40, re: /gama\s*gt|\bggt\b/i },
+  { nome: 'Creatinina', unit: 'mg/dL', refMin: 0.5, refMax: 1.1, re: /\bcreatinina\b/i },
+  { nome: 'Ureia', unit: 'mg/dL', refMin: 15, refMax: 45, re: /\bureia\b|\bur[eé]ia\b/i },
+  { nome: 'Ácido Úrico', unit: 'mg/dL', refMin: 2.4, refMax: 5.7, re: /[aá]cido\s*[uú]rico/i },
+  { nome: 'Ácido Fólico', unit: 'ng/mL', refMin: 4.0, refMax: 20.0, re: /[aá]cido\s*f[oó]lico|\bfolato\b/i },
+  { nome: 'Zinco', unit: 'µg/dL', refMin: 70, refMax: 120, re: /\bzinco\b/i },
+  { nome: 'Magnésio', unit: 'mg/dL', refMin: 1.6, refMax: 2.6, re: /magn[eé]sio/i },
+  { nome: 'Cálcio', unit: 'mg/dL', refMin: 8.6, refMax: 10.2, re: /\bc[aá]lcio\b/i },
+  { nome: 'Potássio', unit: 'mEq/L', refMin: 3.5, refMax: 5.1, re: /pot[aá]ssio/i },
+  { nome: 'Sódio', unit: 'mEq/L', refMin: 136, refMax: 145, re: /\bs[oó]dio\b/i },
+  { nome: 'Cortisol', unit: 'µg/dL', refMin: 6, refMax: 19, re: /\bcortisol\b/i },
+  { nome: 'Prolactina', unit: 'ng/mL', refMin: 4.8, refMax: 23.3, re: /\bprolactina\b/i },
+  { nome: 'Estradiol', unit: 'pg/mL', refMin: 0, refMax: 300, re: /\bestradiol\b/i },
+  { nome: 'Progesterona', unit: 'ng/mL', refMin: 0, refMax: 25, re: /\bprogesterona\b/i },
+  { nome: 'FSH', unit: 'mUI/mL', refMin: 1, refMax: 15, re: /\bfsh\b/i },
+  { nome: 'LH', unit: 'mUI/mL', refMin: 1, refMax: 15, re: /\blh\b/i },
+  { nome: 'Testosterona Total', unit: 'ng/dL', refMin: 10, refMax: 75, re: /testosterona\s*total|\btestosterona\b/i },
+  { nome: 'PCR Ultrassensível', unit: 'mg/L', refMin: 0, refMax: 3.0, re: /prote[ií]na\s*c\s*reativa|\bpcr\b/i },
+  { nome: 'Homocisteína', unit: 'µmol/L', refMin: 5, refMax: 12, re: /homociste[ií]na/i },
+];
+
+function normalizeExamNameKey(s) {
+  return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+function parseBrazilianLabExams(rawText) {
+  const text = String(rawText || '');
+  const lines = text.split(/\r?\n/).map(l => l.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  const found = [];
+  const seenKeys = new Set();
+
+  const unitRe = '(ng\\/mL|pg\\/mL|mg\\/dL|g\\/dL|µUI\\/mL|uUI\\/mL|mUI\\/L|mUI\\/mL|µU\\/mL|uU\\/mL|U\\/L|UI\\/L|µg\\/dL|ug\\/dL|mg\\/L|mEq\\/L|µmol\\/L|umol\\/L|\\/mm3|\\/mm³|%)';
+  const resultValRe = new RegExp(`(?:resultado\\s*[:=]?\\s*)?(\\d{1,3}(?:\\.\\d{3})*(?:,\\d+)?|\\d+(?:[.,]\\d+)?)\\s*${unitRe}?`, 'i');
+  const inlineValRe = new RegExp(`(?:resultado\\s*[:=\\-]\\s*(\\d{1,3}(?:\\.\\d{3})*(?:,\\d+)?|\\d+(?:[.,]\\d+)?)\\s*${unitRe}?|(\\d{1,3}(?:\\.\\d{3})*(?:,\\d+)?|\\d+(?:[.,]\\d+)?)\\s*${unitRe})`, 'i');
+
+  // Pass 1: Look for catalog exams across lines (inline with unit/resultado first, else next 1-3 lines until next exam)
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (/valor(es)? de refer|m[eé]todo|material|coleta|paciente|nasc|assinado|crm/i.test(line)) continue;
+    const cat = LAB_EXAM_CATALOG.find(c => c.re.test(line));
+    if (cat) {
+      const k = normalizeExamNameKey(cat.nome);
+      if (seenKeys.has(k)) continue;
+      const afterName = line.replace(cat.re, '').trim();
+      const im = afterName.match(inlineValRe);
+      let chosen = im ? [im[0], im[1] || im[3], im[2] || im[4]] : null;
+      if (!chosen) {
+        const lookahead = [];
+        for (let j = 1; j <= 3 && i + j < lines.length; j++) {
+          const nxt = lines[i + j];
+          if (LAB_EXAM_CATALOG.some(c => c.nome !== cat.nome && c.re.test(nxt))) break;
+          lookahead.push(nxt);
+        }
+        const snippet = lookahead.join(' | ');
+        const resExplicit = snippet.match(/resultado\s*[:\-]?\s*(\d{1,3}(?:\.\d{3})*(?:,\d+)?|\d+(?:[.,]\d+)?)\s*([a-zA-Zµ/%³0-9]+)?/i);
+        const nxtVal = lookahead.find(l => !/valor(es)? de refer|desej[aá]vel|normal|m[eé]todo/i.test(l) && resultValRe.test(l));
+        chosen = resExplicit || (nxtVal ? nxtVal.match(resultValRe) : null);
+      }
+      if (chosen && chosen[1]) {
+        const num = parseBRNumber(chosen[1]);
+        if (!isNaN(num)) {
+          seenKeys.add(k);
+          found.push({
+            nome: cat.nome,
+            valor: num,
+            unidade: (chosen[2] && chosen[2].length <= 10 ? chosen[2] : cat.unit),
+            refMin: cat.refMin,
+            refMax: cat.refMax,
+            refTexto: `${String(cat.refMin).replace('.', ',')} a ${String(cat.refMax).replace('.', ',')} ${cat.unit}`
+          });
+        }
+      }
+    }
+  }
+
+  // Pass 2: Catch ANY new/unknown exam with explicit "Nome: 12,3 unidade" or "Nome   12,3 unidade"
+  const genericRe = new RegExp(`^([A-Za-zÀ-ÿ][A-Za-zÀ-ÿ0-9\\s\\-()/]{2,42}?)\\s*(?:[:\\-]|\\s{1,})\\s*(?:resultado\\s*[:\\-]?\\s*)?(\\d+(?:[.,]\\d+)?)\\s*${unitRe}\\b`, 'i');
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (/^(?:resultado|valor|obs|nota|laudo|amostra|material|leitura)\b|refer[eê]ncia|m[eé]todo|idade|anos|sexo|p[aá]gina|data|hora|crm|cpf|jejum|normal|desej[aá]vel|inferior|superior|entre|menor|maior/i.test(line)) continue;
+    const gm = line.match(genericRe);
+    if (!gm) continue;
+    const rawName = gm[1].replace(/[:\-]+$/, '').trim();
+    if (rawName.length < 2 || /^\d/.test(rawName)) continue;
+    const matchedCat = LAB_EXAM_CATALOG.find(c => c.re.test(rawName));
+    if (matchedCat && seenKeys.has(normalizeExamNameKey(matchedCat.nome))) continue;
+    const num = parseBRNumber(gm[2]);
+    const unit = gm[3] || '';
+    if (isNaN(num)) continue;
+    const k = normalizeExamNameKey(rawName);
+    if (seenKeys.has(k)) continue;
+    seenKeys.add(k);
+    found.push({ nome: rawName, valor: num, unidade: unit, refMin: null, refMax: null, refTexto: '' });
+  }
+
+  return found;
+}
+
+function loadPdfJsScript() {
+  return new Promise((resolve, reject) => {
+    if (window.pdfjsLib) return resolve(window.pdfjsLib);
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+    s.onload = () => {
+      if (window.pdfjsLib) {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        resolve(window.pdfjsLib);
+      } else {
+        reject(new Error('PDFJS_UNAVAILABLE'));
+      }
+    };
+    s.onerror = () => reject(new Error('PDFJS_BLOCKED'));
+    document.head.appendChild(s);
+  });
+}
+
+async function extractTextFromPdfFile(file) {
+  const pdfjs = await loadPdfJsScript();
+  const arrBuf = await file.arrayBuffer();
+  const pdf = await pdfjs.getDocument({ data: arrBuf }).promise;
+  let allLines = [];
+  for (let p = 1; p <= pdf.numPages; p++) {
+    const page = await pdf.getPage(p);
+    const tc = await page.getTextContent();
+    // Group text items by approximate Y coordinate to preserve lab rows
+    const rows = {};
+    tc.items.forEach(item => {
+      const str = (item.str || '').trim();
+      if (!str) return;
+      const y = Math.round((item.transform && item.transform[5]) ? item.transform[5] / 4 : 0);
+      if (!rows[y]) rows[y] = [];
+      rows[y].push({ x: (item.transform && item.transform[4]) || 0, str });
+    });
+    const sortedYs = Object.keys(rows).map(Number).sort((a, b) => b - a);
+    sortedYs.forEach(y => {
+      const line = rows[y].sort((a, b) => a.x - b.x).map(it => it.str).join(' ');
+      if (line.trim()) allLines.push(line.trim());
+    });
+  }
+  return allLines.join('\n');
+}
+
+async function handleExamPdfUpload(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  const dtEl = document.getElementById('ex-pdf-data');
+  const data = (dtEl && dtEl.value) || getTodayISO();
+  event.target.value = '';
+
+  showToast('Lendo PDF de exames...');
+  try {
+    const text = await extractTextFromPdfFile(file);
+    const parsed = parseBrazilianLabExams(text);
+    openExamImportReviewModal({ data, origemPdf: file.name, rows: parsed, rawText: text });
+  } catch (err) {
+    openPasteExamsModal(file.name, data);
+  }
+}
+
+function openPasteExamsModal(pdfName, defaultDate) {
+  const dt = defaultDate || (document.getElementById('ex-pdf-data') && document.getElementById('ex-pdf-data').value) || getTodayISO();
+  document.getElementById('modal-root').innerHTML = `
+    <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+      <div class="card max-w-lg w-full p-6">
+        <h3 class="text-base font-bold mb-1">Colar texto do PDF de exames</h3>
+        <p class="text-xs text-[#6F685F] mb-3">
+          ${pdfName ? `Não foi possível ler "${esc(pdfName)}" direto aqui (na prévia do chat o leitor externo fica bloqueado; no seu site do GitHub funciona automático!). ` : ''}
+          Abra o PDF, aperte Ctrl+A e Ctrl+C, e cole o texto abaixo — o painel identifica os exames e valores automaticamente!
+        </p>
+        <div class="mb-2.5">
+          <label class="block text-xs font-semibold text-[#595249] mb-1">Data dos exames</label>
+          <input id="paste-ex-data" type="date" value="${esc(dt)}" class="input-field text-xs" />
+        </div>
+        <textarea id="paste-ex-text" rows="7" class="input-field font-mono text-xs mb-3" placeholder="Exemplo:&#10;Vitamina D (25-OH): 42,5 ng/mL&#10;Ferritina: 68,0 ng/mL&#10;TSH: 1,95 µUI/mL&#10;Zinco: 92 µg/dL"></textarea>
+        <div class="flex justify-end gap-2">
+          <button onclick="closeModal()" class="btn btn-ghost text-xs">Cancelar</button>
+          <button onclick="runPasteExamsParser()" class="btn text-white text-xs" style="background:#0F7B6C">Identificar exames</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function runPasteExamsParser() {
+  const txt = document.getElementById('paste-ex-text').value;
+  const data = document.getElementById('paste-ex-data').value || getTodayISO();
+  const parsed = parseBrazilianLabExams(txt);
+  openExamImportReviewModal({ data, origemPdf: 'texto colado', rows: parsed, rawText: txt });
+}
+
+function openExamImportReviewModal(payload) {
+  pendingExamImport = {
+    data: payload.data || getTodayISO(),
+    origemPdf: payload.origemPdf || '',
+    rows: (payload.rows && payload.rows.length > 0)
+      ? payload.rows.map(r => ({ ...r, include: true }))
+      : [{ nome: '', valor: '', unidade: '', refTexto: '', include: true }]
+  };
+  renderExamReviewModal();
+}
+
+function renderExamReviewModal() {
+  if (!pendingExamImport) return;
+  const existingKeys = new Set((state.saude.exames || []).map(e => normalizeExamNameKey(e.nome)));
+  document.getElementById('modal-root').innerHTML = `
+    <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+      <div class="card max-w-2xl w-full p-6 max-h-[90vh] overflow-y-auto">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <div class="eyebrow text-[#0F7B6C] mb-0.5">IMPORTAÇÃO DE EXAMES</div>
+            <h3 class="text-base font-bold">Revisar resultados encontrados (${esc(pendingExamImport.origemPdf || 'PDF')})</h3>
+          </div>
+          <button onclick="closeModal()" class="btn-danger-ghost text-base text-[#6F685F]">×</button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-2">
+            <label class="text-xs font-semibold text-[#595249]">Data do exame:</label>
+            <input id="rev-ex-data" type="date" value="${esc(pendingExamImport.data)}" onchange="pendingExamImport.data=this.value" class="input-field w-auto text-xs py-1" />
+          </div>
+          <button type="button" onclick="addPendingExamRow()" class="btn btn-ghost text-xs py-1 px-2.5">+ Adicionar exame na lista</button>
+        </div>
+
+        <div class="space-y-2 mb-4">
+          ${pendingExamImport.rows.map((r, idx) => {
+            const isNew = r.nome && !existingKeys.has(normalizeExamNameKey(r.nome));
+            return `
+              <div class="grid grid-cols-12 gap-1.5 items-center p-2 rounded-xl bg-[#FAF8F5] border border-[#EFEAE2]">
+                <div class="col-span-1 text-center">
+                  <input type="checkbox" ${r.include ? 'checked' : ''} onchange="pendingExamImport.rows[${idx}].include=this.checked" class="accent-[#0F7B6C]" />
+                </div>
+                <div class="col-span-5">
+                  <input value="${esc(r.nome)}" onchange="pendingExamImport.rows[${idx}].nome=this.value" class="input-field text-xs py-1 bg-white" placeholder="Nome do exame" />
+                  ${isNew ? '<div class="text-[10px] font-semibold text-[#0F7B6C] mt-0.5">+ Novo exame (será adicionado à sua lista)</div>' : ''}
+                </div>
+                <div class="col-span-3">
+                  <input type="number" step="0.01" value="${r.valor !== '' ? r.valor : ''}" onchange="pendingExamImport.rows[${idx}].valor=this.value" class="input-field text-xs py-1 bg-white" placeholder="Resultado" />
+                </div>
+                <div class="col-span-2">
+                  <input value="${esc(r.unidade || '')}" onchange="pendingExamImport.rows[${idx}].unidade=this.value" class="input-field text-xs py-1 bg-white" placeholder="Unid." />
+                </div>
+                <div class="col-span-1 text-right">
+                  <button type="button" onclick="pendingExamImport.rows.splice(${idx},1); renderExamReviewModal();" class="btn-danger-ghost">×</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <div class="flex justify-end gap-2">
+          <button onclick="closeModal()" class="btn btn-ghost text-xs">Cancelar</button>
+          <button onclick="confirmExamImport()" class="btn text-white text-xs" style="background:#0F7B6C">Salvar resultados na minha lista</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function addPendingExamRow() {
+  if (!pendingExamImport) return;
+  pendingExamImport.rows.push({ nome: '', valor: '', unidade: '', refTexto: '', include: true });
+  renderExamReviewModal();
+}
+
+function upsertExamResult({ nome, valor, unidade, refMin, refMax, refTexto, data, origemPdf }) {
+  const cleanName = String(nome || '').trim();
+  const num = Number(String(valor).replace(',', '.'));
+  if (!cleanName || isNaN(num)) return false;
+  if (!Array.isArray(state.saude.exames)) state.saude.exames = [];
+
+  const key = normalizeExamNameKey(cleanName);
+  let exam = state.saude.exames.find(e => normalizeExamNameKey(e.nome) === key);
+  if (!exam) {
+    exam = {
+      id: uid(),
+      nome: cleanName,
+      unidade: unidade || '',
+      refMin: refMin !== undefined ? refMin : null,
+      refMax: refMax !== undefined ? refMax : null,
+      refTexto: refTexto || '',
+      registros: []
+    };
+    state.saude.exames.push(exam);
+  } else {
+    if (!exam.unidade && unidade) exam.unidade = unidade;
+    if (!exam.refTexto && refTexto) exam.refTexto = refTexto;
+  }
+
+  const sameDate = exam.registros.find(r => r.data === data);
+  if (sameDate) {
+    sameDate.valor = num;
+    if (origemPdf) sameDate.origemPdf = origemPdf;
+  } else {
+    exam.registros.push({ id: uid(), data, valor: num, origemPdf: origemPdf || '' });
+  }
+  exam.registros.sort((a, b) => a.data.localeCompare(b.data));
+  if (!state.saude.exameSelecionado) state.saude.exameSelecionado = exam.id;
+  return true;
+}
+
+function confirmExamImport() {
+  if (!pendingExamImport) return;
+  let saved = 0;
+  pendingExamImport.rows.forEach(r => {
+    if (!r.include) return;
+    if (upsertExamResult({
+      nome: r.nome, valor: r.valor, unidade: r.unidade,
+      refMin: r.refMin, refMax: r.refMax, refTexto: r.refTexto,
+      data: pendingExamImport.data, origemPdf: pendingExamImport.origemPdf
+    })) saved++;
+  });
+  pendingExamImport = null;
+  saveState(); closeModal(); render();
+  showToast(`${saved} resultado(s) de exame salvos!`);
+}
+
+function renderExamChart(exam) {
+  if (!exam) return '<div class="text-xs text-[#8C857B] py-6 text-center">Selecione ou adicione um exame para ver o gráfico de evolução.</div>';
+  const regs = (exam.registros || []).slice().sort((a, b) => a.data.localeCompare(b.data));
+  if (regs.length === 0) return '<div class="text-xs text-[#8C857B] py-6 text-center">Sem resultados registrados ainda para este exame.</div>';
+
+  const vals = regs.map(r => Number(r.valor));
+  const hasRef = exam.refMin !== null && exam.refMin !== undefined && exam.refMax !== null && exam.refMax !== undefined && exam.refMax > exam.refMin;
+  let minV = Math.min(...vals, ...(hasRef ? [exam.refMin] : []));
+  let maxV = Math.max(...vals, ...(hasRef ? [exam.refMax] : []));
+  if (maxV === minV) { minV = Math.max(0, minV - 5); maxV = maxV + 5; }
+  const padV = (maxV - minV) * 0.18;
+  minV = Math.max(0, minV - padV);
+  maxV = maxV + padV;
+
+  const w = Math.max(420, regs.length * 100);
+  const h = 190;
+  const padL = 42, padR = 28, padT = 26, padB = 34;
+  const plotW = w - padL - padR;
+  const plotH = h - padT - padB;
+  const yOf = (v) => padT + plotH - ((v - minV) / (maxV - minV)) * plotH;
+  const xOf = (idx) => regs.length === 1 ? padL + plotW / 2 : padL + (idx / (regs.length - 1)) * plotW;
+
+  const pts = regs.map((r, i) => ({ x: xOf(i), y: yOf(Number(r.valor)), v: Number(r.valor), data: r.data }));
+  const poly = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+
+  let refBand = '';
+  if (hasRef) {
+    const yTop = yOf(exam.refMax);
+    const yBot = yOf(exam.refMin);
+    refBand = `<rect x="${padL}" y="${yTop.toFixed(1)}" width="${plotW}" height="${Math.max(2, yBot - yTop).toFixed(1)}" fill="#0F7B6C" opacity="0.10" rx="4" />`;
+  }
+
+  return `
+    <div class="overflow-x-auto">
+      <svg viewBox="0 0 ${w} ${h}" class="w-full max-h-[210px] min-w-[360px]">
+        ${refBand}
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${h - padB}" stroke="#E6DFD5" />
+        <line x1="${padL}" y1="${h - padB}" x2="${w - padR}" y2="${h - padB}" stroke="#E6DFD5" />
+        ${pts.length > 1 ? `<polyline points="${poly}" fill="none" stroke="#0F7B6C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />` : ''}
+        ${pts.map(p => `
+          <line x1="${p.x.toFixed(1)}" y1="${padT}" x2="${p.x.toFixed(1)}" y2="${h - padB}" stroke="#EFEAE2" stroke-dasharray="3 3" />
+          <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5" fill="#0F7B6C" stroke="#FFFFFF" stroke-width="2" />
+          <text x="${p.x.toFixed(1)}" y="${(p.y - 11).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="#1F1C18">${String(p.v).replace('.', ',')}</text>
+          <text x="${p.x.toFixed(1)}" y="${h - 10}" text-anchor="middle" font-size="11" fill="#6F685F">${formatDateShort(p.data)}/${p.data.slice(2,4)}</text>
+        `).join('')}
+      </svg>
+    </div>
+  `;
+}
+
+function renderSaudeExames() {
+  const exames = state.saude.exames || [];
+  let selExam = exames.find(e => e.id === state.saude.exameSelecionado) || exames[0] || null;
+  if (selExam && state.saude.exameSelecionado !== selExam.id) state.saude.exameSelecionado = selExam.id;
+
+  // All unique dates across all exams sorted chronologically
+  const allDatesSet = new Set();
+  exames.forEach(e => (e.registros || []).forEach(r => allDatesSet.add(r.data)));
+  const allDates = Array.from(allDatesSet).sort();
+
+  return `
+    <!-- Upload PDF de exames + Lançamento manual -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-5">
+      <div class="card p-5 lg:col-span-6">
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <h3 class="text-sm font-bold">Importar PDF de resultados de exames</h3>
+          <button onclick="openPasteExamsModal()" class="text-xs font-semibold text-[#0F7B6C] hover:underline">Colar texto do PDF</button>
+        </div>
+        <p class="text-xs text-[#6F685F] mb-3">Escolha a data da coleta e suba o PDF do laboratório — exames novos são adicionados automaticamente à sua lista!</p>
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <label class="text-xs font-semibold text-[#595249]">Data dos exames:</label>
+          <input id="ex-pdf-data" type="date" value="${getTodayISO()}" class="input-field w-auto text-xs py-1.5" />
+        </div>
+        <label class="block w-full border border-dashed border-[#B7DBD3] bg-[#E9F6F2]/50 hover:bg-[#E9F6F2] rounded-2xl p-4 text-center cursor-pointer transition-colors">
+          <div class="text-xs font-semibold text-[#0F7B6C]">📄 Clique ou arraste o PDF de exames aqui</div>
+          <div class="text-[11px] text-[#5F857D] mt-1">Lê os nomes e valores do PDF e abre para você confirmar antes de salvar</div>
+          <input type="file" accept="application/pdf,.pdf" class="hidden" onchange="handleExamPdfUpload(event)" />
+        </label>
+      </div>
+
+      <div class="card p-5 lg:col-span-6">
+        <h3 class="text-sm font-bold mb-1">Lançar resultado manualmente</h3>
+        <p class="text-xs text-[#6F685F] mb-3">Escolha um exame já salvo ou digite um nome novo para acrescentar na lista</p>
+        <form onsubmit="addExamManual(event)" class="grid grid-cols-12 gap-2.5">
+          <input id="ex-m-nome" list="exames-datalist" class="input-field col-span-7 text-xs" placeholder="Nome do exame (ex: Vitamina D, Ferritina...)" required />
+          <datalist id="exames-datalist">
+            ${exames.map(e => `<option value="${esc(e.nome)}">`).join('')}
+          </datalist>
+          <input id="ex-m-data" type="date" value="${getTodayISO()}" class="input-field col-span-5 text-xs" required />
+          <input id="ex-m-val" type="number" step="0.01" class="input-field col-span-4 text-xs" placeholder="Resultado" required />
+          <input id="ex-m-un" class="input-field col-span-4 text-xs" placeholder="Unidade (ng/mL)" />
+          <input id="ex-m-ref" class="input-field col-span-4 text-xs" placeholder="Ref. (ex: 30 a 60)" />
+          <button type="submit" class="btn col-span-12 text-white text-xs py-2" style="background:#0F7B6C">+ Adicionar resultado</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Gráfico de evolução do exame selecionado -->
+    <div class="card p-5 mb-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div>
+          <h3 class="text-sm font-bold">Gráfico comparativo ${selExam ? `· ${esc(selExam.nome)} (${esc(selExam.unidade || '')})` : ''}</h3>
+          <p class="text-xs text-[#6F685F]">${selExam && selExam.refTexto ? `Faixa de referência: ${esc(selExam.refTexto)} (área verde no gráfico)` : 'Toque em qualquer exame abaixo para ver o gráfico dele'}</p>
+        </div>
+      </div>
+
+      ${exames.length > 0 ? `
+        <div class="flex flex-wrap gap-1.5 mb-4">
+          ${exames.map(e => `
+            <button onclick="state.saude.exameSelecionado='${e.id}'; saveState(); render();"
+              class="px-3 py-1 rounded-full text-xs font-semibold border transition-all ${selExam && selExam.id === e.id ? 'bg-[#0F7B6C] text-white border-[#0F7B6C]' : 'bg-[#FAF8F5] text-[#57514A] border-[#E6DFD5]'}">
+              ${esc(e.nome)}
+            </button>
+          `).join('')}
+        </div>
+      ` : ''}
+
+      ${renderExamChart(selExam)}
+    </div>
+
+    <!-- Tabela comparativa por data (Exames x Datas) -->
+    <div class="card p-5">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div>
+          <h3 class="text-sm font-bold">Histórico comparativo de todos os exames</h3>
+          <p class="text-xs text-[#6F685F]">Clique em qualquer linha para ver o gráfico de evolução lá em cima</p>
+        </div>
+        <span class="text-xs text-[#7B746B] tabular">${exames.length} exames · ${allDates.length} data(s)</span>
+      </div>
+
+      ${exames.length === 0 ? '<div class="text-xs text-[#8C857B] py-4">Nenhum exame registrado ainda. Suba um PDF ou lance manualmente acima!</div>' : `
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs">
+            <thead>
+              <tr class="text-left text-[#8C857B] border-b border-[#EFEAE2]">
+                <th class="py-2 pr-3 font-semibold">Exame</th>
+                <th class="py-2 pr-3 font-semibold">Unid. / Ref.</th>
+                ${allDates.map(dt => `<th class="py-2 px-2 font-semibold text-right tabular whitespace-nowrap">${formatDateBR(dt)}</th>`).join('')}
+                <th class="py-2 w-8"></th>
+              </tr>
+            </thead>
+            <tbody>
+              ${exames.map(ex => {
+                const active = selExam && selExam.id === ex.id;
+                const byDate = {};
+                (ex.registros || []).forEach(r => { byDate[r.data] = r; });
+                return `
+                  <tr onclick="state.saude.exameSelecionado='${ex.id}'; saveState(); render();" class="border-b border-[#F4EFE8] last:border-0 cursor-pointer transition-colors ${active ? 'bg-[#E9F6F2]/50' : 'hover:bg-[#FAF8F5]'}">
+                    <td class="py-2.5 pr-3 font-bold text-[#1F1C18] whitespace-nowrap">${esc(ex.nome)}</td>
+                    <td class="py-2.5 pr-3 text-[11px] text-[#7B746B] whitespace-nowrap">${esc(ex.unidade || '')}${ex.refTexto ? ` · ${esc(ex.refTexto)}` : ''}</td>
+                    ${allDates.map(dt => {
+                      const reg = byDate[dt];
+                      if (!reg) return `<td class="py-2.5 px-2 text-right text-[#C7C0B6]">—</td>`;
+                      const outLow = ex.refMin !== null && ex.refMin !== undefined && reg.valor < ex.refMin;
+                      const outHigh = ex.refMax !== null && ex.refMax !== undefined && reg.valor > ex.refMax;
+                      const cls = (outLow || outHigh) ? 'text-[#B44343]' : 'text-[#0F7B6C]';
+                      return `<td class="py-2.5 px-2 text-right font-bold tabular ${cls}">${String(reg.valor).replace('.', ',')}</td>`;
+                    }).join('')}
+                    <td class="py-2.5 text-right" onclick="event.stopPropagation()">
+                      <button onclick="deleteSaudeExame('${ex.id}')" class="btn-danger-ghost" title="Remover exame">×</button>
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      `}
+    </div>
+  `;
+}
+
+// --- SAÚDE HANDLERS (BIO, MEDS, CONSULTAS, EXAMES) ---
+function addBioimpedancia(e) {
+  e.preventDefault();
+  if (!Array.isArray(state.saude.bioimpedancias)) state.saude.bioimpedancias = [];
+  state.saude.bioimpedancias.push({
+    id: uid(),
+    data: document.getElementById('bio-data').value,
+    peso: Number(document.getElementById('bio-peso').value),
+    massaMuscular: Number(document.getElementById('bio-mm').value),
+    massaGordura: Number(document.getElementById('bio-mg').value),
+    imc: document.getElementById('bio-imc').value !== '' ? Number(document.getElementById('bio-imc').value) : null,
+    pgc: Number(document.getElementById('bio-pgc').value),
+    nota: document.getElementById('bio-nota').value.trim()
+  });
+  saveState(); render(); showToast('Bioimpedância registrada!');
+}
+function deleteBioimpedancia(id) {
+  state.saude.bioimpedancias = (state.saude.bioimpedancias || []).filter(x => x.id !== id);
+  saveState(); render();
+}
+
+function addSaudeMed(e) {
+  e.preventDefault();
+  if (!Array.isArray(state.saude.medicacoes)) state.saude.medicacoes = [];
+  state.saude.medicacoes.push({
+    id: uid(),
+    nome: document.getElementById('smed-nome').value.trim(),
+    comprimidos: Number(document.getElementById('smed-qtd').value) || 30,
+    dosesPorDia: Number(document.getElementById('smed-dose').value) || 1,
+    dataInicio: document.getElementById('smed-inicio').value || getTodayISO(),
+    obs: document.getElementById('smed-obs').value.trim(),
+    arquivado: false,
+    historico: {}
+  });
+  saveState(); render(); showToast('Medicação cadastrada!');
+}
+function toggleSaudeMedHoje(id) {
+  const m = (state.saude.medicacoes || []).find(x => x.id === id);
+  if (!m) return;
+  if (!m.historico) m.historico = {};
+  const today = getTodayISO();
+  m.historico[today] = !m.historico[today];
+  saveState(); render();
+}
+function renewSaudeMed(id) {
+  const m = (state.saude.medicacoes || []).find(x => x.id === id);
+  if (!m) return;
+  m.dataInicio = getTodayISO();
+  saveState(); render(); showToast(`Nova cartela de "${m.nome}" iniciada hoje!`);
+}
+function archiveSaudeMed(id) {
+  const m = (state.saude.medicacoes || []).find(x => x.id === id);
+  if (!m) return;
+  m.arquivado = true;
+  if (!m.dataFim) m.dataFim = getTodayISO();
+  saveState(); render(); showToast(`"${m.nome}" arquivada no histórico!`);
+}
+function unarchiveSaudeMed(id) {
+  const m = (state.saude.medicacoes || []).find(x => x.id === id);
+  if (!m) return;
+  m.arquivado = false;
+  delete m.dataFim;
+  saveState(); render(); showToast(`"${m.nome}" reativada!`);
+}
+function updateArchivedMedDate(id, field, val) {
+  const m = (state.saude.medicacoes || []).find(x => x.id === id);
+  if (!m || !val) return;
+  m[field] = val;
+  saveState(); render();
+}
+function deleteSaudeMed(id) {
+  state.saude.medicacoes = (state.saude.medicacoes || []).filter(x => x.id !== id);
+  saveState(); render();
+}
+
+function readAnexoFile(file, callback) {
+  if (!file) return callback(null);
+  if (file.type && file.type.startsWith('image/')) {
+    compressImageFile(file, (dataUrl) => callback({ id: uid(), nome: file.name, tipo: 'image', dataUrl }));
+  } else if (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')) {
+    if (file.size > 1500000) {
+      showToast('PDF muito grande (> 1,5 MB) para salvar no painel. Tire um print/foto da receita para anexar!');
+      return callback(null);
+    }
+    const reader = new FileReader();
+    reader.onload = (ev) => callback({ id: uid(), nome: file.name, tipo: 'pdf', dataUrl: ev.target.result });
+    reader.readAsDataURL(file);
+  } else {
+    showToast('Formato não suportado. Use foto (JPG/PNG) ou PDF.');
+    callback(null);
+  }
+}
+
+function addSaudeConsulta(e) {
+  e.preventDefault();
+  if (!Array.isArray(state.saude.consultas)) state.saude.consultas = [];
+  const item = {
+    id: uid(),
+    tipo: document.getElementById('sc-tipo').value,
+    especialidade: document.getElementById('sc-esp').value.trim(),
+    medico: document.getElementById('sc-med').value.trim(),
+    local: document.getElementById('sc-local').value.trim(),
+    data: document.getElementById('sc-data').value,
+    hora: document.getElementById('sc-hora').value,
+    notas: document.getElementById('sc-notas').value.trim(),
+    realizada: false,
+    anexos: []
+  };
+  const fileInp = document.getElementById('sc-anexo');
+  const finish = (anexo) => {
+    if (anexo) item.anexos.push(anexo);
+    state.saude.consultas.push(item);
+    saveState(); render(); showToast('Consulta salva!');
+  };
+  if (fileInp && fileInp.files && fileInp.files[0]) {
+    readAnexoFile(fileInp.files[0], finish);
+  } else { finish(null); }
+}
+function attachFileToSaudeConsulta(e, consultaId) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  readAnexoFile(file, (anexo) => {
+    if (!anexo) return;
+    const c = (state.saude.consultas || []).find(x => x.id === consultaId);
+    if (c) {
+      if (!Array.isArray(c.anexos)) c.anexos = [];
+      c.anexos.push(anexo);
+      saveState(); render(); showToast('Receita/anexo adicionado!');
+    }
+  });
+}
+function openSaudeAnexo(consultaId, anexoId) {
+  const c = (state.saude.consultas || []).find(x => x.id === consultaId);
+  const ax = c && (c.anexos || []).find(a => a.id === anexoId);
+  if (!ax) return;
+  if (ax.tipo === 'image') {
+    openPhotoLightbox(ax.dataUrl, ax.nome);
+  } else {
+    const win = window.open();
+    if (win) {
+      win.document.write(`<iframe src="${ax.dataUrl}" style="width:100%;height:100vh;border:0"></iframe>`);
+    } else {
+      const a = document.createElement('a');
+      a.href = ax.dataUrl;
+      a.download = ax.nome || 'receita.pdf';
+      a.click();
+    }
+  }
+}
+function deleteSaudeAnexo(consultaId, anexoId) {
+  const c = (state.saude.consultas || []).find(x => x.id === consultaId);
+  if (c && c.anexos) { c.anexos = c.anexos.filter(a => a.id !== anexoId); saveState(); render(); }
+}
+function toggleSaudeConsulta(id) {
+  const c = (state.saude.consultas || []).find(x => x.id === id);
+  if (c) { c.realizada = !c.realizada; saveState(); render(); }
+}
+function updateSaudeConsultaNotas(id, val) {
+  const c = (state.saude.consultas || []).find(x => x.id === id);
+  if (c) { c.notas = val; saveState(); }
+}
+function deleteSaudeConsulta(id) {
+  state.saude.consultas = (state.saude.consultas || []).filter(x => x.id !== id);
+  saveState(); render();
+}
+
+function addExamManual(e) {
+  e.preventDefault();
+  const nome = document.getElementById('ex-m-nome').value.trim();
+  const data = document.getElementById('ex-m-data').value;
+  const valor = document.getElementById('ex-m-val').value;
+  const unidade = document.getElementById('ex-m-un').value.trim();
+  const refTexto = document.getElementById('ex-m-ref').value.trim();
+  let refMin = null, refMax = null;
+  const rm = refTexto.match(/(\d+(?:[.,]\d+)?)\s*(?:a|-|–)\s*(\d+(?:[.,]\d+)?)/i);
+  if (rm) { refMin = parseBRNumber(rm[1]); refMax = parseBRNumber(rm[2]); }
+  if (upsertExamResult({ nome, valor, unidade, refMin, refMax, refTexto, data, origemPdf: 'manual' })) {
+    const found = state.saude.exames.find(x => normalizeExamNameKey(x.nome) === normalizeExamNameKey(nome));
+    if (found) state.saude.exameSelecionado = found.id;
+    saveState(); render(); showToast(`Resultado de "${nome}" salvo!`);
+  }
+}
+function deleteSaudeExame(id) {
+  state.saude.exames = (state.saude.exames || []).filter(x => x.id !== id);
+  if (state.saude.exameSelecionado === id) {
+    state.saude.exameSelecionado = state.saude.exames[0] ? state.saude.exames[0].id : '';
+  }
+  saveState(); render();
 }
 
 function renderMonthGridCard({ month, diasMap, resolveColor, resolveLabel, onClickFn, accent, monthCount }) {
@@ -4241,7 +5601,7 @@ function deleteInvestimento(id) {
 // CLOUD SYNC MODULE (SUPABASE REST API — ZERO EXTERNAL DEPENDENCIES)
 // ============================================================================
 /* CLOUD_CONFIG_START */
-const DEFAULT_CLOUD_CONFIG = {"url":"https://hknozninkspjwiuynzsk.supabase.co","anonKey":"sb_publishable_MS0ZOpstx8Po8Alc6Ab9mg_gorKM_Rp"};
+const DEFAULT_CLOUD_CONFIG = {"url":"https://hknozninkspjwiuynzsk.supabase.co/rest/v1","anonKey":"sb_publishable_MS0ZOpstx8Po8Alc6Ab9mg_gorKM_Rp"};
 /* CLOUD_CONFIG_END */
 
 const CLOUD_CFG_KEY = 'painel_vida_2027_cloud_cfg_v1';
@@ -4822,6 +6182,17 @@ function triggerConfiguredNetlifyDownload() {
 
 function buildConfiguredHtmlString(url, anonKey) {
   const clone = document.documentElement.cloneNode(true);
+  // Remove preview-sandbox injected CSP and helper scripts so favicons & My Maps iframes work on GitHub Pages / Netlify
+  const head = clone.querySelector('head');
+  if (head) {
+    head.querySelectorAll('meta[http-equiv="Content-Security-Policy"], meta[http-equiv="content-security-policy"]').forEach(el => el.remove());
+    head.querySelectorAll('script').forEach(el => {
+      const txt = el.textContent || '';
+      if (txt.includes('MAX_BLOBS') || txt.includes('origCreate') || txt.includes('EXT_MIMES')) {
+        el.remove();
+      }
+    });
+  }
   ['app-content', 'tab-bar', 'modal-root', 'toast-root', 'auth-gate', 'cloud-bar'].forEach(id => {
     const el = clone.querySelector('#' + id);
     if (el) el.innerHTML = '';
@@ -5329,9 +6700,9 @@ if (getCloudConfig() && getCloudSession()) {
             var IS_MAC = false;
             var SHIFTED_SYMBOL_TO_KEY = {"!":"1","@":"2","#":"3","$":"4","%":"5","^":"6","&":"7","*":"8","(":"9",")":"0","_":"-","+":"=","{":"[","}":"]","|":"\\",":":";","\"":"'","\u003c":",",">":".","?":"/","~":"`"};
             var LOWER_CODE_TO_KEY = {"comma":",","period":".","slash":"/","semicolon":";","quote":"'","bracketleft":"[","bracketright":"]","backslash":"\\","minus":"-","equal":"=","backquote":"`"};
-            var findTextAnchorOffsets = (function(a,b,c){function e(q){return q===32||q>=9&&q<=13||q===160}function f(q){var r="",t=!1;for(let u=0;u<q.length;u++)e(q.charCodeAt(u))?(t||(r+=" "),t=!0):(r+=q[u],t=!1);return r}function g(q,r,t,u){if(!r)return-1;for(var v=Math.min(t.length,c)+Math.min(u.length,c),x=-1,y=-1,C=0;C<=q.length-r.length;){C=q.indexOf(r,C);if(C===-1)break;let E=0;for(var D=Math.min(t.length,C,c);E<D&&q.charCodeAt(C-1-E)===t.charCodeAt(t.length-1-E);)E++;D=C+r.length;let F=Math.min(u.length,q.length-D,c),G=0;for(;G<
-F&&q.charCodeAt(D+G)===u.charCodeAt(G);)G++;E+=G;if(E>y&&(y=E,x=C,E===v))break;C+=1}return x}function k(){if(l)return l;var q="",r=[],t=[];for(let u=0;u<a.length;u++){if(e(a.charCodeAt(u))){if(q.length>0&&q.charCodeAt(q.length-1)===32){t[t.length-1]=u;continue}q+=" "}else q+=a[u];r.push(u);t.push(u)}return l={text:q,start:r,end:t}}var l=null,m=[];for(let q=0;q<b.length;q++){var n=b[q],p=g(a,n.text,n.beforeText,n.afterText);if(p!==-1){m.push({start:p,end:p+n.text.length});continue}p=k();let r=f(n.text),
-t=f(n.beforeText);n=f(n.afterText);let u=g(p.text,r,t,n);u===-1&&r.trim()&&r.trim()!==r&&(r=r.trim(),u=g(p.text,r,t,n));m.push(u===-1?null:{start:p.start[u],end:p.end[u+r.length-1]+1})}return m});
+            var findTextAnchorOffsets = (function(a,b,c){function e(q){return q===32||q>=9&&q<=13||q===160}function f(q){var r="",t=!1;for(let u=0;u<q.length;u++)e(q.charCodeAt(u))?(t||(r+=" "),t=!0):(r+=q[u],t=!1);return r}function h(q,r,t,u){if(!r)return-1;for(var v=Math.min(t.length,c)+Math.min(u.length,c),w=-1,y=-1,C=0;C<=q.length-r.length;){C=q.indexOf(r,C);if(C===-1)break;let F=0;for(var D=Math.min(t.length,C,c);F<D&&q.charCodeAt(C-1-F)===t.charCodeAt(t.length-1-F);)F++;D=C+r.length;let E=Math.min(u.length,q.length-D,c),G=0;for(;G<
+E&&q.charCodeAt(D+G)===u.charCodeAt(G);)G++;F+=G;if(F>y&&(y=F,w=C,F===v))break;C+=1}return w}function k(){if(l)return l;var q="",r=[],t=[];for(let u=0;u<a.length;u++){if(e(a.charCodeAt(u))){if(q.length>0&&q.charCodeAt(q.length-1)===32){t[t.length-1]=u;continue}q+=" "}else q+=a[u];r.push(u);t.push(u)}return l={text:q,start:r,end:t}}var l=null,m=[];for(let q=0;q<b.length;q++){var n=b[q],p=h(a,n.text,n.beforeText,n.afterText);if(p!==-1){m.push({start:p,end:p+n.text.length});continue}p=k();let r=f(n.text),
+t=f(n.beforeText);n=f(n.afterText);let u=h(p.text,r,t,n);u===-1&&r.trim()&&r.trim()!==r&&(r=r.trim(),u=h(p.text,r,t,n));m.push(u===-1?null:{start:p.start[u],end:p.end[u+r.length-1]+1})}return m});
             var anchors = [];
             var lastAnchorsJson = '';
             var anchorTimer;
