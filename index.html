@@ -4562,6 +4562,22 @@ function getTxPayDate(tx) {
   return tx.dataPagamento || tx.data || `${YEAR}-01-01`;
 }
 
+// Ordena lançamentos: chave principal (compra ou vencimento), desempate pela outra data e depois pela descrição
+function sortTxList(list, ordem) {
+  const [campo, dir] = String(ordem || 'compra-asc').split('-');
+  const mult = dir === 'desc' ? -1 : 1;
+  const compra = t => t.dataCompra || getTxPayDate(t);
+  return list.slice().sort((a, b) => {
+    const k1a = campo === 'pag' ? getTxPayDate(a) : compra(a);
+    const k1b = campo === 'pag' ? getTxPayDate(b) : compra(b);
+    if (k1a !== k1b) return k1a.localeCompare(k1b) * mult;
+    const k2a = campo === 'pag' ? compra(a) : getTxPayDate(a);
+    const k2b = campo === 'pag' ? compra(b) : getTxPayDate(b);
+    if (k2a !== k2b) return k2a.localeCompare(k2b) * mult;
+    return String(a.descricao || '').localeCompare(String(b.descricao || ''), 'pt-BR');
+  });
+}
+
 function computeCardPaymentDate(dataCompraISO, cartao) {
   if (!dataCompraISO || !/^\d{4}-\d{2}-\d{2}$/.test(dataCompraISO)) return dataCompraISO;
   const [y, m, d] = dataCompraISO.split('-').map(Number);
@@ -5000,12 +5016,12 @@ function renderFinancasLancamentos({ mIdx, mObj, monthDesp }) {
 
   const defaultDate = `${YEAR}-${pad2(mIdx + 1)}-10`;
 
-  const visible = monthDesp.filter(tx => {
+  const visible = sortTxList(monthDesp.filter(tx => {
     if (finEscopoFilter !== 'Todos' && (tx.escopo || 'Casa') !== finEscopoFilter) return false;
     if (finTipoFilter !== 'Todos' && (tx.tipoGasto || 'Variável') !== finTipoFilter) return false;
     if (finCatFilter !== 'Todas' && (tx.categoria || 'Outros') !== finCatFilter) return false;
     return true;
-  }).sort((a, b) => getTxPayDate(b).localeCompare(getTxPayDate(a)));
+  }), f.ordemLancamentos || 'compra-asc');
 
   const totalVisible = visible.reduce((a, t) => a + (Number(t.valor) || 0), 0);
 
@@ -5131,6 +5147,14 @@ function renderFinancasLancamentos({ mIdx, mObj, monthDesp }) {
             <option value="Fixo (valor variável)" ${finTipoFilter === 'Fixo (valor variável)' ? 'selected' : ''}>Fixo (valor variável)</option>
             <option value="Variável" ${finTipoFilter === 'Variável' ? 'selected' : ''}>Variável</option>
           </select>
+          <select onchange="state.financas.ordemLancamentos=this.value; saveState(); render();" class="input-field w-auto text-xs py-1 px-2" title="Ordem da lista">
+            ${[
+              ['compra-asc', 'Ordem: data da compra (mais antiga primeiro)'],
+              ['compra-desc', 'Ordem: data da compra (mais recente primeiro)'],
+              ['pag-asc', 'Ordem: vencimento (mais antigo primeiro)'],
+              ['pag-desc', 'Ordem: vencimento (mais recente primeiro)'],
+            ].map(([v, l]) => `<option value="${v}" ${(f.ordemLancamentos || 'compra-asc') === v ? 'selected' : ''}>${l}</option>`).join('')}
+          </select>
         </div>
       </div>
 
@@ -5139,7 +5163,7 @@ function renderFinancasLancamentos({ mIdx, mObj, monthDesp }) {
           <thead>
             <tr class="text-left text-[#8C857B] border-b border-[#EFEAE2]">
               <th class="py-2 pr-2 font-semibold w-8">Pago</th>
-              <th class="py-2 pr-2 font-semibold">Venc. / Compra</th>
+              <th class="py-2 pr-2 font-semibold">Data</th>
               <th class="py-2 pr-2 font-semibold">Descrição</th>
               <th class="py-2 pr-2 font-semibold">Escopo & Tipo</th>
               <th class="py-2 pr-2 font-semibold">Pagador & Forma</th>
@@ -5163,8 +5187,13 @@ function renderFinancasLancamentos({ mIdx, mObj, monthDesp }) {
                     <input type="checkbox" ${tx.pago ? 'checked' : ''} onchange="toggleTxPago('${tx.id}')" class="accent-[#0F7B6C] cursor-pointer" />
                   </td>
                   <td class="py-2.5 pr-2 tabular whitespace-nowrap">
-                    <div class="font-semibold text-[#1F1C18]">${formatDateShort(payDt)}</div>
-                    ${buyDt !== payDt ? `<div class="text-[10px] text-[#8C857B]">compra ${formatDateShort(buyDt)}</div>` : ''}
+                    ${String(f.ordemLancamentos || 'compra-asc').startsWith('pag') ? `
+                      <div class="font-semibold text-[#1F1C18]">${formatDateShort(payDt)}</div>
+                      ${buyDt !== payDt ? `<div class="text-[10px] text-[#8C857B]">compra ${formatDateShort(buyDt)}</div>` : ''}
+                    ` : `
+                      <div class="font-semibold text-[#1F1C18]">${formatDateShort(buyDt)}</div>
+                      ${buyDt !== payDt ? `<div class="text-[10px] text-[#8C857B]">vence ${formatDateShort(payDt)}</div>` : ''}
+                    `}
                   </td>
                   <td class="py-2.5 pr-2">
                     <div class="font-medium ${tx.pago ? 'text-[#7B746B]' : 'text-[#1F1C18]'}">${esc(tx.descricao)} ${tx.parcelaInfo ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-[#F4EFE6] text-[#6F685F] font-semibold">${esc(tx.parcelaInfo)}</span>` : ''}</div>
@@ -5234,7 +5263,7 @@ function renderFinancasCartoes({ mIdx, mObj, monthDesp }) {
     <!-- Faturas de cada cartão no mês -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       ${cartoes.map(c => {
-        const itens = cardTxAll.filter(t => t.cartaoId === c.id);
+        const itens = sortTxList(cardTxAll.filter(t => t.cartaoId === c.id), 'compra-asc');
         const totalFat = itens.reduce((a, t) => a + (Number(t.valor) || 0), 0);
         const vCasa = itens.filter(t => (t.escopo || 'Casa') === 'Casa').reduce((a, t) => a + t.valor, 0);
         const vGabi = itens.filter(t => t.escopo === 'Gabi').reduce((a, t) => a + t.valor, 0);
@@ -6700,9 +6729,9 @@ if (getCloudConfig() && getCloudSession()) {
             var IS_MAC = false;
             var SHIFTED_SYMBOL_TO_KEY = {"!":"1","@":"2","#":"3","$":"4","%":"5","^":"6","&":"7","*":"8","(":"9",")":"0","_":"-","+":"=","{":"[","}":"]","|":"\\",":":";","\"":"'","\u003c":",",">":".","?":"/","~":"`"};
             var LOWER_CODE_TO_KEY = {"comma":",","period":".","slash":"/","semicolon":";","quote":"'","bracketleft":"[","bracketright":"]","backslash":"\\","minus":"-","equal":"=","backquote":"`"};
-            var findTextAnchorOffsets = (function(a,b,c){function e(q){return q===32||q>=9&&q<=13||q===160}function f(q){var r="",t=!1;for(let u=0;u<q.length;u++)e(q.charCodeAt(u))?(t||(r+=" "),t=!0):(r+=q[u],t=!1);return r}function h(q,r,t,u){if(!r)return-1;for(var v=Math.min(t.length,c)+Math.min(u.length,c),w=-1,y=-1,C=0;C<=q.length-r.length;){C=q.indexOf(r,C);if(C===-1)break;let F=0;for(var D=Math.min(t.length,C,c);F<D&&q.charCodeAt(C-1-F)===t.charCodeAt(t.length-1-F);)F++;D=C+r.length;let E=Math.min(u.length,q.length-D,c),G=0;for(;G<
-E&&q.charCodeAt(D+G)===u.charCodeAt(G);)G++;F+=G;if(F>y&&(y=F,w=C,F===v))break;C+=1}return w}function k(){if(l)return l;var q="",r=[],t=[];for(let u=0;u<a.length;u++){if(e(a.charCodeAt(u))){if(q.length>0&&q.charCodeAt(q.length-1)===32){t[t.length-1]=u;continue}q+=" "}else q+=a[u];r.push(u);t.push(u)}return l={text:q,start:r,end:t}}var l=null,m=[];for(let q=0;q<b.length;q++){var n=b[q],p=h(a,n.text,n.beforeText,n.afterText);if(p!==-1){m.push({start:p,end:p+n.text.length});continue}p=k();let r=f(n.text),
-t=f(n.beforeText);n=f(n.afterText);let u=h(p.text,r,t,n);u===-1&&r.trim()&&r.trim()!==r&&(r=r.trim(),u=h(p.text,r,t,n));m.push(u===-1?null:{start:p.start[u],end:p.end[u+r.length-1]+1})}return m});
+            var findTextAnchorOffsets = (function(a,b,c){function d(p){return p===32||p>=9&&p<=13||p===160}function e(p){var q="",r=!1;for(let t=0;t<p.length;t++)d(p.charCodeAt(t))?(r||(q+=" "),r=!0):(q+=p[t],r=!1);return q}function g(p,q,r,t){if(!q)return-1;for(var u=Math.min(r.length,c)+Math.min(t.length,c),v=-1,w=-1,x=0;x<=p.length-q.length;){x=p.indexOf(q,x);if(x===-1)break;let A=0;for(var B=Math.min(r.length,x,c);A<B&&p.charCodeAt(x-1-A)===r.charCodeAt(r.length-1-A);)A++;B=x+q.length;let z=Math.min(t.length,p.length-B,c),C=0;for(;C<
+z&&p.charCodeAt(B+C)===t.charCodeAt(C);)C++;A+=C;if(A>w&&(w=A,v=x,A===u))break;x+=1}return v}function h(){if(k)return k;var p="",q=[],r=[];for(let t=0;t<a.length;t++){if(d(a.charCodeAt(t))){if(p.length>0&&p.charCodeAt(p.length-1)===32){r[r.length-1]=t;continue}p+=" "}else p+=a[t];q.push(t);r.push(t)}return k={text:p,start:q,end:r}}var k=null,l=[];for(let p=0;p<b.length;p++){var m=b[p],n=g(a,m.text,m.beforeText,m.afterText);if(n!==-1){l.push({start:n,end:n+m.text.length});continue}n=h();let q=e(m.text),
+r=e(m.beforeText);m=e(m.afterText);let t=g(n.text,q,r,m);t===-1&&q.trim()&&q.trim()!==q&&(q=q.trim(),t=g(n.text,q,r,m));l.push(t===-1?null:{start:n.start[t],end:n.end[t+q.length-1]+1})}return l});
             var anchors = [];
             var lastAnchorsJson = '';
             var anchorTimer;
