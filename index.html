@@ -840,6 +840,35 @@ function contrastText(hex) {
   return luma > 175 ? '#1F1C18' : '#FFFFFF';
 }
 
+const CATEGORY_PILL_PALETTE = [
+  { bg: '#EEF3F7', text: '#2E5275', border: '#D4E1EC' },
+  { bg: '#EFF5F0', text: '#356642', border: '#D2E4D6' },
+  { bg: '#F2F0F8', text: '#574A82', border: '#DDD7EE' },
+  { bg: '#FBF3EA', text: '#8C5928', border: '#EEDBC6' },
+  { bg: '#F9F0F3', text: '#8B455B', border: '#ECD5DD' },
+  { bg: '#FBF6E8', text: '#82641E', border: '#EDE0BC' },
+  { bg: '#FBEFF0', text: '#943B3B', border: '#EED3D3' },
+  { bg: '#ECF5F5', text: '#25676B', border: '#CDE3E4' },
+  { bg: '#F4F0F7', text: '#6A477D', border: '#E2D7EA' },
+  { bg: '#F2F4EC', text: '#50612F', border: '#DCE2CC' },
+];
+
+function getCategoryPillStyle(name, orderedList) {
+  const key = String(name || '').trim();
+  if (!key) return 'background:#F4F1EC; color:#5D564E; border-color:#E4DDD2';
+  let idx = -1;
+  if (Array.isArray(orderedList) && orderedList.length > 0) {
+    idx = orderedList.findIndex(x => String(x).toLowerCase() === key.toLowerCase());
+  }
+  if (idx < 0) {
+    let h = 0;
+    for (let i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;
+    idx = h;
+  }
+  const c = CATEGORY_PILL_PALETTE[idx % CATEGORY_PILL_PALETTE.length];
+  return `background:${c.bg}; color:${c.text}; border-color:${c.border}`;
+}
+
 // Compute yearly day-tracker stats (Saúde 200d & Leitura 150d)
 function computeDayTrackerStats(diasMap, meta) {
   const allKeys = Object.keys(diasMap).filter(k => k.startsWith(YEAR + '-') && diasMap[k]);
@@ -1653,7 +1682,7 @@ function renderResumo() {
             ${recentes.map(item => `
               <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#EDE8E0]">
                 <div class="min-w-0 flex items-center gap-2">
-                  <span class="px-2 py-0.5 rounded-md bg-white border border-[#E6E0D6] text-[10px] font-semibold text-[#7D7870] shrink-0">${esc(item.tag || 'Geral')}</span>
+                  <span class="px-2 py-0.5 rounded-full border text-[10px] font-semibold shrink-0" style="${getCategoryPillStyle(item.tag || 'Geral', ['Geral', 'Trabalho', 'Mestrado', 'Casa', 'Saúde', 'Cuidar de mim', 'Finanças', 'Relacionamentos', 'Lazer'])}">${esc(item.tag || 'Geral')}</span>
                   <span class="text-xs text-[#2C2A27] truncate">${esc(item.texto)}</span>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
@@ -1732,6 +1761,8 @@ let procStatusFilter = 'Todos';
 let despejoFilter = 'Todas';
 let despejoCatFilter = 'Todas';
 let editingDespejoId = null;
+let editingProjetoId = null;
+let editingProcessoId = null;
 
 const PROJETO_STATUSES = ['Não iniciado', 'Em andamento', 'Pausado', 'Finalizado'];
 const PROJETO_TIPOS = ['Adequação', 'Reforma', 'Construção', 'Ampliação'];
@@ -1877,21 +1908,67 @@ function renderTrabalhoProjetos() {
         ${filtered.map(p => {
           const badgeCls = statusStyles[p.status] || statusStyles['Não iniciado'];
           const info = p.informacoes || p.resumo || '';
-          const prazoTxt = p.prazo ? (/^\d{4}-\d{2}-\d{2}$/.test(p.prazo) ? formatDateBR(p.prazo) : p.prazo) : (p.periodo || '');
+          const prazoVal = (p.prazo && /^\d{4}-\d{2}-\d{2}$/.test(p.prazo)) ? p.prazo : '';
+          const prazoTxt = p.prazo ? (prazoVal ? formatDateBR(p.prazo) : p.prazo) : (p.periodo || '');
           const tipoTxt = p.tipo || p.area || '';
           const poms = Number(p.pomodoros) || 0;
           const durFoco = (state.foco && Number(state.foco.duracaoFoco)) || 25;
           const tempoTxt = formatMinutesHM(poms * durFoco);
+
+          if (editingProjetoId === p.id) {
+            return `
+              <form onsubmit="saveProjetoEdit(event, '${p.id}')" class="card p-5 space-y-2.5 bg-[#FAF8F5]">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-[#2C4A6E]">Editar projeto</span>
+                  <button type="button" onclick="editingProjetoId=null; render();" class="text-xs text-[#6F685F] hover:underline">Cancelar</button>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-[#6F685F] mb-1">Título</label>
+                  <input id="edit-proj-titulo-${p.id}" class="input-field text-xs" value="${esc(p.titulo)}" required />
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <div>
+                    <label class="block text-[11px] font-semibold text-[#6F685F] mb-1">Tipo</label>
+                    <select id="edit-proj-tipo-${p.id}" class="input-field text-xs">
+                      ${PROJETO_TIPOS.map(tp => `<option value="${tp}" ${tipoTxt === tp ? 'selected' : ''}>${tp}</option>`).join('')}
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-[#6F685F] mb-1">Prazo</label>
+                    <input id="edit-proj-prazo-${p.id}" type="date" class="input-field text-xs" value="${esc(prazoVal)}" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-[#6F685F] mb-1">Status</label>
+                    <select id="edit-proj-status-${p.id}" class="input-field text-xs">
+                      ${PROJETO_STATUSES.map(st => `<option value="${st}" ${p.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-[#6F685F] mb-1">Informações</label>
+                  <textarea id="edit-proj-info-${p.id}" rows="2" class="input-field text-xs">${esc(info)}</textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-1">
+                  <button type="button" onclick="editingProjetoId=null; render();" class="btn btn-ghost text-xs py-1.5 px-3">Cancelar</button>
+                  <button type="submit" class="btn text-white text-xs py-1.5 px-4" style="background:#2C4A6E">Salvar alterações</button>
+                </div>
+              </form>
+            `;
+          }
+
           return `
             <div class="card p-5 flex flex-col justify-between gap-3">
               <div>
                 <div class="flex items-start justify-between gap-2 mb-2">
                   <div class="flex items-center gap-1.5 flex-wrap">
                     <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${badgeCls}">${esc(p.status)}</span>
-                    ${tipoTxt ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#F7F4EF] text-[#5D564E] border border-[#EAE4DB]">${esc(tipoTxt)}</span>` : ''}
+                    ${tipoTxt ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border" style="${getCategoryPillStyle(tipoTxt, PROJETO_TIPOS)}">${esc(tipoTxt)}</span>` : ''}
                     ${prazoTxt ? `<span class="text-xs text-[#7B746B] tabular">Prazo: ${esc(prazoTxt)}</span>` : ''}
                   </div>
-                  <button onclick="deleteProjetoTrabalho('${p.id}')" class="btn-danger-ghost" title="Remover">×</button>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" onclick="editingProjetoId='${p.id}'; render();" class="btn btn-ghost text-[11px] py-0.5 px-2">Editar</button>
+                    <button onclick="deleteProjetoTrabalho('${p.id}')" class="btn-danger-ghost" title="Remover">×</button>
+                  </div>
                 </div>
 
                 <h4 class="text-base font-bold text-[#1F1C18] mb-1">${esc(p.titulo)}</h4>
@@ -1950,9 +2027,9 @@ function renderTrabalhoProcessos() {
       </div>
       <div class="flex flex-wrap items-center gap-1.5 mb-3">
         ${tipos.length === 0 ? `<span class="text-xs text-[#8C857B]">Nenhuma categoria cadastrada.</span>` : tipos.map(tp => `
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#F4F1EC] text-[#4A443D] border border-[#E4DDD2]">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border" style="${getCategoryPillStyle(tp, tipos)}">
             ${esc(tp)}
-            <button type="button" onclick="deleteProcessoTipo('${esc(tp).replace(/'/g, "\\'")}')" class="text-[#8C857B] hover:text-[#B44343] font-bold leading-none" title="Excluir categoria">×</button>
+            <button type="button" onclick="deleteProcessoTipo('${esc(tp).replace(/'/g, "\\'")}')" class="opacity-60 hover:opacity-100 hover:text-[#B44343] font-bold leading-none" title="Excluir categoria">×</button>
           </span>
         `).join('')}
       </div>
@@ -2012,6 +2089,34 @@ function renderTrabalhoProcessos() {
       <div class="space-y-2.5">
         ${list.map(p => {
           const vencido = !p.concluido && p.prazo && p.prazo < today;
+          if (editingProcessoId === p.id) {
+            return `
+              <form onsubmit="saveProcessoEdit(event, '${p.id}')" class="card p-4 grid grid-cols-1 sm:grid-cols-12 gap-2 items-end bg-[#FAF8F5]">
+                <div class="sm:col-span-3">
+                  <label class="block text-[11px] font-semibold text-[#6F685F] mb-1">Número</label>
+                  <input id="edit-proc-num-${p.id}" class="input-field text-xs tabular" value="${esc(p.numero)}" required />
+                </div>
+                <div class="sm:col-span-4">
+                  <label class="block text-[11px] font-semibold text-[#6F685F] mb-1">Assunto</label>
+                  <input id="edit-proc-assunto-${p.id}" class="input-field text-xs" value="${esc(p.assunto)}" required />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-[11px] font-semibold text-[#6F685F] mb-1">Prazo</label>
+                  <input id="edit-proc-prazo-${p.id}" type="date" class="input-field text-xs" value="${esc(p.prazo || '')}" />
+                </div>
+                <div class="sm:col-span-3">
+                  <label class="block text-[11px] font-semibold text-[#6F685F] mb-1">Tipo</label>
+                  <div class="flex gap-1.5">
+                    <select id="edit-proc-tipo-${p.id}" class="input-field text-xs flex-1">
+                      ${tipos.map(tp => `<option value="${esc(tp)}" ${p.tipo === tp ? 'selected' : ''}>${esc(tp)}</option>`).join('')}
+                    </select>
+                    <button type="submit" class="btn text-white text-xs px-3" style="background:#2C4A6E">Salvar</button>
+                    <button type="button" onclick="editingProcessoId=null; render();" class="btn btn-ghost text-xs px-2">×</button>
+                  </div>
+                </div>
+              </form>
+            `;
+          }
           return `
             <div class="card p-4 flex flex-wrap items-center justify-between gap-3">
               <label class="flex items-start gap-3 cursor-pointer flex-1 min-w-0">
@@ -2019,13 +2124,16 @@ function renderTrabalhoProcessos() {
                 <div class="min-w-0">
                   <div class="flex items-center gap-2 flex-wrap mb-0.5">
                     <span class="px-2 py-0.5 rounded-md text-[11px] font-bold tabular bg-[#EAEFF4] text-[#2C4A6E]">${esc(p.numero)}</span>
-                    ${p.tipo ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#F4F1EC] text-[#5D564E]">${esc(p.tipo)}</span>` : ''}
+                    ${p.tipo ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border" style="${getCategoryPillStyle(p.tipo, tipos)}">${esc(p.tipo)}</span>` : ''}
                     ${p.prazo ? `<span class="text-xs tabular ${vencido ? 'font-bold text-[#B44343]' : 'text-[#6F685F]'}">Prazo: ${formatDateBR(p.prazo)}${vencido ? ' (vencido)' : ''}</span>` : ''}
                   </div>
                   <div class="text-sm font-semibold ${p.concluido ? 'line-through text-[#9A9287]' : 'text-[#1F1C18]'}">${esc(p.assunto)}</div>
                 </div>
               </label>
-              <button onclick="deleteProcessoTrabalho('${p.id}')" class="btn-danger-ghost" title="Excluir processo">×</button>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="editingProcessoId='${p.id}'; render();" class="btn btn-ghost text-xs py-1 px-2.5">Editar</button>
+                <button onclick="deleteProcessoTrabalho('${p.id}')" class="btn-danger-ghost" title="Excluir processo">×</button>
+              </div>
             </div>
           `;
         }).join('')}
@@ -2183,7 +2291,7 @@ function renderTrabalhoDespejo() {
                 <div class="min-w-0">
                   <div class="text-sm font-medium ${item.concluido ? 'line-through text-[#9A9287]' : 'text-[#1F1C18]'}">${esc(item.assunto)}</div>
                   <div class="flex flex-wrap items-center gap-2 mt-1">
-                    ${item.categoria ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#F4F1EC] text-[#5D564E]">${esc(item.categoria)}</span>` : ''}
+                    ${item.categoria ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border" style="${getCategoryPillStyle(item.categoria, cats)}">${esc(item.categoria)}</span>` : ''}
                     ${item.prazo ? `<span class="text-[11px] tabular ${vencida ? 'font-bold text-[#B44343]' : doMes ? 'font-semibold text-[#2C4A6E]' : 'text-[#7B746B]'}">${formatDateBR(item.prazo)}${vencida ? ' · vencida' : ''}</span>` : ''}
                   </div>
                 </div>
@@ -2231,6 +2339,34 @@ function incProjetoPomodoro(id, delta) {
 function deleteProjetoTrabalho(id) {
   state.trabalho.projetos = state.trabalho.projetos.filter(x => x.id !== id);
   saveState(); render();
+}
+function saveProjetoEdit(e, id) {
+  e.preventDefault();
+  const p = (state.trabalho.projetos || []).find(x => x.id === id);
+  if (!p) return;
+  const titulo = document.getElementById(`edit-proj-titulo-${id}`).value.trim();
+  if (!titulo) return;
+  p.titulo = titulo;
+  p.tipo = document.getElementById(`edit-proj-tipo-${id}`).value;
+  p.prazo = document.getElementById(`edit-proj-prazo-${id}`).value;
+  p.status = document.getElementById(`edit-proj-status-${id}`).value;
+  p.informacoes = document.getElementById(`edit-proj-info-${id}`).value.trim();
+  editingProjetoId = null;
+  saveState(); render(); showToast('Projeto atualizado!');
+}
+function saveProcessoEdit(e, id) {
+  e.preventDefault();
+  const p = (state.trabalho.processos || []).find(x => x.id === id);
+  if (!p) return;
+  const numero = document.getElementById(`edit-proc-num-${id}`).value.trim();
+  const assunto = document.getElementById(`edit-proc-assunto-${id}`).value.trim();
+  if (!numero || !assunto) return;
+  p.numero = numero;
+  p.assunto = assunto;
+  p.prazo = document.getElementById(`edit-proc-prazo-${id}`).value;
+  p.tipo = document.getElementById(`edit-proc-tipo-${id}`).value;
+  editingProcessoId = null;
+  saveState(); render(); showToast('Processo atualizado!');
 }
 
 function addProcessoTipo(e) {
@@ -10202,7 +10338,7 @@ function renderDespejoGeral() {
             <div class="flex flex-wrap items-start justify-between gap-3">
               <div class="min-w-0 flex-1">
                 <div class="flex flex-wrap items-center gap-2 mb-1">
-                  <span class="px-2 py-0.5 rounded-full bg-[#F4F1EC] border border-[#E6E0D6] text-[10px] font-semibold text-[#595249]">${esc(item.tag || 'Geral')}</span>
+                  <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-semibold" style="${getCategoryPillStyle(item.tag || 'Geral', tags)}">${esc(item.tag || 'Geral')}</span>
                   ${item.data ? `<span class="text-[11px] text-[#8C857B]">${formatDateBR(item.data)}</span>` : ''}
                 </div>
                 <div class="text-sm font-semibold text-[#2C2A27]">${esc(item.texto)}</div>
